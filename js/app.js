@@ -1187,15 +1187,23 @@ function buildDayEventRow(ev) {
 
   row.appendChild(info);
   row.addEventListener('click', () => {
-    closeDayModal();
+    // 日付一覧は閉じずに詳細を重ねる。×を押すと一覧に戻る（2026-12-10 ユーザー希望）
     openDetailModal(ev.id);
   });
   return row;
 }
 
+
+// どれか1つでもモーダルが開いている間は背景スクロールを止める
+function syncModalOpen() {
+  const anyOpen = ['day-modal', 'detail-modal', 'agenda-modal', 'gallery-modal']
+    .some(id => !document.getElementById(id).hidden);
+  document.body.classList.toggle('modal-open', anyOpen);
+}
+
 function closeDayModal() {
   document.getElementById('day-modal').hidden = true;
-  document.body.classList.remove('modal-open');
+  syncModalOpen();
 }
 
 // ===================================================================
@@ -1367,7 +1375,7 @@ function shareEvent(ev) {
 
 function closeDetailModal() {
   document.getElementById('detail-modal').hidden = true;
-  document.body.classList.remove('modal-open');
+  syncModalOpen();
 }
 
 // ===================================================================
@@ -1426,7 +1434,7 @@ function openAgendaModal() {
 
 function closeAgendaModal() {
   document.getElementById('agenda-modal').hidden = true;
-  document.body.classList.remove('modal-open');
+  syncModalOpen();
 }
 
 function renderAgenda() {
@@ -1493,9 +1501,9 @@ function renderAgenda() {
       arrow.style.flexShrink = '0';
       row.appendChild(arrow);
 
-      row.addEventListener('click', () => { closeAgendaModal(); openDetailModal(ev.id); });
+      row.addEventListener('click', () => { openDetailModal(ev.id); });
       row.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeAgendaModal(); openDetailModal(ev.id); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetailModal(ev.id); }
       });
 
       group.appendChild(row);
@@ -1516,7 +1524,7 @@ function openGalleryModal() {
 
 function closeGalleryModal() {
   document.getElementById('gallery-modal').hidden = true;
-  document.body.classList.remove('modal-open');
+  syncModalOpen();
 }
 
 function galleryDateLabel(ev) {
@@ -1580,9 +1588,9 @@ function renderGallery() {
     date.className = 'gallery-date';
     date.innerHTML = galleryDateLabel(ev);
     card.appendChild(date);
-    card.addEventListener('click', () => { closeGalleryModal(); openDetailModal(ev.id); });
+    card.addEventListener('click', () => { openDetailModal(ev.id); });
     card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeGalleryModal(); openDetailModal(ev.id); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetailModal(ev.id); }
     });
     grid.appendChild(card);
   });
@@ -1684,10 +1692,10 @@ function setupModalListeners() {
       document.getElementById('lightbox').hidden = true;
       return;
     }
+    if (!document.getElementById('detail-modal').hidden) { closeDetailModal(); return; }
+    if (!document.getElementById('day-modal').hidden) { closeDayModal(); return; }
     if (!document.getElementById('agenda-modal').hidden) { closeAgendaModal(); return; }
     if (!document.getElementById('gallery-modal').hidden) { closeGalleryModal(); return; }
-    closeDetailModal();
-    closeDayModal();
   });
 }
 
