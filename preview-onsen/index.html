@@ -1,0 +1,587 @@
+<title>温泉まとめ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&display=swap">
+<style>
+:root {
+  --primary: #7c3aed;
+  --primary-light: #ede9fe;
+  --bg: #f5f3ff;
+  --surface: #ffffff;
+  --fg: #1e1b2e;
+  --fg-2: #4a4560;
+  --fg-3: #7c7592;
+  --border: #e4e0f2;
+  --sauna-yes: #7c3aed; --sauna-yes-fg: #fff;
+  --sauna-no: #e5e2ef; --sauna-no-fg: #6b6483;
+  --open-bg: #d1fae5; --open-fg: #065f46;
+  --closed-bg: #fef3c7; --closed-fg: #92400e;
+  --side: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #a78bfa; --primary-light: #2e1a5e;
+    --bg: #0f0b1e; --surface: #1a1530;
+    --fg: #ede9fe; --fg-2: #c4bde8; --fg-3: #8b82b0; --border: #2e2850;
+    --sauna-yes: #6d28d9; --sauna-yes-fg: #ede9fe;
+    --sauna-no: #2e2850; --sauna-no-fg: #a09abc;
+    --open-bg: #064e3b; --open-fg: #6ee7b7;
+    --closed-bg: #451a03; --closed-fg: #fcd34d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #a78bfa; --primary-light: #2e1a5e;
+  --bg: #0f0b1e; --surface: #1a1530;
+  --fg: #ede9fe; --fg-2: #c4bde8; --fg-3: #8b82b0; --border: #2e2850;
+  --sauna-yes: #6d28d9; --sauna-yes-fg: #ede9fe;
+  --sauna-no: #2e2850; --sauna-no-fg: #a09abc;
+  --open-bg: #064e3b; --open-fg: #6ee7b7;
+  --closed-bg: #451a03; --closed-fg: #fcd34d;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--fg);padding:0}
+img{max-width:100%}
+button{font-family:inherit;cursor:pointer}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--primary)}
+.header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--primary);
+  padding:13px var(--side) 11px;display:flex;align-items:center;gap:10px}
+.back-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);
+  border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.back-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.header-text{flex:1}
+.header-mascot{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#fff}
+.header-title{font-size:22px;font-weight:700;color:#fff}
+.header-sub{font-size:15px;color:rgba(255,255,255,.7);margin-top:2px}
+.header-count{background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:6px 14px;border-radius:20px;white-space:nowrap}
+
+.content{padding:14px 0 32px}
+
+/* inner padding sections */
+.padded{padding-left:var(--side);padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* view toggle */
+.view-toggle{display:flex;border:2px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.vbtn{flex:1;padding:15px 0;font-size:18px;font-weight:600;border:none;background:var(--surface);color:var(--fg-3);transition:.15s}
+.vbtn.active{background:var(--primary);color:#fff}
+.vbtn:first-child{border-right:2px solid var(--border)}
+
+/* filter */
+.filter-wrap{overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.filter-wrap::-webkit-scrollbar{display:none}
+.filter-bar{display:flex;gap:8px;padding:0 var(--side) 2px;width:max-content}
+.chip{padding:10px 18px;border-radius:24px;font-size:16px;font-weight:500;white-space:nowrap;
+  cursor:pointer;border:2px solid var(--border);background:var(--surface);color:var(--fg-2);transition:.15s}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ===== HORIZONTAL CARD SCROLL ===== */
+.card-scroll-wrap{overflow:hidden;margin-bottom:8px}
+.card-scroll{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  gap:0;
+  padding:14px 7vw 20px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.card-scroll::-webkit-scrollbar{display:none}
+.card{
+  scroll-snap-align:center;
+  flex-shrink:0;
+  width:86vw;
+  padding:0 6px;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  overflow:visible;
+}
+.card-inner{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+.card-inner{
+  transition:transform .18s ease-out,opacity .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out;
+  transform-origin:center center;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  will-change:transform,opacity;
+}
+.card.is-front .card-inner{
+  box-shadow:0 14px 30px rgba(0,0,0,.16);
+  border-color:var(--primary);
+}
+@media (prefers-reduced-motion: reduce){
+  .card-inner{transition:none}
+}
+.card-photo{
+  width:100%;
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.card-mascot{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#fff}
+.card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,.6);font-size:13px}
+.photo-placeholder svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5}
+.sbadge{position:absolute;top:12px;right:12px;padding:8px 14px;border-radius:20px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
+.sbadge svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.sbadge.yes{background:var(--sauna-yes);color:var(--sauna-yes-fg)}
+.sbadge.no{background:var(--sauna-no);color:var(--sauna-no-fg)}
+.dist-tag{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:15px;font-weight:600;padding:7px 14px;border-radius:20px;font-family:'Inter',sans-serif}
+.status-tag{position:absolute;top:12px;left:12px;padding:8px 14px;border-radius:20px;font-size:15px;font-weight:700}
+.open{background:var(--open-bg);color:var(--open-fg)}
+.closed{background:var(--closed-bg);color:var(--closed-fg)}
+
+.card-body{padding:18px 18px 18px}
+.onsen-name{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:5px}
+.area-row{display:flex;align-items:center;gap:5px;font-size:16px;color:var(--fg-3);margin-bottom:14px}
+.area-row svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.info-grid{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;font-size:16px;margin-bottom:14px}
+.il{color:var(--fg-3);font-size:15px;padding-top:1px;white-space:nowrap}
+.iv{color:var(--fg-2);line-height:1.5;min-width:0}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:0}
+.tag{padding:6px 13px;border-radius:8px;font-size:15px;font-weight:500;background:var(--primary-light);color:var(--primary)}
+
+/* タトゥーについて（2026-12-10追加） */
+.tattoo-wrap{margin-top:14px}
+.tattoo-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;
+  font-size:15px;font-weight:600;border:2px solid var(--primary-light);
+  background:var(--surface);color:var(--primary);cursor:pointer;font-family:inherit}
+.tattoo-btn .chev{transition:transform .2s;font-size:12px}
+.tattoo-btn.open .chev{transform:rotate(180deg)}
+.tattoo-panel{margin-top:10px;padding:13px 15px;border-radius:12px;background:var(--primary-light);
+  font-size:15px;line-height:1.65;color:var(--fg-2)}
+.tattoo-note{margin-top:8px;font-size:13px;line-height:1.6;color:var(--fg-3)}
+.link-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.link-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:10px;
+  font-size:16px;font-weight:600;text-decoration:none;border:2px solid var(--border);
+  background:var(--surface);color:var(--fg-2)}
+.link-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+
+/* dot indicator */
+.dots{display:flex;justify-content:center;gap:6px;padding:0 0 6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:.2s}
+.dot.active{background:var(--primary);width:22px;border-radius:4px}
+
+/* ===== COMPARISON VIEW ===== */
+.cmp-view{padding:0 var(--side)}
+.cmp-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;
+  gap:8px 10px;padding:16px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.cmp-row:first-child{border-top:1px solid var(--border)}
+.cmp-name{font-size:20px;font-weight:700;line-height:1.2}
+.cmp-area{font-size:15px;color:var(--fg-3);margin-top:3px}
+.sauna-dot{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:700;line-height:1;margin-top:7px}
+.sauna-dot svg{width:14px;height:14px;flex-shrink:0}
+.sauna-dot.yes{background:var(--sauna-yes);color:var(--sauna-yes-fg)}
+.sauna-dot.no{background:var(--sauna-no);color:var(--sauna-no-fg)}
+.cmp-dist{font-family:'Inter',sans-serif;font-size:16px;font-weight:600;color:var(--fg-3)}
+.status-big{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:90px}
+.s-pill{padding:8px 14px;border-radius:20px;font-size:16px;font-weight:700;white-space:nowrap;text-align:center}
+.s-hours{font-size:13px;color:var(--fg-3)}
+
+.swipe-hint{font-size:16px;color:var(--fg-3);text-align:center;padding:0 0 12px;letter-spacing:0.03em}
+.card-view[hidden],.cmp-view[hidden]{display:none!important}
+.note{font-size:14px;color:var(--fg-3);text-align:center;padding:8px var(--side) 20px}
+
+/* === senior-friendly sizing (2026-10-30) === */
+body{font-size:17px}
+.header-title{font-size:25px}
+.header-sub{font-size:16px}
+.header-mascot{width:46px;height:46px}
+.back-btn{width:44px;height:44px}
+.swipe-hint{font-size:16px;font-weight:600;color:var(--fg-2);text-align:center;padding:10px 0 2px}
+.onsen-name{font-size:24px}
+.info-grid{font-size:17px}
+.note{font-size:15px}
+.cmp-name{font-size:21px}
+
+.header{flex-direction:column;align-items:stretch}
+.header-row{display:flex;align-items:center;gap:10px}
+.header .view-toggle{display:flex;background:rgba(255,255,255,.18);border:none;border-radius:12px;overflow:hidden;margin:10px 0 2px}
+.header .vbtn{flex:1;padding:13px 0;font-size:17px;font-weight:700;border:none;background:transparent;color:rgba(255,255,255,.88)}
+.header .vbtn.active{background:#fff;color:var(--primary)}
+.header .vbtn:first-child{border-right:none}
+
+.header-sub .nb{white-space:nowrap}
+</style>
+
+<div class="header">
+  <div class="header-row">
+  <a class="back-btn" href="index.html" aria-label="戻る"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></a>
+  <img class="header-mascot" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">
+  <div class="header-text">
+    <div class="header-title">♨ 温泉まとめ</div>
+    <div class="header-sub"><span class="nb">益田駅から車で</span><span class="nb">約1時間半以内</span></div>
+  </div>
+  <div class="header-count" id="count-badge">9か所</div>
+  </div>
+  <div class="view-toggle">
+    <button class="vbtn active" id="btn-card" onclick="switchView('card')">詳細カード</button>
+    <button class="vbtn" id="btn-cmp" onclick="switchView('cmp')">近い順いちらん</button>
+  </div>
+</div>
+
+<div class="content">
+  <div class="filter-wrap">
+    <div class="filter-bar" id="filters">
+      <div class="chip active" data-f="all">すべて</div>
+      <div class="chip" data-f="open">今日営業中</div>
+      <div class="chip" data-f="sauna">サウナあり</div>
+      <div class="chip" data-f="masuda">益田市</div>
+      <div class="chip" data-f="tsuwano">津和野・吉賀</div>
+      <div class="chip" data-f="hamada">浜田市</div>
+      <div class="chip" data-f="gotsu">江津市</div>
+      <div class="chip" data-f="hagi">萩市</div>
+      <div class="chip" data-f="yamaguchi">山口県</div>
+    </div>
+  </div>
+
+  <!-- CARD SCROLL -->
+  <div id="card-view">
+    <div class="swipe-hint padded">← 横にスワイプしてください →</div>
+    <div class="card-scroll-wrap">
+      <div class="card-scroll" id="card-scroll"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- COMPARISON VIEW -->
+  <div class="cmp-view" id="cmp-view" hidden></div>
+
+  <div class="note">営業時間・料金は変更になる場合があります。事前にご確認ください。</div>
+</div>
+
+<script>
+// ===== ここにURLを入れてください =====
+const spots = [
+  {
+    id:1, name:"匹見峡温泉 やすらぎの湯", area:"匹見（益田市）", filter:["masuda"],
+    dist:50, sauna:true, open:true,
+    hours:"10:00〜20:00（最終受付 19:30）", closed:"毎週月曜日",
+    price:"大人 550円 / 子供 270円",
+    tags:["露天風呂","サウナ","渓谷ビュー"],
+    color:"#2d6e55", img:"https://yasuragi-onsen.jp/files/libs/170/202011021505164485.jpg?1604297117", instagram:"", website:"https://yasuragi-onsen.jp/"
+  },
+  {
+    id:2, name:"美都温泉 湯元館", area:"美都（益田市）", filter:["masuda"],
+    dist:30, sauna:true, open:true,
+    hours:"10:00〜21:00（最終受付 20:30）", closed:"毎週火曜日",
+    price:"大人 620円 / 子供 310円",
+    tags:["露天風呂","サウナ","休憩室あり"],
+    color:"#6d4c8a", img:"https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/onsen-mito.jpg", instagram:"https://www.instagram.com/mito_onsen/", website:"https://mito-onsen.com/"
+  },
+  {
+    id:3, name:"柿木温泉", area:"吉賀町", filter:["tsuwano"],
+    dist:40, sauna:false, open:true,
+    hours:"10:00〜21:00（最終受付 20:30）", closed:"第2・第4水曜日",
+    price:"大人 500円 / 子供 250円",
+    tags:["源泉かけ流し","内湯"],
+    color:"#5c4a8a", img:"https://storage.e.jimdo.com/cdn-cgi/image/quality=85,fit=scale-down,format=auto,width=2560,height=1928/image/419215994/7d5db2c8-251e-4ec9-8fe6-a0eedef0ac2f.jpg", instagram:"", website:"https://hatonoyu.jimdosite.com/"
+  },
+  {
+    id:4, name:"津和野温泉 なごみの里", area:"津和野町", filter:["tsuwano"],
+    dist:40, sauna:true, open:true,
+    hours:"10:00〜21:00（最終受付 20:15）", closed:"木曜日",
+    price:"大人 700円 / 小中学生 420円",
+    tags:["天然温泉","露天風呂","サウナ","道の駅"],
+    color:"#2e5e7a", img:"https://static.wixstatic.com/media/c11ccd_6888291f62be4faf8f5604bf8ef845d8~mv2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c11ccd_6888291f62be4faf8f5604bf8ef845d8~mv2.jpg", instagram:"https://www.instagram.com/tsuwanoonsen_nagominosato/", website:"https://www.nagomi-nosato.com/"
+  },
+  
+  {
+    id:6, name:"萩阿武温泉 ゆとりの里", area:"萩市", filter:["hagi","yamaguchi"],
+    dist:70, sauna:true, open:true,
+    hours:"10:00〜21:00（最終受付 20:30）", closed:"第1・第3火曜日",
+    price:"大人 650円 / 子供 320円",
+    tags:["露天風呂","サウナ","食事処"],
+    color:"#3d6648", img:"https://image.jimcdn.com/app/cms/image/transf/dimension=225x10000:format=jpg/path/sa6f191f93d551b80/image/ide4ee15c21c787e8/version/1705557214/image.jpg", instagram:"https://www.instagram.com/hagi_abugawa_onsen/", website:"https://hagiabugawaonsenpark.jimdofree.com/"
+  },
+  {
+    id:7, name:"願成就温泉", area:"山口市阿東", filter:["hagi","yamaguchi"],
+    dist:75, sauna:false, open:true,
+    hours:"10:00〜20:00（最終受付 19:30）", closed:"不定休",
+    price:"大人 500円 / 子供 250円",
+    tags:["源泉かけ流し","内湯"],
+    color:"#5a4060", img:"https://static.wixstatic.com/media/aa4ff6_c9f5adcfdbad4330b8b6b064c8e60678~mv2.jpg/v1/crop/x_0,y_100,w_1850,h_704/fill/w_1208,h_460,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Photo%20Resizer%202025_04_18_02_13_41_edited.jpg", instagram:"", website:"https://www.ganjojuonsen.com/"
+  },
+  
+  {
+    id:9, name:"長門湯本温泉 恩湯", area:"長門市", filter:["yamaguchi"],
+    dist:90, sauna:true, open:true,
+    hours:"6:00〜22:00（最終受付 21:30）", closed:"不定休",
+    price:"大人 700円 / 子供 350円",
+    tags:["源泉かけ流し","歴史的温泉地","早朝営業"],
+    color:"#3d6648", img:"https://yumotoonsen.com/wp-content/uploads/2026/10/onto-bath-men-202507.jpg", instagram:"https://www.instagram.com/onto_nagatoyumoto/", website:"https://www.onto.jp/"
+  },
+  {
+    id:10, name:"むいかいち温泉 ゆ・ら・ら", area:"吉賀町", filter:["tsuwano"],
+    dist:60, sauna:true, open:true,
+    hours:"10:00〜21:00（最終受付 20:00）", closed:"不定休",
+    price:"大人 800円 / 小学生 400円",
+    tags:["源泉かけ流し","露天風呂","道の駅併設"],
+    color:"#7a5c2e", img:"https://yurara2000.com/cont/wp-content/themes/muikaichionsen_yurara_theme/img/spa/img01.jpg", instagram:"", website:"https://yurara2000.com/spa/"
+  },
+  {
+    id:11, name:"美又温泉会館", area:"金城町（浜田市）", filter:["hamada"],
+    dist:85, sauna:false, open:true,
+    hours:"8:00〜21:00（最終受付 20:30）", closed:"毎週月曜日（祝日の場合は翌日）",
+    price:"大人 500円 / 子供 250円",
+    tags:["美肌の湯","共同浴場"],
+    color:"#4a6e8a", img:"https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/7071-mimataonsenkaikan-001-e1584856962375.jpg", instagram:"", website:"https://kankou-hamada.or.jp/guidepost/6188"
+  },
+  {
+    id:12, name:"旭温泉 あさひ荘", area:"旭町（浜田市）", filter:["hamada"],
+    dist:80, sauna:false, open:true,
+    hours:"9:00〜20:00（最終受付 19:30）", closed:"毎週火曜日",
+    price:"大人 500円 / 小学生 200円",
+    tags:["美人湯","日帰り専門"],
+    color:"#8a5a44", img:"https://static.wixstatic.com/media/11062b_f05cb708beeb44f19fc6ba49104f3bd2~mv2.jpg/v1/fill/w_980,h_651,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f05cb708beeb44f19fc6ba49104f3bd2~mv2.jpg", instagram:"https://www.instagram.com/a.asahisou/", website:"https://www.asahionsen.net/"
+  },
+  {
+    id:13, name:"有福温泉 御前湯", area:"江津市", filter:["gotsu"],
+    dist:90, sauna:false, open:true,
+    hours:"7:00〜22:00（最終受付 21:30）", closed:"毎週火曜日",
+    price:"中学生以上 400円 / 小学生 200円",
+    tags:["源泉かけ流し","美肌の湯","外湯めぐり"],
+    color:"#5e7a3d", img:"https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/4335-arihukuonsen-001-e1585009079102.jpg", instagram:"https://www.instagram.com/arifuku.onsen/", website:"https://www.arifuku-onsen.com/"
+  }
+,
+  {
+    id:14, name:"多田温泉 白龍館", area:"多田町（益田市）", filter:["masuda"],
+    dist:7, sauna:false, open:true,
+    hours:"10:00〜22:00（最終受付 21:00）", closed:"なし",
+    price:"大人 600円 / 小学生 250円",
+    tags:["美肌の湯","露天風呂","老舗"],
+    color:"#6e3d54", img:"https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/onsen-tada.jpg", instagram:"https://www.instagram.com/tadaonsen_hakuryukan/", website:"https://tadaonsen.com/index.html"
+  }
+,
+  {
+    id:15, name:"益田温泉 MASCOS HOTEL", area:"駅前町（益田市）", filter:["masuda"],
+    dist:5, sauna:true, open:true,
+    hours:"11:00〜22:00（日帰り入浴・120分まで）", closed:"なし",
+    price:"日帰り 日中 1,210円 / 夜間 1,650円（タオルセット込）",
+    tags:["天然温泉","サウナ","駅前","美人の湯"],
+    color:"#3d5a6e", img:"https://mascoshotel.com/wp/wp-content/themes/mascoshotel/assets/images/onsen/img_onsen_1.jpg", instagram:"https://www.instagram.com/mascoshotel/", website:"https://mascoshotel.com/hot-spring/"
+  }
+,
+  {
+    id:16, name:"道の駅阿武町 日本海温泉 鹿島の湯", area:"阿武町（山口県）", filter:["hagi"],
+    dist:60, sauna:true, open:true,
+    hours:"10:00〜21:00（土曜〜22:00・日曜 9:00〜）", closed:"水曜日",
+    price:"大人 600円 / 子供 300円（サウナ込）",
+    tags:["天然温泉","サウナ","海が見える","道の駅"],
+    color:"#7a5b3a", img:"https://www.abucreation.com/wp-content/uploads/2018/05/onsen3-1.jpg", instagram:"https://www.instagram.com/michinoekiabu/", website:"https://www.abucreation.com/facilities/onsen/"
+  }
+
+];
+// =====================================
+
+
+// タトゥー対応（公式サイトと口コミをもとにした目安。2026-12-10調査）
+const TATTOO = {"1": "公式サイトで、入れ墨のある方の入浴をお断りすると案内されています", "2": "公式サイトにタトゥーについての記載は見つかりませんでしたが、タトゥーで入浴を断られた・禁止と書いてあったという口コミが複数あります", "3": "公式サイトで、入れ墨・タトゥーのある方の入浴をお断りすると案内されています", "4": "タトゥーについての情報は見つかりませんでした", "6": "公式サイトに記載は見つかりませんでしたが、タトゥーが入っていても入れたという口コミが複数あります", "7": "公式サイトに記載はありませんが、じゃらんの施設プランではタトゥーの方の入浴をご遠慮くださいと案内されています", "9": "公式サイトで、ファッションタトゥーの方の利用をお断りしないと案内されています。休憩中はタオル等で隠す配慮が求められています", "10": "公式サイトで、刺青・タトゥーのある方の大浴場への入場をお断りすると案内されています。過去には刺青の人がいたという口コミもあります", "11": "公式サイトに記載は見つかりませんでしたが、入れ墨はお断りと書かれた口コミが1件あります（2022年）", "12": "タトゥーについての情報は見つかりませんでした", "13": "公式サイトに記載は見つかりませんでしたが、タトゥーが入っていても入れたという口コミが複数あります", "14": "公式サイトに記載はありませんが、温泉情報サイトではタトゥーOKと掲載されています", "15": "公式サイトに記載はありませんが、タトゥー・刺青OKだったという口コミが複数あります", "16": "公式サイトに記載はありませんが、入れ墨のある方が入浴していたという口コミがあります"};
+const TATTOO_NOTE = '※公式サイトと口コミをもとにした目安です。対応は変わる場合があります。確実なことは各施設へお問い合わせください。';
+function toggleTattoo(btn) {
+  const panel = btn.nextElementSibling;
+  const open = panel.hidden;
+  panel.hidden = !open;
+  btn.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open);
+}
+
+let currentFilter = "all";
+let currentView = "card";
+
+function getFiltered() {
+  return spots.filter(s => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "open") return statusOf(s).open;
+    if (currentFilter === "sauna") return s.sauna;
+    return s.filter.includes(currentFilter);
+  });
+}
+function getSorted(list) {
+  return [...list].sort((a,b) => (statusOf(b).open - statusOf(a).open) || (spots.indexOf(a) - spots.indexOf(b)));
+}
+
+
+const DOW = {'日':0,'月':1,'火':2,'水':3,'木':4,'金':5,'土':6};
+// 国民の祝日（内閣府発表）。「祝日の場合は翌日」型の定休日の判定にだけ使う
+const HOLIDAYS = new Set(['2026-01-01','2026-01-12','2026-02-11','2026-02-23','2026-03-20','2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-07-20','2026-08-11','2026-09-21','2026-09-22','2026-09-23','2026-10-12','2026-11-03','2026-11-23','2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23']);
+function dateKey(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function isHoliday(d) { return HOLIDAYS.has(dateKey(d)); }
+function jstNow() { return new Date(new Date().toLocaleString('en-US', {timeZone:'Asia/Tokyo'})); }
+function isClosedToday(s, now) {
+  const c = s.closed || '';
+  if (!c || c.includes('なし') || c.includes('不定休')) return false;
+  const wm = c.match(/([日月火水木金土])曜日/);
+  if (!wm) return false;
+  if (c.includes('翌日')) {
+    // 定休日が祝日と重なったら翌日にずれる型（例：毎週月曜日（祝日の場合は翌日））
+    const base = DOW[wm[1]];
+    if (now.getDay() === base) return !isHoliday(now);
+    if (now.getDay() === (base + 1) % 7) { const y = new Date(now); y.setDate(y.getDate() - 1); return isHoliday(y); }
+    return false;
+  }
+  if (DOW[wm[1]] !== now.getDay()) return false;
+  if (c.includes('第')) {
+    const list = [...c.matchAll(/第([1-5])/g)].map(x => +x[1]);
+    const nth = Math.floor((now.getDate() - 1) / 7) + 1;
+    return list.includes(nth);
+  }
+  return true;
+}
+function todayHours(s, now) {
+  const m = s.hours.match(/(\d{1,2}):(\d{2})〜(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  let o = (+m[1]) * 60 + (+m[2]), c = (+m[3]) * 60 + (+m[4]);
+  if (s.id === 16) { const d = now.getDay(); if (d === 6) c = 22 * 60; if (d === 0) o = 9 * 60; }
+  return [o, c];
+}
+function statusOf(s) {
+  const now = jstNow();
+  if (isClosedToday(s, now)) return {label:'定休日', cls:'closed', open:false};
+  const t = todayHours(s, now);
+  const mins = now.getHours() * 60 + now.getMinutes();
+  if (t && mins < t[0]) return {label:'営業時間前', cls:'closed', open:false};
+  if (t && mins >= t[1]) return {label:'営業時間外', cls:'closed', open:false};
+  return {label:'営業中', cls:'open', open:true};
+}
+
+const photoSvg = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+const pinSvg = `<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const saunaSvg = `<svg viewBox="0 0 24 24"><path d="M12 2c-1 3-3 5-3 8a3 3 0 0 0 6 0c0-3-2-5-3-8z"/><path d="M8 16c-1 2-1 4 0 6"/><path d="M16 16c1 2 1 4 0 6"/></svg>`;
+const igSvg = `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+const webSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`;
+
+function photoHtml(s){ return s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}" loading="lazy">` : `<img class="card-mascot" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">`; }
+function renderCards() {
+  const sorted = getSorted(getFiltered());
+  document.getElementById('count-badge').textContent = sorted.length + 'か所';
+  const scroll = document.getElementById('card-scroll');
+  scroll.innerHTML = sorted.map(s => `
+    <div class="card" id="card-${s.id}">
+      <div class="card-inner">
+        <div class="card-photo" style="background:${s.color}">
+          ${photoHtml(s)}
+          <div class="status-tag ${statusOf(s).cls}">${statusOf(s).label}</div>
+          <div class="sbadge ${s.sauna?'yes':'no'}">${s.sauna?saunaSvg+' サウナあり':'サウナなし'}</div>
+          <div class="dist-tag">車 ${s.dist}分</div>
+        </div>
+        <div class="card-body">
+          <div class="onsen-name">${s.name}</div>
+          <div class="area-row">${pinSvg} ${s.area}</div>
+          <div class="info-grid">
+            <span class="il">営業時間</span><span class="iv">${s.hours.split('（')[0]}</span>
+            <span class="il">定休日</span><span class="iv">${s.closed}</span>
+            <span class="il">料金</span><span class="iv">${s.price}</span>
+          </div>
+          <div class="tag-row">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+          <div class="tattoo-wrap">
+            <button type="button" class="tattoo-btn" aria-expanded="false" onclick="toggleTattoo(this)">タトゥーについて <span class="chev">▾</span></button>
+            <div class="tattoo-panel" hidden>${TATTOO[s.id] || 'タトゥーについての情報は見つかりませんでした'}<div class="tattoo-note">${TATTOO_NOTE}</div></div>
+          </div>
+          ${(s.instagram||s.website)?`<div class="link-btns">
+            ${s.instagram?`<a class="link-btn" href="${s.instagram}" target="_blank" rel="noopener">${igSvg}Instagram</a>`:''}
+            ${s.website?`<a class="link-btn" href="${s.website}" target="_blank" rel="noopener">${webSvg}公式HP</a>`:''}
+          </div>`:''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // dots
+  const dots = document.getElementById('dots');
+  dots.innerHTML = sorted.map((_,i) => `<div class="dot${i===0?' active':''}" data-i="${i}"></div>`).join('');
+
+  scheduleOnsenFocus();
+}
+
+// ===== 横スワイプ：真ん中のカードを大きく見せる =====
+const cardScrollEl = document.getElementById('card-scroll');
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let onsenFocusRaf = null;
+function updateOnsenFocus() {
+  if (!cardScrollEl) return;
+  const cards = cardScrollEl.querySelectorAll('.card');
+  if (cards.length === 0) return;
+  const cr = cardScrollEl.getBoundingClientRect();
+  const center = cr.left + cr.width / 2;
+  let best = null, bestD = Infinity;
+  cards.forEach(card => {
+    const r = card.getBoundingClientRect();
+    const d = Math.abs((r.left + r.width / 2) - center);
+    const t = Math.max(0, 1 - d / Math.max(r.width * 0.9, 1));
+    const inner = card.querySelector('.card-inner');
+    if (inner) {
+      if (REDUCED_MOTION) { inner.style.transform = 'none'; inner.style.opacity = '1'; }
+      else {
+        inner.style.transform = 'scale(' + (0.93 + t * 0.08).toFixed(3) + ')';
+        inner.style.opacity = (0.7 + t * 0.3).toFixed(3);
+      }
+    }
+    if (d < bestD) { bestD = d; best = card; }
+  });
+  cards.forEach(c => c.classList.toggle('is-front', c === best));
+  const idx = [...cards].indexOf(best);
+  document.querySelectorAll('#dots .dot').forEach((dt, j) => dt.classList.toggle('active', j === idx));
+}
+function scheduleOnsenFocus() {
+  if (onsenFocusRaf !== null) return;
+  onsenFocusRaf = requestAnimationFrame(() => { onsenFocusRaf = null; updateOnsenFocus(); });
+}
+if (cardScrollEl) {
+  cardScrollEl.addEventListener('scroll', scheduleOnsenFocus, {passive:true});
+  window.addEventListener('resize', scheduleOnsenFocus);
+}
+
+function renderCmp() {
+  const sorted = [...getFiltered()].sort((a,b) => a.dist - b.dist);
+  document.getElementById('count-badge').textContent = sorted.length + 'か所';
+  document.getElementById('cmp-view').innerHTML = sorted.map(s => { const st = statusOf(s); return `
+    <div class="cmp-row" onclick="openCard(${s.id})">
+      <div>
+        <div class="cmp-name">${s.name}</div>
+        <div class="cmp-area">${s.area}</div>
+        <div><span class="sauna-dot ${s.sauna?'yes':'no'}">${s.sauna?saunaSvg:''} サウナ${s.sauna?'あり':'なし'}</span></div>
+      </div>
+      <div class="cmp-dist">車 ${s.dist}分</div>
+      <div class="status-big">
+        <div class="s-pill ${st.cls}">${st.label}</div>
+        <div class="s-hours">${st.label==='定休日' ? s.closed : s.hours.split('（')[0]}</div>
+      </div>
+    </div>
+  `; }).join('');
+}
+
+function render() { renderCards(); renderCmp(); }
+
+function openCard(id) {
+  switchView('card');
+  const el = document.getElementById('card-' + id);
+  if (el) setTimeout(() => el.scrollIntoView({inline:'center', block:'nearest'}), 30);
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById('card-view').hidden = (v !== 'card');
+  document.getElementById('cmp-view').hidden = (v !== 'cmp');
+  document.getElementById('btn-card').classList.toggle('active', v==='card');
+  document.getElementById('btn-cmp').classList.toggle('active', v==='cmp');
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  currentFilter = chip.dataset.f;
+  render();
+});
+
+render();
+</script>
