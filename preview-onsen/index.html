@@ -440,7 +440,8 @@ function getFiltered() {
   });
 }
 function getSorted(list) {
-  return [...list].sort((a,b) => (statusOf(b).open - statusOf(a).open) || (spots.indexOf(a) - spots.indexOf(b)));
+  // 匹見峡温泉はいつも最初に表示する（匹見愛。2026-12-10 ユーザー希望）
+  return [...list].sort((a,b) => ((b.id === 1) - (a.id === 1)) || (statusOf(b).open - statusOf(a).open) || (spots.indexOf(a) - spots.indexOf(b)));
 }
 
 
