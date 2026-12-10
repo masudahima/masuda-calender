@@ -237,43 +237,7 @@ body{font-size:17px}
 .link-btns{margin-top:9px;padding-top:9px}
 .link-btn{padding:8px 14px;font-size:15px}
 
-/* デザイン刷新：AIっぽさを減らして実在サイト寄りに（2026-12-10） */
-body{background:#f7f6f4}
-.header{background:#fff;border-bottom:1px solid #ece9e4;padding:10px var(--side) 9px}
-.back-btn{background:#f1efe9;color:#444}
-.header-title{color:#222;font-size:18px;letter-spacing:.02em}
-.header-sub{color:#8a8578;font-size:12.5px}
-.header-count{background:#fff;border:1px solid #e3ded2;color:#6b6557}
-.view-toggle{background:#efede8;border:none;border-radius:10px;padding:3px;margin:10px var(--side) 8px}
-.vbtn{padding:8px 0;font-size:15px;border-radius:8px;background:transparent;color:#7a7568}
-.vbtn.active{background:#fff;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.vbtn:first-child{border-right:none}
-.chip{padding:6px 13px;font-size:13.5px;border:1px solid #e3ded2;background:#fff;color:#55504a;border-radius:999px}
-.chip.active{background:#3d348b;border-color:#3d348b;color:#fff}
-.swipe-hint{color:#a39c8d}
-.card-inner{border:1px solid #ece9e4;border-radius:16px;box-shadow:0 4px 18px rgba(60,50,30,.07)}
-.card.is-front .card-inner{border-color:#ece9e4;box-shadow:0 8px 26px rgba(60,50,30,.12)}
-.card-photo{height:158px}
-.sbadge,.status-tag{border-radius:6px;font-size:12px;padding:4px 9px;font-weight:600}
-.dist-tag{border-radius:6px;font-size:12.5px;padding:4px 9px}
-.card-body{padding:13px 15px 14px}
-.onsen-name{font-size:19px;color:#222;letter-spacing:.01em}
-.area-row{font-size:13.5px;color:#8a8578;margin-bottom:9px}
-.info-rows{border-top:1px solid #f0ede6;padding-top:9px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
-.info-row{display:flex;align-items:baseline;gap:7px;font-size:14.5px;color:#3a372f;line-height:1.45}
-.info-row svg{width:15px;height:15px;stroke:#b0a892;fill:none;stroke-width:2;flex-shrink:0;transform:translateY(2px)}
-.info-sub{color:#8a8578;font-size:13px}
-.price-row{font-weight:600}
-.tag{background:#fff;border:1px solid #e3ded2;color:#6b6557;border-radius:999px;font-size:12.5px;padding:3px 10px;font-weight:500}
-.tattoo-wrap{margin-top:11px;border-top:1px solid #f0ede6;padding-top:10px}
-.tattoo-btn{border:none;background:none;color:#3d348b;font-weight:600;font-size:14px;padding:2px 0}
-.tattoo-panel{background:#f7f5ef;border-radius:10px}
-.link-btns{border-top:1px solid #f0ede6}
-.link-btn{flex:1;justify-content:center;border:1px solid #e3ded2;border-radius:10px;font-size:14.5px;color:#3a372f;padding:9px 0}
 
-.header .view-toggle{background:#efede8;border-radius:10px;padding:3px;margin:9px 0 2px}
-.header .vbtn{padding:8px 0;font-size:15px;font-weight:600;border-radius:8px;background:transparent;color:#7a7568}
-.header .vbtn.active{background:#fff;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 </style>
 
 <div class="header">
@@ -583,9 +547,10 @@ function renderCards() {
         <div class="card-body">
           <div class="onsen-name">${s.name}</div>
           <div class="area-row">${pinSvg} ${s.area}</div>
-          <div class="info-rows">
-            <div class="info-row">${clockSvg}<span>${s.hours.split('（')[0]}</span><span class="info-sub">定休日 ${s.closed}</span></div>
-            <div class="info-row price-row">${yenSvg}<span>${s.price}</span></div>
+          <div class="info-grid">
+            <span class="il">営業時間</span><span class="iv">${s.hours.split('（')[0]}</span>
+            <span class="il">定休日</span><span class="iv">${s.closed}</span>
+            <span class="il">料金</span><span class="iv">${s.price}</span>
           </div>
           <div class="tag-row">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
           <div class="tattoo-wrap">
