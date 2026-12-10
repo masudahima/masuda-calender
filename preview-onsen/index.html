@@ -499,7 +499,7 @@ const webSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d
 function photoHtml(s){ return s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}" loading="lazy">` : `<img class="card-mascot" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">`; }
 function renderCards() {
   const sorted = getSorted(getFiltered());
-  document.getElementById('count-badge').textContent = sorted.length + 'か所';
+  document.getElementById('count-badge').textContent = '全' + spots.length + 'か所';
   const scroll = document.getElementById('card-scroll');
   scroll.innerHTML = sorted.map(s => `
     <div class="card" id="card-${s.id}">
@@ -579,7 +579,7 @@ if (cardScrollEl) {
 
 function renderCmp() {
   const sorted = [...getFiltered()].sort((a,b) => a.dist - b.dist);
-  document.getElementById('count-badge').textContent = sorted.length + 'か所';
+  document.getElementById('count-badge').textContent = '全' + spots.length + 'か所';
   document.getElementById('cmp-view').innerHTML = sorted.map(s => { const st = statusOf(s); return `
     <div class="cmp-row" onclick="openCard(${s.id})">
       <div>
