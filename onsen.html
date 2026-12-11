@@ -302,24 +302,24 @@ const spots = [
   {
     id:1, name:"匹見峡温泉 やすらぎの湯", area:"匹見（益田市）", filter:["masuda"],
     dist:50, sauna:true, open:true,
-    hours:"10:00〜20:00（最終受付 19:30）", closed:"毎週月曜日",
-    price:"大人 550円 / 子供 270円",
+    hours:"11:00〜20:00（最終受付 19:00）", closed:"毎週月・火曜日（祝日の場合は営業し、定休日が振替）",
+    price:"大人（中学生以上）600円 / 小人（小学生）300円 / 乳幼児無料",
     tags:["露天風呂","サウナ","渓谷ビュー"],
     color:"#2d6e55", img:"https://yasuragi-onsen.jp/files/libs/170/202011021505164485.jpg?1604297117", instagram:"", website:"https://yasuragi-onsen.jp/"
   },
   {
     id:2, name:"美都温泉 湯元館", area:"美都（益田市）", filter:["masuda"],
     dist:30, sauna:true, open:true,
-    hours:"10:00〜21:00（最終受付 20:30）", closed:"毎週火曜日",
-    price:"大人 620円 / 子供 310円",
+    hours:"8:00〜21:00（最終受付 20:30）", closed:"毎週水曜日（祝日の場合は営業）",
+    price:"大人（高校生以上）600円 / 小人（小・中学生）400円 / 幼児無料",
     tags:["露天風呂","サウナ","休憩室あり"],
     color:"#6d4c8a", img:"https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/onsen-mito.jpg", instagram:"https://www.instagram.com/mito_onsen/", website:"https://mito-onsen.com/"
   },
   {
     id:3, name:"柿木温泉", area:"吉賀町", filter:["tsuwano"],
     dist:40, sauna:false, open:true,
-    hours:"10:00〜21:00（最終受付 20:30）", closed:"第2・第4水曜日",
-    price:"大人 500円 / 子供 250円",
+    hours:"夏期（4〜11月）11:00〜20:00（最終受付 19:30）、冬期（12〜3月）11:00〜19:00（最終受付 18:30）", closed:"毎週水曜日",
+    price:"大人（中学生以上）650円 / 子供（小学生）250円 / 幼児無料",
     tags:["源泉かけ流し","内湯"],
     color:"#5c4a8a", img:"https://storage.e.jimdo.com/cdn-cgi/image/quality=85,fit=scale-down,format=auto,width=2560,height=1928/image/419215994/7d5db2c8-251e-4ec9-8fe6-a0eedef0ac2f.jpg", instagram:"", website:"https://hatonoyu.jimdosite.com/"
   },
@@ -335,16 +335,16 @@ const spots = [
   {
     id:6, name:"萩阿武温泉 ゆとりの里", area:"萩市", filter:["hagi","yamaguchi"],
     dist:70, sauna:true, open:true,
-    hours:"10:00〜21:00（最終受付 20:30）", closed:"第1・第3火曜日",
-    price:"大人 650円 / 子供 320円",
+    hours:"10:00〜20:00（最終受付 19:30）", closed:"毎週火曜日（祝日を除く）",
+    price:"市外：大人（中学生以上）700円 / 小人（小学生）300円（萩市民：大人550円 / 小人250円）サウナ込み",
     tags:["露天風呂","サウナ","食事処"],
     color:"#3d6648", img:"https://image.jimcdn.com/app/cms/image/transf/dimension=225x10000:format=jpg/path/sa6f191f93d551b80/image/ide4ee15c21c787e8/version/1705557214/image.jpg", instagram:"https://www.instagram.com/hagi_abugawa_onsen/", website:"https://hagiabugawaonsenpark.jimdofree.com/"
   },
   {
     id:7, name:"願成就温泉", area:"山口市阿東", filter:["hagi","yamaguchi"],
     dist:75, sauna:false, open:true,
-    hours:"10:00〜20:00（最終受付 19:30）", closed:"不定休",
-    price:"大人 500円 / 子供 250円",
+    hours:"9:00〜21:00（最終受付 20:30）", closed:"毎月第3水曜日",
+    price:"大人520円 / 小学生300円 / 未就学児無料",
     tags:["源泉かけ流し","内湯"],
     color:"#5a4060", img:"https://static.wixstatic.com/media/aa4ff6_c9f5adcfdbad4330b8b6b064c8e60678~mv2.jpg/v1/crop/x_0,y_100,w_1850,h_704/fill/w_1208,h_460,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Photo%20Resizer%202025_04_18_02_13_41_edited.jpg", instagram:"", website:"https://www.ganjojuonsen.com/"
   },
@@ -352,8 +352,8 @@ const spots = [
   {
     id:9, name:"長門湯本温泉 恩湯", area:"長門市", filter:["yamaguchi"],
     dist:90, sauna:true, open:true,
-    hours:"6:00〜22:00（最終受付 21:30）", closed:"不定休",
-    price:"大人 700円 / 子供 350円",
+    hours:"10:00〜22:00（最終受付は公式に明記なし）", closed:"不定休",
+    price:"大人990円 / 子ども（4〜12才）500円 / 3才以下無料",
     tags:["源泉かけ流し","歴史的温泉地","早朝営業"],
     color:"#3d6648", img:"https://yumotoonsen.com/wp-content/uploads/2026/10/onto-bath-men-202507.jpg", instagram:"https://www.instagram.com/onto_nagatoyumoto/", website:"https://www.onto.jp/"
   },
@@ -402,7 +402,7 @@ const spots = [
   {
     id:15, name:"益田温泉 MASCOS HOTEL", area:"駅前町（益田市）", filter:["masuda"],
     dist:5, sauna:true, open:true,
-    hours:"11:00〜22:00（日帰り入浴・120分まで）", closed:"なし",
+    hours:"11:00〜22:00（日帰り入浴・120分まで）", closed:"公式に定休日の明記なし",
     price:"日帰り 日中 1,210円 / 夜間 1,650円（タオルセット込）",
     tags:["天然温泉","サウナ","駅前","美人の湯"],
     color:"#3d5a6e", img:"https://mascoshotel.com/wp/wp-content/themes/mascoshotel/assets/images/onsen/img_onsen_1.jpg", instagram:"https://www.instagram.com/mascoshotel/", website:"https://mascoshotel.com/hot-spring/"
@@ -424,7 +424,7 @@ const spots = [
 {"id": 21, "name": "木部谷温泉 松乃湯", "area": "柿木村木部谷（吉賀町）", "filter": ["tsuwano"], "dist": 60, "sauna": false, "hours": "10:00～16:00（最終受付は未確認）※不定期営業、営業日は公式Instagramで案内", "closed": "不定休（不定期営業）", "price": "大人600円、子ども（13歳未満）300円、3歳未満無料", "tags": ["約25分に一度吹き上がる間欠泉", "源泉かけ流し", "含二酸化炭素・塩化物・炭酸水素塩泉", "昭和レトロ・こたつの休憩室"], "color": "#8a5a44", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/5412-kibetanionsen-001.jpg", "instagram": "https://www.instagram.com/kibedani.onsen_matsunoyu/", "website": "https://www.instagram.com/kibedani.onsen_matsunoyu/", "other": true, "statusLabel": "不定期営業"},
 {"id": 22, "name": "芸北温泉 芸北オークガーデン", "area": "芸北・細見（北広島町）", "filter": [], "dist": 85, "sauna": true, "hours": "平日10:00～20:00（最終受付19:00）、土日祝10:00～21:00（最終受付20:00）", "closed": "なし（施設点検のため臨時休業あり）", "price": "大人700円、小学生300円、幼児200円、3歳未満無料", "tags": ["標高約600mの高原", "中国山地を望む露天風呂", "遠赤外線サウナ", "単純弱放射能冷鉱泉"], "color": "#5e7a3d", "img": "", "instagram": "", "website": "https://g-oak.jp/"},
 {"id": 23, "name": "国民宿舎 千畳苑（ヘルストン展望大浴場）", "area": "下府町（浜田市）", "filter": ["hamada"], "dist": 60, "sauna": false, "hours": "日帰り入浴 10:00～20:00（火曜は清掃のため13:00～20:00、夏季7月中旬～8月下旬は17:00～20:00）", "closed": "年中無休（しまね観光ナビ）", "price": "大人550円、小学生350円、幼児200円", "tags": ["日本海を望む最上階の展望大浴場", "ヘルストン人工温泉（天然温泉ではない）", "打ち風呂・白湯・泡風呂", "夕日と漁火が見える"], "color": "#7a4a6e", "img": "https://www.senjoen.net/images/bath01.jpg", "instagram": "https://www.instagram.com/shimane.hotel.senjoen/", "website": "https://www.senjoen.net/bath.html"},
-{"id": 24, "name": "美又温泉 かめや旅館", "area": "金城町（浜田市）", "filter": ["hamada"], "dist": 70, "sauna": false, "hours": "日帰り入浴 14:00～20:00（はまナビ）", "closed": "毎週火曜日（しまね観光ナビ）", "price": "大人510円、小・中学生360円（はまナビ）。しまね観光ナビは中学生360円・小学生250円と表記が異なる", "tags": ["美肌の湯・美又温泉", "旅館の外来入浴", "山里料理が自慢の宿", "とろとろの湯ざわり"], "color": "#4a6e7a", "img": "https://kankou-hamada.or.jp/wp/wp-content/uploads/2023/12/IMG_2270.jpg", "instagram": "", "website": "https://kankou-hamada.or.jp/guidepost/23954"},
+{"id": 24, "name": "美又温泉 かめや旅館", "area": "金城町（浜田市）", "filter": ["hamada"], "dist": 70, "sauna": false, "hours": "日帰り入浴 14:00～20:00（はまナビ。しまね観光ナビは11:00～20:00と表記が異なる）", "closed": "毎週火曜日（しまね観光ナビ）", "price": "大人510円、小・中学生360円（はまナビ）。しまね観光ナビは中学生360円・小学生250円と表記が異なる", "tags": ["美肌の湯・美又温泉", "旅館の外来入浴", "山里料理が自慢の宿", "とろとろの湯ざわり"], "color": "#4a6e7a", "img": "https://kankou-hamada.or.jp/wp/wp-content/uploads/2023/12/IMG_2270.jpg", "instagram": "", "website": "https://kankou-hamada.or.jp/guidepost/23954"},
 {"id": 25, "name": "美又温泉うるる", "area": "金城町（浜田市）", "filter": ["hamada"], "dist": 70, "sauna": true, "hours": "未確認（2026年12月20日オープン予定。公式は詳細を美肌パスポートMEGURUで案内）", "closed": "未確認", "price": "未確認（MEGURU登録で大人200円引きの案内のみ公式確認）", "tags": ["2026年12月20日オープンの新施設", "源泉かけ流し＋露天風呂", "美又温泉水の水風呂付きサウナ", "貸切風呂3室（1室サウナ付き）"], "color": "#7a5b3a", "img": "https://kankou-hamada.or.jp/wp/wp-content/uploads/2026/12/923592E6-E519-4AD2-ABB1-6CB97447B2D6.jpg", "instagram": "", "website": "https://kankou-hamada.or.jp/guidepost/38270", "other": true, "statusLabel": "12/20オープン予定"},
 {"id": 26, "name": "湯屋温泉元湯 子安華湯館", "area": "金城町（浜田市）", "filter": ["hamada"], "dist": 70, "sauna": false, "hours": "月～土・祝日 14:00～21:00、日曜 12:00～21:00（年末年始・お盆を除く）", "closed": "年中無休（保守点検の休業日あり）", "price": "大人・中学生500円、小学生250円、幼児無料", "tags": ["きんたの里の元湯", "ラドンを含む弱アルカリ性冷鉱泉", "高台で眺めがよい", "季節のゆず湯（11～12月の土曜）"], "color": "#3d6648", "img": "https://kankou-hamada.or.jp/wp/wp-content/uploads/2020/08/4AI9819.jpg", "instagram": "", "website": "https://kankou-hamada.or.jp/guidepost/6190"},
 {"id": 27, "name": "旭温泉 しろつの荘（本館）", "area": "旭町（浜田市）", "filter": ["hamada"], "dist": 75, "sauna": false, "hours": "未確認（しまね観光ナビに営業時間の記載なし。過去の特集記事では9:00～21:00）", "closed": "本館は不定休（別館は休業中）", "price": "本館500円、家族風呂は1人800円・2人1,500円・3人2,100円（しまね観光ナビ）", "tags": ["旭温泉の旅館で日帰り可", "アルカリ性単純泉", "家族風呂あり", "温泉総選挙・歴史文化部門1位の温泉地"], "color": "#6e3d54", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1581_1.jpg", "instagram": "", "website": "https://www.kankou-shimane.com/destination/21428"},
@@ -485,6 +485,8 @@ function isClosedToday(s, now) {
   if (!c || c.includes('なし') || c.includes('不定休')) return false;
   const wm = c.match(/([日月火水木金土])曜日/);
   if (!wm) return false;
+  const multi = c.match(/毎週([日月火水木金土](?:・[日月火水木金土])+)曜日/);
+  if (multi) return multi[1].split('・').some(d => DOW[d] === now.getDay()) && !isHoliday(now);
   if (c.includes('翌日')) {
     // 定休日が祝日と重なったら翌日にずれる型（例：毎週月曜日（祝日の場合は翌日））
     const base = DOW[wm[1]];
@@ -505,6 +507,7 @@ function todayHours(s, now) {
   if (!m) return null;
   let o = (+m[1]) * 60 + (+m[2]), c = (+m[3]) * 60 + (+m[4]);
   if (s.id === 16) { const d = now.getDay(); if (d === 6) c = 22 * 60; if (d === 0) o = 9 * 60; }
+  if (s.id === 3) { const mo = now.getMonth() + 1; if (mo === 12 || mo <= 3) c = 19 * 60; }
   return [o, c];
 }
 function statusOf(s) {
