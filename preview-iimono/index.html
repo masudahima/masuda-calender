@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>石見のいいもの｜益田ひまじゃない</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&display=swap">
+<style>
+:root{--primary:#7c3aed;--primary-light:#ede9fe;--bg:#f5f3ff;--surface:#fff;--fg:#1e1b2e;--fg-2:#4a4560;--fg-3:#7c7592;--border:#e4e0f2;--side:max(16px,env(safe-area-inset-left,0px));color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--fg)}
+.header{position:sticky;top:0;z-index:20;background:var(--primary);padding:13px var(--side) 11px;display:flex;align-items:center;gap:10px}
+.header-text{flex:1}
+.header-title{font-size:22px;font-weight:700;color:#fff}
+.header-sub{font-size:13px;color:rgba(255,255,255,.75);margin-top:2px}
+.header-count{background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:6px 14px;border-radius:20px;white-space:nowrap}
+.content{padding:14px var(--side) 36px;max-width:640px;margin:0 auto}
+.lead{font-size:15px;line-height:1.7;color:var(--fg-2)}
+.pr{font-size:12px;color:var(--fg-3);margin-top:6px}
+.filter-wrap{overflow-x:auto;scrollbar-width:none;margin:14px calc(var(--side) * -1) 4px}
+.filter-wrap::-webkit-scrollbar{display:none}
+.filter-bar{display:flex;gap:8px;padding:0 var(--side) 2px;width:max-content}
+.chip{padding:9px 16px;border-radius:24px;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;border:2px solid var(--border);background:var(--surface);color:var(--fg-2);font-family:inherit}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.cat-title{font-size:18px;font-weight:700;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
+.cat-count{font-size:13px;font-weight:500;color:var(--fg-3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.place{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 10px;border-radius:12px}
+.price{font-size:16px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;white-space:nowrap}
+.name{font-size:16px;font-weight:700;line-height:1.45}
+.note{font-size:13px;color:var(--fg-2);line-height:1.6;margin:5px 0 12px}
+.buy{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:11px 0;border-radius:12px}
+.foot{font-size:12px;color:var(--fg-3);line-height:1.7;margin-top:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-text">
+    <div class="header-title">石見のいいもの</div>
+    <div class="header-sub">益田・島根西部のおすすめ</div>
+  </div>
+  <div class="header-count">全34件</div>
+</header>
+<main class="content">
+  <p class="lead">益田・石見のいいものだけ集めました。地元に住む子育てママが選ぶ、地酒・干物・赤てん・塩など。</p>
+  <p class="pr">※このページにはアフィリエイトリンクを含みます</p>
+  <div class="filter-wrap"><div class="filter-bar" id="filter">
+    <button class="chip active" data-f="all">すべて</button>
+    <button class="chip" data-f="masuda">益田市</button>
+    <button class="chip" data-f="hamada">浜田市</button>
+    <button class="chip" data-f="tsuwano">津和野・吉賀</button>
+    <button class="chip" data-f="other">その他</button>
+  </div></div>
+<section class="cat" data-cat="酒"><h2 class="cat-title">酒<span class="cat-count">12件</span></h2>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市（桑原酒場）</span></div>
+  <h3 class="name">扶桑鶴 純米酒 720ml</h3>
+  <p class="note">高津川の伏流水、益田の代表酒</p>
+  <a class="buy" href="https://item.rakuten.co.jp/liquor-shop-sonoma/nih-j-0065/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市（桑原酒場）</span></div>
+  <h3 class="name">扶桑鶴 純米 生原酒 720ml</h3>
+  <p class="note">濃厚な生原酒、酒好き向け</p>
+  <a class="buy" href="https://item.rakuten.co.jp/meishu-honpo/50052/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市匹見町（岡田屋本店）</span><span class="price">3,960円</span></div>
+  <h3 class="name">山葵焼酎 わさび 1800ml</h3>
+  <p class="note">匹見のわさび丸ごと、ツーンと香る</p>
+  <a class="buy" href="https://item.rakuten.co.jp/kyoedaya/okada-501a" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市（岡田屋本店・美都の柚子）</span></div>
+  <h3 class="name">菊弥栄 ゆずゆず 720ml</h3>
+  <p class="note">柚子リキュール、女性にも飲みやすい</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000647/?s-id=review_pc_il_item_03_image" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市</span><span class="price">3,480円</span></div>
+  <h3 class="name">菊弥栄 ゆずゆず 720ml×2本</h3>
+  <p class="note">まとめ買い・贈り物に</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10001157/?rafcid=wsc_i_is_1031523723006735261" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span><span class="price">4,080円</span></div>
+  <h3 class="name">のどぐろ干物＆石見漁師酒 純米酒セット</h3>
+  <p class="note">干物と地酒のセット、父の日・敬老の日</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/papa2010sph7-3/?s-id=review_pc_il_item_03_floating" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市三隅町（日本海酒造）</span></div>
+  <h3 class="name">環日本海 純米大吟醸 水澄みの里 斗瓶囲い 720ml</h3>
+  <p class="note">品評会出品レベルの雫酒、特別な日に</p>
+  <a class="buy" href="https://item.rakuten.co.jp/bishunomikawaya/0211-kan-miz-jdgt-011/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="tsuwano">
+  <div class="card-top"><span class="place">津和野町（華泉酒造）</span><span class="price">4,510円</span></div>
+  <h3 class="name">大吟醸華泉 300ml×2本</h3>
+  <p class="note">青野山の伏流水、小瓶で試しやすい</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000276/?variantId=10000276" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="tsuwano">
+  <div class="card-top"><span class="place">津和野町（華泉酒造・津和野産佐香錦）</span><span class="price">4,980円</span></div>
+  <h3 class="name">純米吟醸「奏（そう）」720ml×2本</h3>
+  <p class="note">津和野の米と水で醸す酒</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000277/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="other">
+  <div class="card-top"><span class="place">大田市温泉津町（若林酒造）</span></div>
+  <h3 class="name">開春 イ宛（おん）生もと木桶仕込 1800ml</h3>
+  <p class="note">生もと・木桶・低精白の個性派</p>
+  <a class="buy" href="https://item.rakuten.co.jp/sakemirai/kaishun5276/?variantId=kaishun003" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="other">
+  <div class="card-top"><span class="place">大田市（一宮酒造）</span></div>
+  <h3 class="name">大吟醸「石見銀山」720ml＆いも代官720mlセット</h3>
+  <p class="note">世界遺産の名を冠した大吟醸と芋焼酎</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000364/?rafcid=wsc_i_is_1091039998269588513" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市本町・右田本店、島根県産佐香錦</span><span class="price">2,046円</span></div>
+  <h3 class="name">宗味 佐香錦純米吟醸酒 720ml</h3>
+  <p class="note">益田市本町の右田本店、島根県産佐香錦の純米吟醸</p>
+  <a class="buy" href="https://item.rakuten.co.jp/yamaguchikaiseidou/10002635-141/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+</section>
+<section class="cat" data-cat="食品"><h2 class="cat-title">食品<span class="cat-count">21件</span></h2>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（浜田港・大磯）</span><span class="price">4,980円</span></div>
+  <h3 class="name">のどぐろ干物 6枚詰め（1枚70g前後）</h3>
+  <p class="note">白身のトロ、浜田の誇り。贈り物にも</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/nd1204h-3/?scid=af_pc_etc&amp;sc2id=af_101_0_0" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span></div>
+  <h3 class="name">のどぐろ干物 最小サイズ70g前後6枚 簡易包装</h3>
+  <p class="note">自宅用の簡易包装で少しお得に</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/nodo70h6m1-3/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span></div>
+  <h3 class="name">のどぐろ干物 115g前後 1枚</h3>
+  <p class="note">まず1枚試したい人向け</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/nd115_1/?rafcid=wsc_i_is_1085081641072124126" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（ブランド鯵）</span></div>
+  <h3 class="name">どんちっちアジ干物 122〜150g 3枚×2袋</h3>
+  <p class="note">脂質10%以上のブランド鯵</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/donaji122g3mh2-3/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span></div>
+  <h3 class="name">海太郎水産どんちっちアジ干物セット 7枚</h3>
+  <p class="note">釣り系コラボ、数量限定の話題性</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/umitarou-donaji100g7-3/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（山本蒲鉾店）</span></div>
+  <h3 class="name">冷凍生 赤てん 3枚入り×5袋</h3>
+  <p class="note">地元でもあまり売ってない揚げる前の生</p>
+  <a class="buy" href="https://item.rakuten.co.jp/isomaru/namaakaten3m5-3/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（江木蒲鉾店）</span><span class="price">2,680円〜</span></div>
+  <h3 class="name">江木なうなう 赤てん 5枚入袋入りセット</h3>
+  <p class="note">浜田のソウルフード、ピリ辛</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000890/?scid=af_pc_etc&amp;sc2id=af_101_0_0" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（江木蒲鉾店）</span></div>
+  <h3 class="name">江木なうなう赤てん ギフト化粧箱入 10枚/20枚</h3>
+  <p class="note">ケンミンSHOW紹介、贈答用</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000162/?s-id=review_pc_il_item_03_text" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田名物（製造は松江市）</span><span class="price">2,039円〜</span></div>
+  <h3 class="name">寿隆 赤天（冷蔵便）</h3>
+  <p class="note">赤てん食べ比べの比較枠</p>
+  <a class="buy" href="https://item.rakuten.co.jp/mishimasuisan/akaten/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（浜田ライフセービングクラブ）</span></div>
+  <h3 class="name">浜守の荒塩 80g×3個</h3>
+  <p class="note">ライフセーバーが作る塩、物語が強い</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10000858" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span></div>
+  <h3 class="name">浜守の塩ぽん 220ml×2本</h3>
+  <p class="note">藻塩の塩ポン酢、鍋の季節に</p>
+  <a class="buy" href="https://item.rakuten.co.jp/en-musubi/10001737/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市</span><span class="price">3,657円</span></div>
+  <h3 class="name">浜守の塩だれ 220g×3本セット</h3>
+  <p class="note">焼肉のたれ、日常使い</p>
+  <a class="buy" href="https://item.rakuten.co.jp/jigemonshop/shiodare/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（みずすまし）</span></div>
+  <h3 class="name">里山のアイス12個セット（6種×各2個）</h3>
+  <p class="note">里山の素材アイス、夏の紹介に</p>
+  <a class="buy" href="https://item.rakuten.co.jp/jigemonshop/sato-ice-12/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市七尾町・益田製茶</span><span class="price">1,588円</span></div>
+  <h3 class="name">特撰わかめ茶漬け 80g×3個</h3>
+  <p class="note">益田市七尾町の益田製茶</p>
+  <a class="buy" href="https://item.rakuten.co.jp/yamaguchikaiseidou/10003395-31/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="masuda">
+  <div class="card-top"><span class="place">益田市美都町、益田市産ゆず果汁（配送元は松江市表記）</span><span class="price">5,913円</span></div>
+  <h3 class="name">美都ゆずサイダー 250ml×12本</h3>
+  <p class="note">益田市美都町のゆず果汁を使ったサイダー</p>
+  <a class="buy" href="https://item.rakuten.co.jp/jigemonshop/yuzusaida/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="tsuwano">
+  <div class="card-top"><span class="place">津和野町直地・河田園</span><span class="price">648円</span></div>
+  <h3 class="name">津和野の柚子粉末 80g</h3>
+  <p class="note">津和野町直地の河田園</p>
+  <a class="buy" href="https://item.rakuten.co.jp/yamaguchikaiseidou/10003012/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市原井町・シーライフ（のどぐろ産地は変動注記あり）</span><span class="price">4,480円</span></div>
+  <h3 class="name">のどぐろ干物入り 浜田港の干物セット「縁」</h3>
+  <p class="note">浜田市原井町のシーライフ</p>
+  <a class="buy" href="https://item.rakuten.co.jp/sanintoretatehonpo/sl-gs-e/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市弥栄町の棚田で原料穀類を輪作と記載</span><span class="price">1,922円</span></div>
+  <h3 class="name">無添加 やさかみそ（麦味噌）500g×2個</h3>
+  <p class="note">浜田市弥栄町の棚田で育てた原料の麦味噌</p>
+  <a class="buy" href="https://item.rakuten.co.jp/yuukiya0097/yy-b-6079-1/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="tsuwano">
+  <div class="card-top"><span class="place">吉賀町注連川・高津川清流米（発送は松江市表記）</span><span class="price">3,580円</span></div>
+  <h3 class="name">令和8年産 吉賀町『注連川の糧』きぬむすめ 白米2kg</h3>
+  <p class="note">吉賀町注連川の高津川清流米</p>
+  <a class="buy" href="https://item.rakuten.co.jp/fujimoto-rice-shop/a0080/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="tsuwano">
+  <div class="card-top"><span class="place">吉賀町六日市・GBA、猪肉は島根県産</span><span class="price">5,980円</span></div>
+  <h3 class="name">よしか町キッチン イノシシ100%ハンバーグ ガーリック4個</h3>
+  <p class="note">吉賀町六日市、島根県産の猪肉</p>
+  <a class="buy" href="https://item.rakuten.co.jp/ryousouya/4189-20117/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市・江木蒲鉾店（店舗は広島）</span><span class="price">3,260円〜</span></div>
+  <h3 class="name">江木なうなう 赤てん 食べ比べ 大辛</h3>
+  <p class="note">浜田市の江木蒲鉾店、辛さの食べ比べ</p>
+  <a class="buy" href="https://item.rakuten.co.jp/mishimasuisan/akaten-tabekurabe/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+</section>
+<section class="cat" data-cat="工芸"><h2 class="cat-title">工芸<span class="cat-count">1件</span></h2>
+<article class="card" data-region="hamada">
+  <div class="card-top"><span class="place">浜田市（亀谷窯業）</span><span class="price">5,170円</span></div>
+  <h3 class="name">石州瓦 瓦プランター 飾り瓦 巴紋</h3>
+  <p class="note">日本三大瓦の赤い瓦を鉢カバーに</p>
+  <a class="buy" href="https://item.rakuten.co.jp/auc-yabumoto/tomoe-br-01/" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+</article>
+</section>
+
+  <p class="foot">価格は2026年12月18日に確認した時点のものです。価格や在庫は変わる場合がありますので、購入前に商品ページでご確認ください。</p>
+</main>
+<script>
+document.getElementById('filter').addEventListener('click',function(e){
+  var btn=e.target.closest('.chip');if(!btn)return;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c===btn)});
+  var f=btn.dataset.f;
+  document.querySelectorAll('.card').forEach(function(card){
+    card.hidden = f!=='all' && card.dataset.region!==f;
+  });
+  document.querySelectorAll('.cat').forEach(function(sec){
+    sec.hidden = !sec.querySelector('.card:not([hidden])');
+  });
+});
+</script>
+</body>
+</html>
