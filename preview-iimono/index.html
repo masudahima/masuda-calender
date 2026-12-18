@@ -5,31 +5,31 @@
 <title>石見のいいもの｜益田ひまじゃない</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&family=Zen+Maru+Gothic:wght@700;900&family=Yomogi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;700;800&display=swap">
 <style>
 :root{--primary:#7c3aed;--primary-dark:#5b21b6;--primary-light:#ede9fe;--sky:#38bdf8;--turq:#14b8a6;--pink:#f472b6;--lime:#84cc16;--orange:#fb923c;--kawara:#b4552d;--bg:#fdfcff;--surface:#fff;--fg:#2a2440;--fg-2:#554e70;--fg-3:#8a84a3;--border:#ddd3f5;--side:max(16px,env(safe-area-inset-left,0px));color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans JP',sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;background-color:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(124,58,237,.07) 1.6px,transparent 0),linear-gradient(45deg,rgba(56,189,248,.045) 25%,transparent 25%,transparent 75%,rgba(56,189,248,.045) 75%);background-size:26px 26px,44px 44px}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-spacing:.015em;color:var(--fg);-webkit-font-smoothing:antialiased;background-color:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(124,58,237,.07) 1.6px,transparent 0),linear-gradient(45deg,rgba(56,189,248,.045) 25%,transparent 25%,transparent 75%,rgba(56,189,248,.045) 75%);background-size:26px 26px,44px 44px}
 .header{position:sticky;top:0;z-index:20;background:var(--primary);padding:18px var(--side) 22px;display:flex;align-items:center;gap:10px;overflow:hidden}
 .header::before{content:"";position:absolute;right:-34px;top:-44px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:-58px 34px 0 -34px rgba(56,189,248,.55),-118px 8px 0 -46px rgba(244,114,182,.5)}
 .header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:radial-gradient(circle at 10px -4px,transparent 11px,var(--bg) 12px);background-size:24px 12px;background-repeat:repeat-x}
 .header-text{flex:1;position:relative;z-index:1}
-.header-title{font-family:'Zen Maru Gothic',sans-serif;font-size:31px;font-weight:900;letter-spacing:.04em;color:#fff;line-height:1.2;text-shadow:2px 2px 0 rgba(91,33,182,.55)}
-.header-sub{font-family:'Yomogi',cursive;font-size:16px;color:#bae6fd;margin-top:2px;transform:rotate(-1deg);display:inline-block}
-.header-count{position:relative;z-index:1;background:#fff;color:var(--primary-dark);font-family:'Zen Maru Gothic',sans-serif;font-size:14px;font-weight:900;padding:9px 13px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;white-space:nowrap;box-shadow:0 2px 0 rgba(91,33,182,.35)}
+.header-title{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:30px;font-weight:800;letter-spacing:.09em;color:#fff;line-height:1.25;text-shadow:0 1px 0 rgba(91,33,182,.45)}
+.header-sub{font-family:'Noto Sans JP',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.14em;color:#e0f2fe;margin-top:5px}
+.header-count{position:relative;z-index:1;background:#fff;color:var(--primary-dark);font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.04em;padding:9px 13px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;white-space:nowrap;box-shadow:0 2px 0 rgba(91,33,182,.35)}
 .content{padding:18px var(--side) 44px;max-width:640px;margin:0 auto}
-.lead{font-family:'Yomogi',cursive;font-size:16.5px;line-height:1.7;color:var(--primary-dark);text-align:center;padding:0 6px}
+.lead{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:15px;font-weight:600;line-height:1.85;letter-spacing:.04em;word-break:auto-phrase;text-wrap:balance;color:var(--primary-dark);text-align:center;padding:0 10px}
 .lead::before,.lead::after{content:"●";font-size:9px;vertical-align:3px;margin:0 8px}
 .lead::before{color:var(--pink)}
 .lead::after{color:var(--turq)}
-.pr{font-size:12px;color:var(--fg-3);margin-top:6px;text-align:center}
+.pr{font-size:11.5px;letter-spacing:.03em;color:var(--fg-3);margin-top:6px;text-align:center}
 .filter-wrap{overflow-x:auto;scrollbar-width:none;margin:16px calc(var(--side) * -1) 2px}
 .filter-wrap::-webkit-scrollbar{display:none}
 .filter-bar{display:flex;gap:8px;padding:3px var(--side);width:max-content}
-.chip{padding:8px 17px;border-radius:999px;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:900;white-space:nowrap;cursor:pointer;border:2px dashed #c4b5fd;background:#fff;color:var(--fg-2);transition:background .15s,color .15s,border-color .15s}
+.chip{padding:8px 17px;border-radius:999px;font-family:'Zen Maru Gothic',sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap;cursor:pointer;border:2px dashed #c4b5fd;background:#fff;color:var(--fg-2);transition:background .15s,color .15s,border-color .15s}
 .chip.active{background:var(--primary);border:2px solid var(--primary);color:#fff;box-shadow:0 2px 0 var(--primary-dark)}
 .chip:focus-visible,.buy:focus-visible{outline:3px solid rgba(56,189,248,.65);outline-offset:2px}
-.cat-title{font-family:'Zen Maru Gothic',sans-serif;font-size:23px;font-weight:900;letter-spacing:.03em;margin:30px 0 14px;display:flex;align-items:center;gap:10px;color:var(--primary-dark)}
+.cat-title{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:700;letter-spacing:.06em;margin:30px 0 14px;display:flex;align-items:center;gap:10px;color:var(--primary-dark)}
 .cat-title::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--pink);box-shadow:inset 0 0 0 3.5px #fff,0 0 0 2px var(--pink);flex:0 0 15px}
 .cat:nth-of-type(2) .cat-title::before{background:var(--turq);box-shadow:inset 0 0 0 3.5px #fff,0 0 0 2px var(--turq)}
 .cat:nth-of-type(3) .cat-title::before{background:var(--orange);box-shadow:inset 0 0 0 3.5px #fff,0 0 0 2px var(--orange)}
@@ -37,18 +37,18 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--fg);-webkit-font-smoothin
 .card{display:flex;background-color:var(--surface);background-image:repeating-linear-gradient(45deg,rgba(124,58,237,.035) 0 8px,transparent 8px 16px);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:13px;box-shadow:0 2px 0 rgba(124,58,237,.12)}
 .thumb{width:118px;flex:0 0 118px;align-self:stretch;object-fit:contain;background:#fff;display:block;padding:10px 6px;border-right:2px dashed var(--border)}
 .thumb-none{display:flex;align-items:center;justify-content:center;background-color:#f5f1ff;background-image:radial-gradient(circle at 12px 12px,rgba(244,114,182,.28) 5px,transparent 6px),radial-gradient(circle at 34px 36px,rgba(56,189,248,.3) 5px,transparent 6px),radial-gradient(circle at 14px 58px,rgba(132,204,22,.28) 5px,transparent 6px);background-size:48px 72px}
-.thumb-none::after{content:"石見";font-family:'Zen Maru Gothic',sans-serif;font-size:17px;font-weight:900;letter-spacing:.3em;text-indent:.3em;color:var(--primary);background:#fff;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #c4b5fd}
-.card-body{flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 14px 14px}
-.card-body .buy{margin-top:auto}
-.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
-.place{font-size:12.5px;font-weight:700;color:var(--fg-2);line-height:1.45}
+.thumb-none::after{content:"石見";font-family:'Shippori Mincho B1',serif;font-size:16px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--primary);background:#fff;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #c4b5fd}
+.card-body{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-areas:'place place' 'name name' 'note note' 'price buy';column-gap:12px;padding:12px 14px 14px}
+.card-body .buy{grid-area:buy;margin-top:auto;align-self:end}
+.card-top{display:contents}
+.place{grid-area:place;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--fg-2);line-height:1.5;margin-bottom:3px;word-break:auto-phrase}
 .place::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:6px;vertical-align:0}
 .card:nth-of-type(3n+2) .place::before{background:var(--turq)}
 .card:nth-of-type(3n) .place::before{background:var(--orange)}
-.price{font-size:17px;font-weight:800;font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-dark)}
-.name{font-family:'Zen Maru Gothic',sans-serif;font-size:17.5px;font-weight:900;line-height:1.45;color:var(--primary-dark);text-decoration:underline wavy var(--turq) 2px;text-underline-offset:5px}
-.note{font-size:13px;color:var(--fg-2);line-height:1.65;margin:7px 0 12px}
-.buy{display:block;text-align:center;background:var(--primary);color:#fff;border:none;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-size:15px;font-weight:900;padding:10px 0;border-radius:999px;box-shadow:0 3px 0 var(--primary-dark);transition:transform .1s,box-shadow .1s}
+.price{grid-area:price;align-self:center;margin-top:auto;padding-bottom:2px;font-size:16px;font-weight:700;letter-spacing:.01em;font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-dark)}
+.name{grid-area:name;font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:16.5px;word-break:auto-phrase;text-wrap:pretty;font-weight:700;line-height:1.55;letter-spacing:.025em;color:var(--primary-dark);text-decoration:underline wavy var(--turq) 1.5px;text-underline-offset:6px}
+.note{grid-area:note;font-size:12.5px;color:var(--fg-2);line-height:1.75;letter-spacing:.02em;margin:6px 0 12px;word-break:auto-phrase;text-wrap:pretty}
+.buy{display:block;text-align:center;background:var(--primary);color:#fff;border:none;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.06em;padding:10px 0;border-radius:999px;box-shadow:0 3px 0 var(--primary-dark);transition:transform .1s,box-shadow .1s}
 .buy:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-dark)}
 .foot{font-size:12px;color:var(--fg-3);line-height:1.75;margin-top:30px;border-top:2px dashed var(--border);padding-top:14px}
 [hidden]{display:none!important}
