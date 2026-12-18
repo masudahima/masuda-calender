@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>プレビュー：駅探風イベント表示｜益田ひまじゃない</title>
+<title>プレビュー：駅探＋山陰イベントマップ風イベント表示｜益田ひまじゃない</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -47,17 +47,68 @@ table.info th{width:34%;font-size:13.5px;text-align:left;vertical-align:top;back
 table.info td{padding:10px 8px;border-bottom:1px solid #e5e5e5;line-height:1.7}
 table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
 .note{font-size:12px;color:#777;padding-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+.chip{font-family:'Zen Maru Gothic',sans-serif;font-size:14px;font-weight:700;color:#5b21b6;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:999px;padding:7px 16px;cursor:pointer}
+.chip.active{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.feature{display:block;background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;border-radius:10px;padding:14px 16px;text-decoration:none;margin-bottom:12px}
+.feature small{display:block;font-size:11px;letter-spacing:.18em;opacity:.85;margin-bottom:2px}
+.feature b{font-family:'Zen Maru Gothic',sans-serif;font-size:17px}
+.feature span{display:block;font-size:13px;opacity:.92;margin-top:2px}
+ul.newlist{list-style:none;padding-bottom:8px}
+.newlist li{border-bottom:1px solid #eee}
+.newlist li:last-child{border-bottom:0}
+.newlist a{display:flex;align-items:baseline;gap:10px;padding:9px 2px;text-decoration:none;color:#333}
+.new-date{flex:0 0 auto;font-size:13px;font-weight:700;color:#6d28d9;font-variant-numeric:tabular-nums}
+.new-title{flex:1;font-size:14px;font-weight:500;line-height:1.5}
+.new-area{flex:0 0 auto;font-size:12px;color:#888}
+.area-chip{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:700;color:#5b21b6;background:#ede9fe;border-radius:999px;padding:2px 10px}
+.map-link{font-size:13px;font-weight:700;color:#6d28d9;text-decoration:none;margin-left:10px;white-space:nowrap}
+.actions{display:flex;gap:8px;margin:12px 0 4px}
+.action{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:700;color:#5b21b6;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:10px 2px;text-decoration:none;white-space:nowrap}
+.keywords{font-size:13px;color:#6d28d9;padding-bottom:10px}
+.keywords span{margin-right:12px;font-weight:500}
+.updated{font-size:12px;color:#999;text-align:right;padding-bottom:12px}
+.card[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<p class="preview-note">プレビュー：駅探の表示の感じを取り入れた案（実データ5件＋詳細1件）</p>
+<p class="preview-note">プレビュー：駅探＋山陰イベントマップの表示の感じを取り入れた案（実データ5件＋詳細1件）<br>カレンダーと横流れは変えない前提で、それ以外の一覧・詳細の見せ方だけの案です</p>
+
+<section>
+  <h2 class="sec-title">イベントを探す</h2>
+  <div class="chips" id="chips">
+    <button class="chip active" data-filter="all">すべて</button>
+    <button class="chip" data-filter="today">今日</button>
+    <button class="chip" data-filter="tomorrow">明日</button>
+    <button class="chip" data-filter="weekend">今週末</button>
+    <button class="chip" data-filter="live">開催中</button>
+    <button class="chip" data-filter="free">無料</button>
+  </div>
+  <a class="feature" href="#" data-filter-link="xmas">
+    <small>季節の特集</small>
+    <b>クリスマス・イルミネーション</b>
+    <span>点灯イベントとクリスマスの催しをまとめて見る</span>
+  </a>
+</section>
+
+<section>
+  <h2 class="sec-title">新着・更新されたイベント</h2>
+  <p class="count"><b>5件</b>・12月19日更新</p>
+  <ul class="newlist">
+    <li><a href="#"><span class="new-date">12/19(土)</span><span class="new-title">津和野駅 X'mas Night2026</span><span class="new-area">津和野町</span></a></li>
+    <li><a href="#"><span class="new-date">12/19(土)〜1/3(日)</span><span class="new-title">イルミネーション×クリスマス×お化け屋敷</span><span class="new-area">益田市</span></a></li>
+    <li><a href="#"><span class="new-date">12/20(日)</span><span class="new-title">歳末 美都温泉神楽公演</span><span class="new-area">益田市</span></a></li>
+    <li><a href="#"><span class="new-date">12/20(日)</span><span class="new-title">冬のスペシャル おはなし会</span><span class="new-area">益田市</span></a></li>
+    <li><a href="#"><span class="new-date">12/12(土)〜27(日)</span><span class="new-title">正直屋本店 ガラポン抽選会</span><span class="new-area">益田市</span></a></li>
+  </ul>
+</section>
 
 <section>
   <h2 class="sec-title">イベント一覧</h2>
-  <p class="count"><b>1〜5件</b>／44件（開催日順）</p>
+  <p class="count" id="count"><b>1〜5件</b>／44件（開催日順）</p>
   <ul class="cards">
-    <li class="card">
+    <li class="card" data-tags="today weekend xmas">
       <div class="card-top">
         <div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/2026tsuwanoXsmasnightNEW.jpg" alt=""></div>
         <div class="card-head">
@@ -68,11 +119,11 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
       <div class="card-detail">
         <p class="row"><span class="label">期間</span><span>2026年12月19日(土)</span></p>
         <p class="row"><span class="label">会場</span><span class="place">津和野駅周辺（津和野町後田）</span></p>
-        <p class="area-line"><span class="pin">●</span>津和野町</p>
+        <p class="area-line"><span class="pin">●</span>津和野町<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%B4%A5%E5%92%8C%E9%87%8E%E9%A7%85" target="_blank" rel="noopener">地図で見る</a></p>
         <ul class="tags"><li><span class="tag tag-live">開催中</span></li></ul>
       </div>
     </li>
-    <li class="card">
+    <li class="card" data-tags="today tomorrow weekend live free xmas">
       <div class="card-top">
         <div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-yasuda-illumination.jpg" alt=""></div>
         <div class="card-head">
@@ -83,11 +134,11 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
       <div class="card-detail">
         <p class="row"><span class="label">期間</span><span>2026年12月19日(土)〜1月3日(日)</span></p>
         <p class="row"><span class="label">会場</span><span class="place">安田公民館</span></p>
-        <p class="area-line"><span class="pin">●</span>益田市</p>
+        <p class="area-line"><span class="pin">●</span>益田市<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%8A%E7%94%B0%E5%B8%82+%E5%AE%89%E7%94%B0%E5%85%AC%E6%B0%91%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p>
         <ul class="tags"><li><span class="tag tag-live">開催中</span></li><li><span class="tag tag-free">無料</span></li><li><span class="tag tag-cat">イルミネーション</span></li></ul>
       </div>
     </li>
-    <li class="card">
+    <li class="card" data-tags="tomorrow weekend">
       <div class="card-top">
         <div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/20261220saimatsumitoonsenkagurakouenomote.jpg" alt=""></div>
         <div class="card-head">
@@ -98,11 +149,11 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
       <div class="card-detail">
         <p class="row"><span class="label">期間</span><span>2026年12月20日(日)</span></p>
         <p class="row"><span class="label">会場</span><span class="place">美都温泉 湯元館大広間（益田市美都町宇津川ロ630-3）</span></p>
-        <p class="area-line"><span class="pin">●</span>益田市 美都</p>
+        <p class="area-line"><span class="pin">●</span>益田市 美都<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E9%83%BD%E6%B8%A9%E6%B3%89+%E6%B9%AF%E5%85%83%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p>
         <ul class="tags"></ul>
       </div>
     </li>
-    <li class="card">
+    <li class="card" data-tags="tomorrow weekend free">
       <div class="card-top">
         <div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-20-ohanashikai.jpg" alt=""></div>
         <div class="card-head">
@@ -113,11 +164,11 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
       <div class="card-detail">
         <p class="row"><span class="label">期間</span><span>2026年12月20日(日)</span></p>
         <p class="row"><span class="label">会場</span><span class="place">益田市立図書館 2F 視聴覚室</span></p>
-        <p class="area-line"><span class="pin">●</span>益田市</p>
+        <p class="area-line"><span class="pin">●</span>益田市<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%8A%E7%94%B0%E5%B8%82%E7%AB%8B%E5%9B%B3%E6%9B%B8%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p>
         <ul class="tags"><li><span class="tag tag-free">無料</span></li></ul>
       </div>
     </li>
-    <li class="card">
+    <li class="card" data-tags="today tomorrow weekend live">
       <div class="card-top">
         <div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-12-syozikiya-garapon.jpg" alt=""></div>
         <div class="card-head">
@@ -128,7 +179,7 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
       <div class="card-detail">
         <p class="row"><span class="label">期間</span><span>2026年12月12日(土)〜12月27日(日)</span></p>
         <p class="row"><span class="label">会場</span><span class="place">正直屋駅前本店（益田市駅前町30-28）</span></p>
-        <p class="area-line"><span class="pin">●</span>益田市</p>
+        <p class="area-line"><span class="pin">●</span>益田市<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%AD%A3%E7%9B%B4%E5%B1%8B%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97+%E7%9B%8A%E7%94%B0%E5%B8%82" target="_blank" rel="noopener">地図で見る</a></p>
         <ul class="tags"><li><span class="tag tag-live">開催中</span></li><li><span class="tag tag-cat">マルシェ・買い物</span></li></ul>
       </div>
     </li>
@@ -143,8 +194,40 @@ table.info a{color:#6d28d9;text-decoration:none;font-weight:700}
   <ul class="tags"><li><span class="tag tag-live">開催中</span></li></ul>
   <h3 class="h3">基本情報</h3>
   <table class="info"><tr><th>開催期間・時間</th><td>2026年12月19日(土)<br>18:00〜 津和野駅イルミネーション点灯式・駅前D51194ミニライトアップ</td></tr><tr><th>会場</th><td>津和野駅周辺（津和野町後田）</td></tr><tr><th>エリア</th><td>津和野町</td></tr><tr><th>お問い合わせ</th><td>津和野町観光協会 0856-72-1771</td></tr><tr><th>参考URL</th><td><a href="https://tsuwano-kanko.net/261219xmasnigt/">公式サイト／関連サイト ↗</a></td></tr></table>
+  <div class="actions">
+    <a class="action" href="#">カレンダーに追加</a>
+    <a class="action" href="https://www.google.com/maps/search/?api=1&query=%E6%B4%A5%E5%92%8C%E9%87%8E%E9%A7%85" target="_blank" rel="noopener">地図で見る</a>
+    <a class="action" href="https://tsuwano-kanko.net/261219xmasnigt/" target="_blank" rel="noopener">公式サイト</a>
+  </div>
+  <h3 class="h3">関連キーワード</h3>
+  <p class="keywords"><span>#クリスマス</span><span>#イルミネーション</span><span>#津和野</span></p>
+  <h3 class="h3">近くのイベント</h3>
+  <ul class="newlist">
+    <li><a href="#"><span class="new-date">12/19(土)〜1/3(日)</span><span class="new-title">イルミネーション×クリスマス×お化け屋敷</span><span class="new-area">益田市</span></a></li>
+    <li><a href="#"><span class="new-date">12/20(日)</span><span class="new-title">歳末 美都温泉神楽公演</span><span class="new-area">益田市</span></a></li>
+  </ul>
+  <p class="updated">更新: 12月19日</p>
   <p class="note">掲載の情報は天候や主催者側の都合などにより変更または中止になることがあります。</p>
 </section>
 </div>
+<script>
+(function(){
+  var chips=document.querySelectorAll('#chips .chip');
+  var cards=document.querySelectorAll('.card');
+  var count=document.getElementById('count');
+  function apply(f){
+    var n=0;
+    cards.forEach(function(c){
+      var show=(f==='all')||(c.dataset.tags||'').split(' ').indexOf(f)>=0;
+      c.hidden=!show; if(show)n++;
+    });
+    count.innerHTML='<b>'+n+'件</b>を表示中（プレビューは実データ5件）';
+    chips.forEach(function(ch){ch.classList.toggle('active',ch.dataset.filter===f);});
+  }
+  chips.forEach(function(ch){ch.addEventListener('click',function(){apply(ch.dataset.filter);});});
+  var feat=document.querySelector('[data-filter-link]');
+  if(feat){feat.addEventListener('click',function(e){e.preventDefault();apply('xmas');document.querySelector('.cards').scrollIntoView({behavior:'smooth'});});}
+})();
+</script>
 </body>
 </html>
