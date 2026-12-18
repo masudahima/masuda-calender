@@ -2222,21 +2222,23 @@ button:active, .map-day-row:active { transform: scale(0.95); }
   font-size: 15.5px;
   font-weight: 900;
   line-height: 1.55;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: #17394d;
-  word-break: auto-phrase;
+  word-break: normal;
+  line-break: strict;
   text-wrap: pretty;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .news-card-desc {
   font-size: 13px;
   font-weight: 500;
   line-height: 1.7;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: #4d5f68;
-  word-break: auto-phrase;
+  word-break: normal;
+  line-break: strict;
   text-wrap: pretty;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* --- ニュースページャー --- */
