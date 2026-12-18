@@ -1,4 +1,5 @@
 <title>温泉まとめ</title>
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&display=swap">
@@ -238,6 +239,31 @@ body{font-size:17px}
 .link-btn{padding:8px 14px;font-size:15px}
 
 
+
+/* === カード読みやすさ改善プレビュー (2026-12-18) === */
+.card-photo{height:134px}
+.card-body{padding:14px 14px 14px}
+.onsen-name{font-size:21px;border-left:5px solid var(--primary);padding-left:10px;line-height:1.35}
+.area-row{margin:4px 0 10px 15px;color:var(--fg-2);font-weight:600;font-size:15px}
+.area-row svg{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--primary-light);color:var(--primary)}
+.info-grid{background:#faf8ff;border:1px solid var(--border);border-radius:14px;padding:4px 12px;gap:0;font-size:15px;margin-bottom:11px}
+.il{align-self:start;display:inline-flex;align-items:center;gap:4px;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;margin:8px 0}
+.il svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.iv{padding:8px 0 8px 11px;color:var(--fg);font-weight:500;line-height:1.55;border-bottom:1px dashed var(--border)}
+.il{border-bottom:none}
+.info-grid>*:nth-last-child(-n+2){border-bottom:none}
+.iv strong{white-space:nowrap;color:var(--primary);font-weight:800;font-family:'Inter','Noto Sans JP',sans-serif}
+.iv-note{display:block;font-size:13px;color:var(--fg-3);font-weight:400;margin-top:1px}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price-line+.price-line{margin-top:3px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;font-weight:600}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);flex-shrink:0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .info-grid{background:rgba(167,139,250,.08)}
+  :root:not([data-theme="light"]) .tag{background:rgba(167,139,250,.12);border-color:#3b2f66}
+}
+:root[data-theme="dark"] .info-grid{background:rgba(167,139,250,.08)}
+:root[data-theme="dark"] .tag{background:rgba(167,139,250,.12);border-color:#3b2f66}
 </style>
 
 <div class="header">
@@ -532,6 +558,19 @@ const igSvg = `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20"
 const webSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`;
 
 function photoHtml(s){ return s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}" loading="lazy">` : `<img class="card-mascot" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">`; }
+
+function fmtHours(h){
+  const i = h.indexOf('（');
+  if (i < 0) return '<strong>' + h + '</strong>';
+  return '<strong>' + h.slice(0,i) + '</strong><span class="iv-note">' + h.slice(i) + '</span>';
+}
+function fmtPrice(p){
+  return p.split(/\s*[/／]\s*/).map(seg => {
+    const m = seg.match(/^(.*?)([\d,]+円)(.*)$/);
+    if (!m) return '<span class="price-line"><span>' + seg + '</span></span>';
+    return '<span class="price-line"><span>' + m[1].trim() + '</span><strong>' + m[2] + (m[3] ? '<span class="iv-note" style="display:inline">' + m[3] + '</span>' : '') + '</strong></span>';
+  }).join('');
+}
 function renderCards() {
   const sorted = getSorted(getFiltered());
   document.getElementById('count-badge').textContent = '全' + spots.length + 'か所';
@@ -551,9 +590,9 @@ function renderCards() {
           <div class="onsen-name">${s.name}</div>
           <div class="area-row">${pinSvg} ${s.area}</div>
           <div class="info-grid">
-            <span class="il">営業時間</span><span class="iv">${s.hours.split('（')[0]}</span>
-            <span class="il">定休日</span><span class="iv">${s.closed}</span>
-            <span class="il">料金</span><span class="iv">${s.price}</span>
+            <span class="il">${clockSvg}営業時間</span><span class="iv">${fmtHours(s.hours)}</span>
+            <span class="il">${calSvg}定休日</span><span class="iv">${s.closed}</span>
+            <span class="il">${yenSvg}料金</span><span class="iv">${fmtPrice(s.price)}</span>
           </div>
           <div class="tag-row">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
           <div class="tattoo-wrap">
