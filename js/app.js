@@ -914,8 +914,9 @@ function renderOshirase() {
   });
 }
 
-// ニュースは1ページ10件ずつ表示し、11件目以降は次のページに回す（2026-11-03 ユーザー希望）
-const NEWS_PER_PAGE = 10;
+// ニュースは1ページ5件ずつ表示し、6件目以降は次のページに回す
+// （2026-11-03に10件で導入、2026-12-18 ユーザー希望で5件に変更）
+const NEWS_PER_PAGE = 5;
 const newsPageState = { all: 1, masuda: 1, hamada: 1, tsuwano: 1, shintenpo: 1 };
 let newsListsCache = { all: [], masuda: [], hamada: [], tsuwano: [], shintenpo: [] };
 
@@ -1414,6 +1415,14 @@ function showToast(msg, type = 'info') {
 // ===================================================================
 //  サブタブ切り替え（ニュース）
 // ===================================================================
+const NEWS_EMPTY_MSG = {
+  all: 'ニュースはありません。',
+  masuda: '益田市のニュースはありません。',
+  hamada: '浜田市のニュースはありません。',
+  tsuwano: '津和野町のニュースはありません。',
+  shintenpo: '',
+};
+
 function switchSubTab(areaName) {
   document.querySelectorAll('.sub-tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.area === areaName);
@@ -1421,6 +1430,10 @@ function switchSubTab(areaName) {
   document.querySelectorAll('.sub-tab-panel').forEach(panel => {
     panel.hidden = panel.id !== `news-${areaName}-list`;
   });
+  // エリアを切り替えたら1ページ目に戻す（2026-12-18 ユーザー希望）
+  newsPageState[areaName] = 1;
+  const listEl = document.getElementById(`news-${areaName}-list`);
+  if (listEl) fillNewsPanel(areaName, listEl, NEWS_EMPTY_MSG[areaName] ?? '');
 }
 
 // ===================================================================
