@@ -238,6 +238,66 @@ body{font-size:17px}
 .link-btn{padding:8px 14px;font-size:15px}
 
 
+
+/* === カード読みやすさ改善プレビュー (2026-12-18) === */
+.card-photo{height:134px}
+.card-body{padding:14px 14px 14px}
+.onsen-name{font-size:21px;border-left:5px solid var(--primary);padding-left:10px;line-height:1.35}
+.area-row{margin:4px 0 10px 15px;color:var(--fg-2);font-weight:600;font-size:15px}
+.area-row svg{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--primary-light);color:var(--primary)}
+.info-grid{background:#faf8ff;border:1px solid var(--border);border-radius:14px;padding:4px 12px;gap:0;font-size:15px;margin-bottom:11px}
+.il{align-self:start;display:inline-flex;align-items:center;gap:4px;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;margin:8px 0}
+.il svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.iv{padding:8px 0 8px 11px;color:var(--fg);font-weight:500;line-height:1.55;border-bottom:1px dashed var(--border)}
+.il{border-bottom:none}
+.info-grid>*:nth-last-child(-n+2){border-bottom:none}
+.iv strong{white-space:nowrap;color:var(--primary);font-weight:800;font-family:'Inter','Noto Sans JP',sans-serif}
+.iv-note{display:block;font-size:13px;color:var(--fg-3);font-weight:400;margin-top:1px}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price-line+.price-line{margin-top:3px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;font-weight:600}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);flex-shrink:0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .info-grid{background:rgba(167,139,250,.08)}
+  :root:not([data-theme="light"]) .tag{background:rgba(167,139,250,.12);border-color:#3b2f66}
+}
+:root[data-theme="dark"] .info-grid{background:rgba(167,139,250,.08)}
+:root[data-theme="dark"] .tag{background:rgba(167,139,250,.12);border-color:#3b2f66}
+
+/* === 洗練プレビュー (2026-12-18) ===
+   個性は1か所: 写真下辺の湯の波形。それ以外は静かに、文字の階層と改行で整える */
+.header-sub{white-space:nowrap;font-size:12.5px;letter-spacing:.02em}
+.card-photo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;z-index:2;
+  background:radial-gradient(circle at 10px -4px,transparent 12px,var(--surface) 13px);
+  background-size:20px 10px;background-repeat:repeat-x;pointer-events:none}
+.card-body{padding:12px 16px 14px}
+.onsen-name{border-left:none;padding-left:0;font-size:21px;font-weight:700;letter-spacing:.01em;
+  line-height:1.35;text-wrap:balance;word-break:auto-phrase}
+.area-row{margin:3px 0 10px;font-size:14.5px;font-weight:500;color:var(--fg-3)}
+.area-row svg{width:20px;height:20px;padding:4px}
+.info-grid{background:none;border:none;border-radius:0;padding:0;grid-template-columns:80px 1fr;
+  font-size:15px;margin-bottom:12px;border-top:1px solid var(--border)}
+.il{background:none;color:var(--primary);font-size:13px;font-weight:700;letter-spacing:.06em;
+  padding:9px 0 9px 1px;margin:0;border-bottom:1px solid var(--border);align-items:flex-start}
+.il svg{width:14px;height:14px;margin-top:2px}
+.iv{padding:8px 0 8px 8px;border-bottom:1px solid var(--border);line-height:1.6;
+  word-break:auto-phrase;text-wrap:pretty}
+.info-grid>*:nth-last-child(-n+2){border-bottom:none}
+.iv strong{font-size:16px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.iv-note{font-size:12.5px;line-height:1.5;word-break:auto-phrase;text-wrap:pretty}
+.price-line{align-items:baseline;gap:12px}
+.price-label{white-space:nowrap}
+.price-label .iv-note{display:inline;margin-left:5px;font-size:12px}
+.price-line strong{white-space:nowrap;text-align:right}
+.tag{border:none;background:var(--primary-light);color:var(--primary);padding:5px 11px;font-size:13px}
+.tag::before{display:none}
+.tattoo-btn{border-width:1.5px}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .info-grid{background:none}
+  :root:not([data-theme="light"]) .tag{background:rgba(167,139,250,.14)}
+}
+:root[data-theme="dark"] .info-grid{background:none}
+:root[data-theme="dark"] .tag{background:rgba(167,139,250,.14)}
 </style>
 
 <div class="header">
@@ -532,6 +592,29 @@ const igSvg = `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20"
 const webSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`;
 
 function photoHtml(s){ return s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}" loading="lazy">` : `<img class="card-mascot" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">`; }
+
+function fmtHours(h){
+  // 季節で分かれる長い営業時間は「、」で改行して文節を崩さない
+  return h.split('、').map(part => {
+    const i = part.indexOf('（');
+    if (i < 0) return '<strong>' + part + '</strong>';
+    return '<strong>' + part.slice(0,i) + '</strong><span class="iv-note">' + part.slice(i) + '</span>';
+  }).join('');
+}
+function fmtClosed(c){
+  // 「、」の後と「（」の前で折り返せるようにして、文節の途中で切れないようにする
+  return c.replace(/、/g, '、<wbr>').replace(/（/g, '<wbr>（');
+}
+function fmtPrice(p){
+  return p.split(/\s*[/／]\s*/).map(seg => {
+    const m = seg.match(/^(.*?)([\d,]+円)(.*)$/);
+    if (!m) return '<span class="price-line"><span class="price-label">' + seg + '</span></span>';
+    // 「大人（中学生以上）」の括弧部分は小さな補足にして、ラベルが途中で折れないようにする
+    const lm = m[1].trim().match(/^([^（]+)(（.*）)?$/);
+    const label = lm ? lm[1].trim() + (lm[2] ? '<span class="iv-note">' + lm[2] + '</span>' : '') : m[1].trim();
+    return '<span class="price-line"><span class="price-label">' + label + '</span><strong>' + m[2] + (m[3] ? '<span class="iv-note" style="display:inline">' + m[3] + '</span>' : '') + '</strong></span>';
+  }).join('');
+}
 function renderCards() {
   const sorted = getSorted(getFiltered());
   document.getElementById('count-badge').textContent = '全' + spots.length + 'か所';
@@ -551,9 +634,9 @@ function renderCards() {
           <div class="onsen-name">${s.name}</div>
           <div class="area-row">${pinSvg} ${s.area}</div>
           <div class="info-grid">
-            <span class="il">営業時間</span><span class="iv">${s.hours.split('（')[0]}</span>
-            <span class="il">定休日</span><span class="iv">${s.closed}</span>
-            <span class="il">料金</span><span class="iv">${s.price}</span>
+            <span class="il">${clockSvg}営業時間</span><span class="iv">${fmtHours(s.hours)}</span>
+            <span class="il">${calSvg}定休日</span><span class="iv">${fmtClosed(s.closed)}</span>
+            <span class="il">${yenSvg}料金</span><span class="iv">${fmtPrice(s.price)}</span>
           </div>
           <div class="tag-row">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
           <div class="tattoo-wrap">
