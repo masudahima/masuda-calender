@@ -298,18 +298,32 @@ body{font-size:17px}
 }
 :root[data-theme="dark"] .info-grid{background:none}
 :root[data-theme="dark"] .tag{background:rgba(167,139,250,.14)}
-/* AdSense対策 静的説明セクション */
-.static-about{margin-top:18px;padding-top:18px;border-top:2px solid var(--border)}
-.static-about summary{font-size:16px;font-weight:700;color:var(--primary);cursor:pointer;padding:6px 0}
-.static-about h2{font-size:19px;font-weight:700;color:var(--primary);margin:20px 0 8px;line-height:1.4}
-.static-about h2:first-child{margin-top:0}
-.static-about h3{font-size:16px;font-weight:700;margin:14px 0 4px}
-.static-about p{font-size:15px;line-height:1.75;color:var(--fg-2);margin-bottom:10px}
-.static-list{list-style:none;margin:0 0 6px;padding:0}
-.static-list li{font-size:15px;line-height:1.6;color:var(--fg-2);padding:3px 0 3px 14px;position:relative}
-.static-list li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
-.static-area{color:var(--fg-3);font-size:13.5px}
-.static-note{font-size:13.5px;color:var(--fg-3)}
+/* AdSense対策 静的説明セクション（折りたたみ） */
+.static-about{margin:18px var(--side) 0;padding:4px 16px 18px;background:var(--surface);
+  border:1.5px solid var(--border);border-radius:16px}
+.static-about summary{font-size:15.5px;font-weight:700;color:var(--primary);cursor:pointer;
+  padding:12px 0;line-height:1.55;letter-spacing:.01em;
+  word-break:auto-phrase;text-wrap:balance}
+.static-about summary::marker{color:var(--primary)}
+.static-about h2{font-size:18px;font-weight:700;color:var(--primary);margin:26px 0 10px;
+  padding-bottom:7px;border-bottom:2px solid var(--primary-light);line-height:1.45;
+  letter-spacing:.01em;word-break:auto-phrase;text-wrap:balance}
+.static-about summary + h2{margin-top:12px}
+.static-about h3{font-size:15px;font-weight:700;color:var(--fg);margin:18px 0 6px;
+  line-height:1.5;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance}
+.static-about p{font-size:14.5px;font-weight:400;line-height:1.85;color:var(--fg-2);
+  margin-bottom:12px;letter-spacing:.01em;
+  word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word}
+.static-about p strong{font-weight:700;color:var(--fg)}
+.static-list{list-style:none;margin:0 0 4px;padding:0}
+.static-list li{font-size:14.5px;font-weight:500;line-height:1.65;color:var(--fg-2);
+  padding:5px 0 5px 16px;position:relative;border-bottom:1px dashed var(--border);
+  word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word}
+.static-list li:last-child{border-bottom:none}
+.static-list li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.static-area{display:inline-block;color:var(--fg-3);font-size:12.5px;font-weight:400;margin-left:4px}
+.static-about p.static-note{font-size:12.5px;line-height:1.75;color:var(--fg-3);
+  margin:14px 0 0;padding-top:11px;border-top:1px solid var(--border)}
 
 </style>
 
