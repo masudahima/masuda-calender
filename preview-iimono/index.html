@@ -50,6 +50,10 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
 .note{grid-area:note;font-size:12.5px;color:var(--fg-2);line-height:1.75;letter-spacing:.02em;margin:6px 0 12px;word-break:auto-phrase;text-wrap:pretty}
 .buy{display:block;text-align:center;background:var(--primary);color:#fff;border:none;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.06em;padding:10px 0;border-radius:999px;box-shadow:0 3px 0 var(--primary-dark);transition:transform .1s,box-shadow .1s}
 .buy:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-dark)}
+.card.recommended{border-color:#f9a8d4;box-shadow:0 3px 0 rgba(244,114,182,.28)}
+.card.recommended .card-body{grid-template-areas:'badge badge' 'place place' 'name name' 'note note' 'price buy'}
+.recommend-badge{grid-area:badge;justify-self:start;display:inline-flex;align-items:center;font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;line-height:1;color:#fff;background:var(--pink);padding:7px 12px 8px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;box-shadow:0 2px 0 #db2777;margin-bottom:8px;transform:rotate(-1.5deg)}
+.recommend-badge::before{content:"●";font-size:7px;margin-right:6px;color:#fff7ed}
 .foot{font-size:12px;color:var(--fg-3);line-height:1.75;margin-top:30px;border-top:2px dashed var(--border);padding-top:14px}
 [hidden]{display:none!important}
 </style>
@@ -60,7 +64,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
     <div class="header-title">石見のいいもの</div>
     <div class="header-sub">益田・島根西部のおすすめ</div>
   </div>
-  <div class="header-count">全35件</div>
+  <div class="header-count">全36件</div>
 </header>
 <main class="content">
   <p class="lead">益田・石見のいいものだけ集めました。地酒・干物・赤てん・塩など。</p>
@@ -72,7 +76,17 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
     <button class="chip" data-f="tsuwano">津和野・吉賀</button>
     <button class="chip" data-f="other">その他</button>
   </div></div>
-<section class="cat" data-cat="酒"><h2 class="cat-title">酒<span class="cat-count">12件</span></h2>
+<section class="cat" data-cat="酒"><h2 class="cat-title">酒<span class="cat-count">13件</span></h2>
+<article class="card recommended" data-region="masuda">
+  <div class="thumb thumb-none" aria-hidden="true"></div>
+  <div class="card-body">
+    <span class="recommend-badge">いちばんおすすめ</span>
+    <div class="card-top"><span class="place">益田市匹見町（岡田屋本店）</span><span class="price">1,980円</span></div>
+    <h3 class="name">クロモジ焼酎 HIKIMI 烏樟森香 720ml</h3>
+    <p class="note">匹見町の天然クロモジ使用、森林浴を思わせる香りのボタニカル焼酎</p>
+    <a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5997466&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fokadayahonten%2F10000041%2F" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+  </div>
+</article>
 <article class="card" data-region="masuda">
   <img class="thumb" src="https://tshop.r10s.jp/liquor-shop-sonoma/cabinet/nihonsyu/nih-j-0065-j.jpg?fitin=330:330" alt="" loading="lazy">
   <div class="card-body">
@@ -372,9 +386,10 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
     <a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5997466&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmishimasuisan%2Fakaten-tabekurabe%2F" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
   </div>
 </article>
-<article class="card" data-region="masuda">
+<article class="card recommended" data-region="masuda">
   <img class="thumb" src="https://tshop.r10s.jp/okadayahonten/cabinet/yuzuyuzu/imgrc0087229381.jpg?fitin=330:330" alt="" loading="lazy">
   <div class="card-body">
+    <span class="recommend-badge">いちばんおすすめ</span>
     <div class="card-top"><span class="place">益田市（岡田屋本店）</span><span class="price">2,916円</span></div>
     <h3 class="name">菊弥栄 甘酒 150g×15袋</h3>
     <p class="note">岡田屋本店の甘酒、150g×15袋</p>
