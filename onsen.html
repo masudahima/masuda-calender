@@ -298,6 +298,19 @@ body{font-size:17px}
 }
 :root[data-theme="dark"] .info-grid{background:none}
 :root[data-theme="dark"] .tag{background:rgba(167,139,250,.14)}
+/* AdSense対策 静的説明セクション */
+.static-about{margin-top:18px;padding-top:18px;border-top:2px solid var(--border)}
+.static-about summary{font-size:16px;font-weight:700;color:var(--primary);cursor:pointer;padding:6px 0}
+.static-about h2{font-size:19px;font-weight:700;color:var(--primary);margin:20px 0 8px;line-height:1.4}
+.static-about h2:first-child{margin-top:0}
+.static-about h3{font-size:16px;font-weight:700;margin:14px 0 4px}
+.static-about p{font-size:15px;line-height:1.75;color:var(--fg-2);margin-bottom:10px}
+.static-list{list-style:none;margin:0 0 6px;padding:0}
+.static-list li{font-size:15px;line-height:1.6;color:var(--fg-2);padding:3px 0 3px 14px;position:relative}
+.static-list li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.static-area{color:var(--fg-3);font-size:13.5px}
+.static-note{font-size:13.5px;color:var(--fg-3)}
+
 </style>
 
 <div class="header">
@@ -354,6 +367,23 @@ body{font-size:17px}
   <div class="cmp-view" id="cmp-view" hidden></div>
 
   <div class="note">営業時間・料金は変更になる場合があります。事前にご確認ください。</div>
+
+  <details class="static-about padded" aria-label="この温泉まとめについて">
+    <summary>このページについて・選び方のガイド・34か所の一覧</summary>
+    <h2>益田駅から車で約1時間半以内の温泉34か所まとめ</h2>
+    <p>このページは、島根県益田市の益田駅から車で約1時間半以内で行ける温泉とサウナ、全34か所を集めたまとめです。益田市内だけでなく、津和野町・吉賀町・浜田市・江津市・大田市・萩市・長門市・山口市・阿武町・北広島町まで、週末の日帰りドライブで無理なく行ける範囲を対象にしています。</p>
+    <p>各施設の営業時間・定休日・入浴料金は、施設の公式サイトや自治体・観光協会の公式情報をもとに確認して掲載しています（2026年12月11日に全34か所を再確認）。公式情報同士で表記が食い違う施設は、その旨をカード内に併記しています。営業時間や料金は季節や設備点検で変わることがあるため、お出かけ前に各施設の公式情報で最新状況をご確認ください。</p>
+    <p>タトゥー・入れ墨のある方の入浴可否についても、公式サイトの記載を優先し、記載がない施設は口コミと照らし合わせて調べました（2026年12月10日調査）。各カードの「タトゥーについて」ボタンで確認できます。対応は施設の方針で変わる場合があるため、確実なことは各施設へお問い合わせください。</p>
+    <h2>選び方のガイド</h2>
+    <p><strong>近場でさっと入りたいとき</strong>は、益田駅から車で30分以内の美都温泉 湯元館、多田温泉 白龍館、益田温泉 MASCOS HOTEL、田万川温泉「憩いの湯」、SAUNA BREEZE（サウナブリーズ）が候補になります。上の「30分以内」フィルタで絞り込めます。</p>
+    <p><strong>サウナも楽しみたいとき</strong>は「サウナあり」フィルタが便利です。サウナのある施設は全34か所中16か所で、匹見峡温泉 やすらぎの湯、美都温泉 湯元館、津和野温泉 なごみの里、萩阿武温泉 ゆとりの里、長門湯本温泉 恩湯、むいかいち温泉 ゆ・ら・らなどがあります。</p>
+    <p><strong>タトゥーが気になる方</strong>は、各カードの「タトゥーについて」をご確認ください。公式に受け入れを案内している施設として、長門湯本温泉 恩湯、多田温泉 白龍館、小浜温泉 才市の湯などがあり、ゆとりろ津和野は指定カバーシールで隠せるサイズなら入浴できると案内されています。公式にお断りと案内している施設もあるため、行く前の確認が確実です。</p>
+    <p><strong>今日開いている施設だけ見たいとき</strong>は「今日営業中」フィルタを使うと、定休日と営業時間から判定して表示します。祝日の振替など例外もあるため、最終確認は各施設の公式情報でお願いします。</p>
+    <h2>掲載している34か所の一覧</h2>
+    <p>市町ごとに、掲載施設を一覧にしました。詳しい営業時間・料金・定休日は上のカードでご確認ください。</p>
+    <h3>益田市（5か所）</h3><ul class="static-list"><li>匹見峡温泉 やすらぎの湯<span class="static-area">（匹見（益田市））</span></li><li>美都温泉 湯元館<span class="static-area">（美都（益田市））</span></li><li>多田温泉 白龍館<span class="static-area">（多田町（益田市））</span></li><li>益田温泉 MASCOS HOTEL<span class="static-area">（駅前町（益田市））</span></li><li>SAUNA BREEZE（サウナブリーズ）<span class="static-area">（高津町（益田市））</span></li></ul><h3>吉賀町（3か所）</h3><ul class="static-list"><li>柿木温泉<span class="static-area">（吉賀町）</span></li><li>むいかいち温泉 ゆ・ら・ら<span class="static-area">（吉賀町）</span></li><li>木部谷温泉 松乃湯<span class="static-area">（柿木村木部谷（吉賀町））</span></li></ul><h3>津和野町（2か所）</h3><ul class="static-list"><li>津和野温泉 なごみの里<span class="static-area">（津和野町）</span></li><li>ゆとりろ津和野<span class="static-area">（津和野町）</span></li></ul><h3>萩市（5か所）</h3><ul class="static-list"><li>萩阿武温泉 ゆとりの里<span class="static-area">（萩市）</span></li><li>田万川温泉「憩いの湯」<span class="static-area">（田万川（萩市））</span></li><li>源泉の宿 萩本陣<span class="static-area">（萩（萩市））</span></li><li>萩観光ホテル<span class="static-area">（笠山（萩市））</span></li><li>海が奏でる癒しの宿 リゾートホテル美萩<span class="static-area">（菊ヶ浜（萩市））</span></li></ul><h3>山口市阿東（1か所）</h3><ul class="static-list"><li>願成就温泉<span class="static-area">（山口市阿東）</span></li></ul><h3>長門市（1か所）</h3><ul class="static-list"><li>長門湯本温泉 恩湯<span class="static-area">（長門市）</span></li></ul><h3>浜田市（8か所）</h3><ul class="static-list"><li>美又温泉会館<span class="static-area">（金城町（浜田市））</span></li><li>旭温泉 あさひ荘<span class="static-area">（旭町（浜田市））</span></li><li>湯屋温泉リフレパークきんたの里<span class="static-area">（金城町（浜田市））</span></li><li>国民宿舎 千畳苑（ヘルストン展望大浴場）<span class="static-area">（下府町（浜田市））</span></li><li>美又温泉 かめや旅館<span class="static-area">（金城町（浜田市））</span></li><li>美又温泉うるる<span class="static-area">（金城町（浜田市））</span></li><li>湯屋温泉元湯 子安華湯館<span class="static-area">（金城町（浜田市））</span></li><li>旭温泉 しろつの荘（本館）<span class="static-area">（旭町（浜田市））</span></li></ul><h3>江津市（5か所）</h3><ul class="static-list"><li>有福温泉 御前湯<span class="static-area">（江津市）</span></li><li>有福温泉 さつき湯<span class="static-area">（有福温泉町（江津市））</span></li><li>有福温泉 やよい湯<span class="static-area">（有福温泉町（江津市））</span></li><li>有福温泉 よしだや<span class="static-area">（有福温泉町（江津市））</span></li><li>KAZENOKUNI IWAMI RESORT &amp; STAYS（風の国）<span class="static-area">（桜江町（江津市））</span></li></ul><h3>山口県（1か所）</h3><ul class="static-list"><li>道の駅阿武町 日本海温泉 鹿島の湯<span class="static-area">（阿武町（山口県））</span></li></ul><h3>大田市（1か所）</h3><ul class="static-list"><li>小浜温泉 才市の湯<span class="static-area">（温泉津町（大田市））</span></li></ul><h3>北広島町（1か所）</h3><ul class="static-list"><li>芸北温泉 芸北オークガーデン<span class="static-area">（芸北・細見（北広島町））</span></li></ul><h3>山口市北部（1か所）</h3><ul class="static-list"><li>柚木慈生温泉<span class="static-area">（徳地柚木（山口市北部））</span></li></ul>
+    <p class="static-note">※掲載内容は2026年12月11日時点の公式情報の確認に基づきます。最新の営業状況は各施設へご確認ください。不定期営業の木部谷温泉 松乃湯、2026年12月20日オープン予定の美又温泉うるる、サウナ専門のSAUNA BREEZE（サウナブリーズ）は「その他」フィルタで表示されます。</p>
+  </details>
 </div>
 
 <script>
