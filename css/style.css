@@ -2163,3 +2163,121 @@ button:active, .map-day-row:active { transform: scale(0.95); }
 .kosodate-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;color:#232a5e;line-height:1.45}
 .kosodate-text{font-size:12.5px;line-height:1.7;color:#3c415e}
 .kosodate-more{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:13px;color:#2d6a4f}
+
+/* ===== トップ文字まわり洗練（2026-12-18） =====
+   色・大きさ・太さ・改行の階層調整のみ。骨格・配色軸は不変。 */
+
+/* --- ニュース見出し --- */
+.news-en {
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: #64879c;
+  line-height: 1.4;
+}
+.news-ja {
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* --- エリア切替タブ --- */
+.news-section .sub-tab-btn {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* --- ニュースカード本文 --- */
+.news-card-body { gap: 5px; }
+.news-card-meta { line-height: 1.4; }
+.news-card-date {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #17573a;
+  background: #e2f1e7;
+}
+.news-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+.news-card-meta .new-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.news-card-source {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f7078;
+  letter-spacing: 0.01em;
+}
+.news-card-title {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: #17394d;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.news-card-desc {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #4d5f68;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* --- ニュースページャー --- */
+.news-pager-btn {
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.news-pager-label {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+/* --- トップ全体: 明らかに崩れやすい文字だけ整える --- */
+.section-title {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.latest-card-title {
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.gallery-title {
+  line-height: 1.55;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.site-about p {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.kosodate-title {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.kosodate-text {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
