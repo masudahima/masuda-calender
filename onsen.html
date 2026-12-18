@@ -165,7 +165,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .link-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
 
 /* dot indicator */
-.dots{display:flex;justify-content:center;gap:6px;padding:0 0 6px}
+.dots{display:flex;justify-content:center;gap:6px;padding:2px 0 10px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:.2s}
 .dot.active{background:var(--primary);width:22px;border-radius:4px}
 
@@ -187,7 +187,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .swipe-hint{font-size:16px;color:var(--fg-3);text-align:center;padding:0 0 12px;letter-spacing:0.03em}
 .card-view[hidden],.cmp-view[hidden]{display:none!important}
-.note{font-size:14px;color:var(--fg-3);text-align:center;padding:8px var(--side) 20px}
+.note{font-size:14px;color:var(--fg-3);text-align:center;line-height:1.7;padding:6px var(--side) 2px}
+.note .nb{display:inline-block;white-space:nowrap}
 
 /* === senior-friendly sizing (2026-10-30) === */
 body{font-size:17px}
@@ -299,11 +300,11 @@ body{font-size:17px}
 :root[data-theme="dark"] .info-grid{background:none}
 :root[data-theme="dark"] .tag{background:rgba(167,139,250,.14)}
 /* AdSense対策 静的説明セクション（折りたたみ） */
-.static-about{margin:18px var(--side) 0;padding:4px 16px 18px;background:var(--surface);
+.static-about{margin:12px var(--side) 0;padding:4px 16px 18px;background:var(--surface);
   border:1.5px solid var(--border);border-radius:16px}
 .static-about summary{font-size:15.5px;font-weight:700;color:var(--primary);cursor:pointer;
-  padding:12px 0;line-height:1.55;letter-spacing:.01em;
-  word-break:auto-phrase;text-wrap:balance}
+  padding:12px 0;line-height:1.6;letter-spacing:0}
+.static-about summary .nb{display:inline-block;white-space:nowrap}
 .static-about summary::marker{color:var(--primary)}
 .static-about h2{font-size:18px;font-weight:700;color:var(--primary);margin:26px 0 10px;
   padding-bottom:7px;border-bottom:2px solid var(--primary-light);line-height:1.45;
@@ -380,10 +381,10 @@ body{font-size:17px}
   <!-- COMPARISON VIEW -->
   <div class="cmp-view" id="cmp-view" hidden></div>
 
-  <div class="note">営業時間・料金は変更になる場合があります。事前にご確認ください。</div>
+  <div class="note"><span class="nb">営業時間・料金は変更になる場合があります。</span><span class="nb">事前にご確認ください。</span></div>
 
   <details class="static-about padded" aria-label="この温泉まとめについて">
-    <summary>このページについて・選び方のガイド・34か所の一覧</summary>
+    <summary><span class="nb">このページについて・選び方のガイド</span><span class="nb">・34か所の一覧</span></summary>
     <h2>益田駅から車で約1時間半以内の温泉34か所まとめ</h2>
     <p>このページは、島根県益田市の益田駅から車で約1時間半以内で行ける温泉とサウナ、全34か所を集めたまとめです。益田市内だけでなく、津和野町・吉賀町・浜田市・江津市・大田市・萩市・長門市・山口市・阿武町・北広島町まで、週末の日帰りドライブで無理なく行ける範囲を対象にしています。</p>
     <p>各施設の営業時間・定休日・入浴料金は、施設の公式サイトや自治体・観光協会の公式情報をもとに確認して掲載しています（2026年12月11日に全34か所を再確認）。公式情報同士で表記が食い違う施設は、その旨をカード内に併記しています。営業時間や料金は季節や設備点検で変わることがあるため、お出かけ前に各施設の公式情報で最新状況をご確認ください。</p>
