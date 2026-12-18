@@ -23,21 +23,26 @@
   <link rel="icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/apple-touch-icon.png" sizes="180x180">
 <style>
-.iimono-section{margin:28px 0 8px}
-.iimono-en{font-size:12px;font-weight:800;letter-spacing:.14em;color:#7c3aed}
-.iimono-row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
-.iimono-ja{font-size:22px;font-weight:800}
-.iimono-more{font-size:14px;font-weight:700;color:#7c3aed;text-decoration:none;background:#ede9fe;padding:8px 12px;border-radius:999px}
-.iimono-viewport{overflow:hidden;margin:0 -16px;padding:4px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.iimono-section{margin:30px 0 8px}
+.iimono-en{font-size:11.5px;font-weight:700;letter-spacing:.22em;color:#b4552d}
+.iimono-row{display:flex;justify-content:space-between;align-items:center;margin:3px 0 13px}
+.iimono-ja{font-family:'Zen Maru Gothic',sans-serif;font-size:23px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.iimono-ja::before{content:"";width:5px;height:22px;border-radius:3px;background:#b4552d}
+.iimono-more{font-size:13.5px;font-weight:700;color:#5b21b6;text-decoration:none;background:#fff;border:1.5px solid #c9b8f5;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.iimono-more:active{background:#7c3aed;color:#fff}
+.iimono-viewport{overflow:hidden;margin:0 -16px;padding:4px 0 12px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .iimono-lane{display:flex;gap:12px;width:max-content;padding-left:16px;animation:iimono-flow 48s linear infinite}
 .iimono-viewport:hover .iimono-lane,.iimono-viewport:active .iimono-lane{animation-play-state:paused}
 @keyframes iimono-flow{to{transform:translateX(calc(-50% - 6px))}}
-.iimono-card{width:168px;min-height:236px;background:#fff;border:1px solid #e4e0f2;border-radius:18px;padding:14px;text-decoration:none;color:#1e1b2e;box-shadow:0 3px 10px rgba(80,50,160,.08);display:flex;flex-direction:column;gap:8px}
-.iimono-thumb{width:100%;height:140px;object-fit:cover;border-radius:12px;background:#ede9fe;display:block}
-.iimono-place{align-self:flex-start;font-size:12px;font-weight:700;color:#7c3aed;background:#ede9fe;padding:3px 9px;border-radius:999px}
-.iimono-name{font-size:16px;font-weight:700;line-height:1.45;flex:1}
-.iimono-price{font-size:16px;font-weight:800}
-.iimono-note{font-size:12px;line-height:1.6;color:#7c7592;margin-top:2px}
+.iimono-card{width:166px;min-height:238px;background:#fff;border:1px solid #e6e1f4;border-radius:16px;overflow:hidden;text-decoration:none;color:#1e1b2e;box-shadow:0 1px 3px rgba(76,45,140,.07);display:flex;flex-direction:column}
+.iimono-thumb{width:100%;height:126px;object-fit:contain;background:#fff;display:block;padding:8px 6px}
+.iimono-thumb-none{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f0ebfd 0 10px,#e7defa 10px 20px)}
+.iimono-thumb-none::after{content:"石見";font-family:'Zen Maru Gothic',sans-serif;font-size:18px;font-weight:900;letter-spacing:.35em;text-indent:.35em;color:rgba(124,58,237,.42)}
+.iimono-place{font-size:12px;font-weight:700;color:#96431f;margin:10px 12px 0}
+.iimono-place::before{content:"";display:inline-block;width:6.5px;height:6.5px;border-radius:50%;background:#b4552d;margin-right:5px;vertical-align:1px}
+.iimono-name{font-size:15.5px;font-weight:700;line-height:1.42;flex:1;margin:4px 12px 0}
+.iimono-price{font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;font-size:16.5px;font-weight:800;margin:7px 12px 12px}
+.iimono-note{font-size:12px;line-height:1.65;color:#7c7592;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.iimono-lane{animation:none}.iimono-viewport{overflow-x:auto}}
 </style>
 </head>

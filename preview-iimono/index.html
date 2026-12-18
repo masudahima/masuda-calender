@@ -5,38 +5,43 @@
 <title>石見のいいもの｜益田ひまじゃない</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&family=Zen+Maru+Gothic:wght@700;900&display=swap">
 <style>
-:root{--primary:#7c3aed;--primary-light:#ede9fe;--bg:#f5f3ff;--surface:#fff;--fg:#1e1b2e;--fg-2:#4a4560;--fg-3:#7c7592;--border:#e4e0f2;--side:max(16px,env(safe-area-inset-left,0px));color-scheme:light}
+:root{--primary:#7c3aed;--primary-dark:#5b21b6;--primary-light:#ede9fe;--kawara:#b4552d;--kawara-dark:#96431f;--bg:#f6f4fc;--surface:#fff;--fg:#1e1b2e;--fg-2:#4a4560;--fg-3:#7c7592;--border:#e6e1f4;--side:max(16px,env(safe-area-inset-left,0px));color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--fg)}
-.header{position:sticky;top:0;z-index:20;background:var(--primary);padding:13px var(--side) 11px;display:flex;align-items:center;gap:10px}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+.header{position:sticky;top:0;z-index:20;background:var(--primary);box-shadow:inset 0 -4px 0 var(--kawara);padding:14px var(--side) 13px;display:flex;align-items:center;gap:10px}
 .header-text{flex:1}
-.header-title{font-size:22px;font-weight:700;color:#fff}
-.header-sub{font-size:13px;color:rgba(255,255,255,.75);margin-top:2px}
-.header-count{background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:6px 14px;border-radius:20px;white-space:nowrap}
-.content{padding:14px var(--side) 36px;max-width:640px;margin:0 auto}
-.lead{font-size:15px;line-height:1.7;color:var(--fg-2)}
-.pr{font-size:12px;color:var(--fg-3);margin-top:6px}
-.filter-wrap{overflow-x:auto;scrollbar-width:none;margin:14px calc(var(--side) * -1) 4px}
+.header-title{font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:900;letter-spacing:.03em;color:#fff;line-height:1.25}
+.header-sub{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:1px}
+.header-count{background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;white-space:nowrap}
+.content{padding:16px var(--side) 40px;max-width:640px;margin:0 auto}
+.lead{font-size:15px;line-height:1.75;color:var(--fg-2);border-left:3px solid var(--kawara);padding-left:12px}
+.pr{font-size:12px;color:var(--fg-3);margin-top:8px;padding-left:15px}
+.filter-wrap{overflow-x:auto;scrollbar-width:none;margin:16px calc(var(--side) * -1) 2px}
 .filter-wrap::-webkit-scrollbar{display:none}
-.filter-bar{display:flex;gap:8px;padding:0 var(--side) 2px;width:max-content}
-.chip{padding:9px 16px;border-radius:24px;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;border:2px solid var(--border);background:var(--surface);color:var(--fg-2);font-family:inherit}
+.filter-bar{display:flex;gap:8px;padding:2px var(--side);width:max-content}
+.chip{padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--fg-2);font-family:inherit;transition:background .15s,color .15s,border-color .15s}
 .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.cat-title{font-size:18px;font-weight:700;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
-.cat-count{font-size:13px;font-weight:500;color:var(--fg-3)}
-.card{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.thumb{width:104px;height:104px;flex:0 0 104px;object-fit:cover;border-radius:12px;background:var(--primary-light)}
-.thumb-none{background:var(--primary-light)}
-.card-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.chip:focus-visible,.buy:focus-visible{outline:3px solid rgba(124,58,237,.45);outline-offset:2px}
+.cat-title{font-family:'Zen Maru Gothic',sans-serif;font-size:20px;font-weight:900;letter-spacing:.02em;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+.cat-title::before{content:"";width:5px;height:21px;border-radius:3px;background:var(--kawara);flex:0 0 5px}
+.cat-count{font-family:'Noto Sans JP',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:2px 10px;border-radius:999px}
+.card{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 3px rgba(76,45,140,.06)}
+.thumb{width:114px;flex:0 0 114px;align-self:stretch;object-fit:contain;background:#fff;display:block;padding:8px 4px}
+.thumb-none{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f0ebfd 0 10px,#e7defa 10px 20px)}
+.thumb-none::after{content:"石見";font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;letter-spacing:.35em;text-indent:.35em;color:rgba(124,58,237,.42)}
+.card-body{flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 13px 13px}
 .card-body .buy{margin-top:auto}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.place{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 10px;border-radius:12px}
-.price{font-size:16px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;white-space:nowrap}
-.name{font-size:16px;font-weight:700;line-height:1.45}
-.note{font-size:13px;color:var(--fg-2);line-height:1.6;margin:5px 0 10px}
-.buy{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:11px 0;border-radius:12px}
-.foot{font-size:12px;color:var(--fg-3);line-height:1.7;margin-top:26px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.place{font-size:12.5px;font-weight:700;color:var(--kawara-dark);line-height:1.45}
+.place::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kawara);margin-right:6px;vertical-align:1px}
+.price{font-size:17px;font-weight:800;font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg)}
+.name{font-size:16.5px;font-weight:700;line-height:1.42}
+.note{font-size:13px;color:var(--fg-2);line-height:1.6;margin:5px 0 11px}
+.buy{display:block;text-align:center;background:#fff;color:var(--primary-dark);border:2px solid var(--primary);text-decoration:none;font-size:14.5px;font-weight:700;padding:9px 0;border-radius:11px;transition:background .15s,color .15s}
+.buy:active{background:var(--primary);color:#fff}
+.foot{font-size:12px;color:var(--fg-3);line-height:1.75;margin-top:28px;border-top:1px solid var(--border);padding-top:14px}
 [hidden]{display:none!important}
 </style>
 </head>
