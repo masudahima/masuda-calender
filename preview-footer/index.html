@@ -57,24 +57,29 @@
   <link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/apple-touch-icon.png" sizes="180x180">
 
 <style>
-/* ===== フッタープレビュー（2列リンクまとめ） ===== */
-.pf-footer{margin-top:36px;background:#fffdf6;border-top:1px solid #e9e2f7;padding:34px 0 118px;color:#2a2440}
-.pf-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.pf-col h2{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13px;font-weight:900;letter-spacing:.06em;color:#7c3aed;margin:0 0 6px}
-.pf-col h2.pf-h2-next{margin-top:30px}
+/* ===== フッタープレビュー（山陰版フッターの見え方） ===== */
+.pf-footer{margin-top:36px;background:#fff8ec;border-top:2px solid #f3d2bd;padding:30px 0 118px;color:#493126}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.pf-col h2{display:flex;align-items:center;gap:7px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:.06em;color:#8a563f;margin:0 0 8px}
+.pf-col h2::before{content:"";width:9px;height:9px;border-radius:50%;background:#e85d4f;flex:0 0 9px}
+.pf-col h2.pf-dot-blue::before{background:#55aee0}
+.pf-col h2.pf-dot-green::before{background:#79b94a}
+.pf-col h2.pf-dot-yellow::before{background:#f6c945}
+.pf-col h2.pf-h2-next{margin-top:26px}
 .pf-col ul{list-style:none;margin:0;padding:0}
 .pf-col li{margin:0}
-.pf-link{display:block;width:100%;text-align:left;background:none;border:none;padding:11px 0;font-family:'Noto Sans JP',sans-serif;font-size:15.5px;font-weight:500;line-height:1.45;color:#2a2440;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf-link:active{color:#7c3aed}
-.pf-divider{border:none;border-top:1px solid #e9e2f7;margin:34px 0 26px}
-.pf-site-name{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:21px;font-weight:900;letter-spacing:.04em;color:#5b21b6;margin:0 0 8px}
-.pf-site-desc{font-size:13.5px;line-height:1.8;color:#6b6486;margin:0}
-.pf-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#2a2440;margin-top:28px;padding:4px 0}
-.pf-contact-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:19px;font-weight:900;letter-spacing:.04em;color:#5b21b6}
-.pf-contact-arrow{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 3px 0 #5b21b6}
-.pf-contact-desc{font-size:13px;line-height:1.75;color:#6b6486;margin:6px 0 0}
-.pf-copy{font-size:11.5px;color:#9a94b3;margin:30px 0 0}
-@media (max-width:360px){.pf-grid{column-gap:18px}.pf-link{font-size:14.5px}}
+.pf-link{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 2px;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:1.5;color:#493126;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-link:active,.pf-link:hover{color:#c74336}
+.pf-link-hot{color:#c74336}
+.pf-divider{border:none;border-top:1.5px solid #f3d2bd;margin:30px 0 24px}
+.pf-site-name{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:21px;font-weight:900;color:#493126;line-height:1.4;margin:0}
+.pf-site-desc{font-size:13px;line-height:1.7;color:#765849;margin:5px 0 0}
+.pf-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#493126;margin-top:26px;padding:4px 0}
+.pf-contact-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:19px;font-weight:900;letter-spacing:.04em;color:#493126}
+.pf-contact-arrow{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#e85d4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 3px 0 #c74336}
+.pf-contact-desc{font-size:13px;line-height:1.7;color:#765849;margin:6px 0 0}
+.pf-copy{font-size:11.5px;color:#a08b7a;margin:18px 0 0}
+@media (max-width:360px){.pf-grid{column-gap:16px}.pf-link{font-size:14px}}
 </style>
 </head>
 <body>
@@ -278,22 +283,22 @@
             <li><button type="button" class="pf-link" data-pf-cond="weekend" data-pf-label="週末のイベント">週末のイベント</button></li>
             <li><button type="button" class="pf-link" data-pf-cond="month" data-pf-label="これから1か月のイベント">これから1か月のイベント</button></li>
           </ul>
-          <h2 class="pf-h2-next">特集・ガイド</h2>
+          <h2 class="pf-h2-next pf-dot-green">特集・ガイド</h2>
           <ul>
-            <li><a class="pf-link" href="../onsen.html">温泉まとめ</a></li>
+            <li><a class="pf-link pf-link-hot" href="../onsen.html">温泉まとめ</a></li>
             <li><a class="pf-link" href="../iimono.html">石見のいいもの</a></li>
             <li><a class="pf-link" href="../article/kosodate-support.html">子育て支援センターまとめ</a></li>
           </ul>
         </div>
         <div class="pf-col">
-          <h2>エリアから探す</h2>
+          <h2 class="pf-dot-blue">エリアから探す</h2>
           <ul>
             <li><button type="button" class="pf-link" data-pf-cond="益田" data-pf-label="益田市">益田市</button></li>
             <li><button type="button" class="pf-link" data-pf-cond="津和野" data-pf-label="津和野町">津和野町</button></li>
             <li><button type="button" class="pf-link" data-pf-cond="浜田" data-pf-label="浜田市">浜田市</button></li>
             <li><button type="button" class="pf-link" data-pf-cond="萩" data-pf-label="萩市">萩市</button></li>
           </ul>
-          <h2 class="pf-h2-next">サイト情報</h2>
+          <h2 class="pf-h2-next pf-dot-yellow">サイト情報</h2>
           <ul>
             <li><a class="pf-link" href="../about.html">運営者情報</a></li>
             <li><a class="pf-link" href="../articles.html">読み物</a></li>
