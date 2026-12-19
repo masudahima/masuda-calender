@@ -39,21 +39,142 @@
 .iimono-thumb{width:100%;height:128px;object-fit:contain;background:#fff;display:block;padding:9px 6px;border-bottom:2px dashed #ddd3f5}
 .iimono-thumb-none{display:flex;align-items:center;justify-content:center;background-color:#f5f1ff;background-image:radial-gradient(circle at 16px 16px,rgba(244,114,182,.28) 5px,transparent 6px),radial-gradient(circle at 52px 44px,rgba(56,189,248,.3) 5px,transparent 6px),radial-gradient(circle at 20px 84px,rgba(132,204,22,.28) 5px,transparent 6px);background-size:72px 104px}
 .iimono-thumb-none::after{content:"石見";font-family:'Shippori Mincho B1',serif;font-size:15px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:#7c3aed;background:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #c4b5fd}
-.iimono-place{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#554e70;margin:10px 12px 0;line-height:1.5;word-break:auto-phrase}
+.iimono-place{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#554e70;margin:10px 12px 0;line-height:1.5;line-break:strict}
 .iimono-place::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f472b6;margin-right:6px;vertical-align:0}
 .iimono-card:nth-of-type(3n+2) .iimono-place::before{background:#14b8a6}
 .iimono-card:nth-of-type(3n) .iimono-place::before{background:#fb923c}
-.iimono-name{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:14.5px;word-break:auto-phrase;text-wrap:pretty;font-weight:700;line-height:1.6;letter-spacing:.025em;color:#5b21b6;flex:1;margin:5px 12px 0;text-decoration:underline wavy #14b8a6 1.5px;text-underline-offset:5px}
+.iimono-name{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:14.5px;line-break:strict;text-wrap:pretty;font-weight:700;line-height:1.6;letter-spacing:.025em;color:#5b21b6;flex:1;margin:5px 12px 0;text-decoration:underline wavy #14b8a6 1.5px;text-underline-offset:5px}
 .iimono-price{font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;letter-spacing:.01em;color:#5b21b6;margin:9px 12px 13px}
 .iimono-badge{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;font-family:'Zen Maru Gothic',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1;color:#fff;background:#f472b6;padding:7px 10px 8px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;box-shadow:0 2px 0 #db2777;transform:rotate(-2deg)}
 .iimono-badge::before{content:"●";font-size:6px;margin-right:5px;color:#fff7ed}
-.iimono-note{font-size:11.5px;line-height:1.75;letter-spacing:.03em;word-break:auto-phrase;text-wrap:balance;color:#8a84a3;margin-top:2px}
-@media (prefers-reduced-motion:reduce){.iimono-viewport{scroll-behavior:auto}}
+.iimono-note{font-size:11.5px;line-height:1.75;letter-spacing:.03em;line-break:strict;text-wrap:balance;color:#8a84a3;margin-top:2px}
+/* ===== 観光ガイドカード（プレビュー） ===== */
+.guide-section{margin:22px 0 6px}
+.guide-card{display:flex;align-items:stretch;background:#fff8ec;border:2px solid #ddd3f5;border-radius:20px;overflow:hidden;text-decoration:none;color:#2a2440;box-shadow:0 3px 0 rgba(124,58,237,.14)}
+.guide-card-body{flex:1;padding:16px 6px 16px 18px;display:flex;flex-direction:column;justify-content:center}
+.guide-card-en{font-family:'Inter','Noto Sans JP',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:#0284c7}
+.guide-card-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:22px;font-weight:900;color:#5b21b6;line-height:1.35;margin:2px 0 4px}
+.guide-card-text{font-size:13px;line-height:1.65;color:#554e70}
+.guide-card-more{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;color:#7c3aed;margin-top:10px}
+.guide-card-art{flex:0 0 132px;display:flex;position:relative}
+.guide-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.guide-card-credit{position:absolute;right:4px;bottom:4px;font-size:8px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:2px 4px}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-list{scroll-snap-type:none}.pl-slot{height:auto;min-height:0}.pl-card{width:100%;transform:none!important;opacity:1!important;filter:none!important}.pl-ph{min-height:300px}}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/apple-touch-icon.png" sizes="180x180">
+
+<style>
+/* ===== フッター（山陰版フッターの見え方） ===== */
+.pf-footer{margin-top:36px;background:#fff8ec;border-top:2px solid #f3d2bd;padding:30px 0 118px;color:#493126}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.pf-col h2{display:flex;align-items:center;gap:7px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:.06em;color:#8a563f;margin:0 0 8px}
+.pf-col h2::before{content:"";width:9px;height:9px;border-radius:50%;background:#e85d4f;flex:0 0 9px}
+.pf-col h2.pf-dot-blue::before{background:#55aee0}
+.pf-col h2.pf-dot-green::before{background:#79b94a}
+.pf-col h2.pf-dot-yellow::before{background:#f6c945}
+.pf-col h2.pf-h2-next{margin-top:26px}
+.pf-col ul{list-style:none;margin:0;padding:0}
+.pf-col li{margin:0}
+.pf-link{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 2px;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:1.45;color:#493126;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-link:active,.pf-link:hover{color:#c74336}
+.pf-link-hot{color:#c74336}
+.pf-divider{border:none;border-top:1.5px solid #f3d2bd;margin:30px 0 24px}
+.pf-site-name{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:21px;font-weight:900;color:#493126;line-height:1.4;margin:0}
+.pf-site-desc{font-size:13px;line-height:1.7;color:#765849;margin:5px 0 0}
+.pf-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#493126;margin-top:26px;padding:4px 0}
+.pf-contact-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:19px;font-weight:900;letter-spacing:.04em;color:#493126}
+.pf-contact-arrow{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#e85d4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 3px 0 #c74336}
+.pf-contact-desc{font-size:13px;line-height:1.7;color:#765849;margin:6px 0 0}
+.pf-copy{font-size:11.5px;color:#a08b7a;margin:18px 0 0}
+@media (max-width:360px){.pf-grid{column-gap:16px}.pf-link{font-size:14px}}
+</style>
+
+<style>
+/* ===== 一覧プレビュー（1枚ずつ主役になる連続スクロール・左右交互の斜め入り） ===== */
+.pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#493126}
+.pl-list[hidden]{display:none}
+.pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 150px}
+.pl-back{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #493126;border-radius:999px;padding:10px 20px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126;box-shadow:3px 3px 0 #bfe3f5;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #bfe3f5}
+.pl-actions{display:flex;gap:10px;margin-top:18px}
+.pl-city-btn{flex:1.7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1.5px solid #f0d9c8;border-radius:18px;padding:16px 8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(232,93,79,.08)}
+.pl-city-btn .pl-btn-ico{font-size:20px;line-height:1;color:#1d6fa5}
+.pl-city-btn .pl-btn-label{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:19px;font-weight:900;color:#1d6fa5;letter-spacing:.03em}
+.pl-city-btn .pl-btn-sub{font-size:11px;white-space:nowrap;font-weight:700;color:#a08b7a}
+.pl-city-btn[aria-expanded="true"]{border-color:#1d6fa5;background:#eef7fd}
+.pl-reserve-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1.5px solid #f0d9c8;border-radius:18px;padding:16px 8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(232,93,79,.08)}
+.pl-reserve-btn .pl-btn-ico{font-size:20px;line-height:1;color:#c74336}
+.pl-reserve-btn .pl-btn-label{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:17px;font-weight:900;color:#c74336;letter-spacing:.03em}
+.pl-reserve-btn .pl-btn-sub{font-size:11.5px;white-space:nowrap;font-weight:700;color:#a08b7a}
+.pl-reserve-btn.on{background:#e85d4f;border-color:#e85d4f}
+.pl-reserve-btn.on .pl-btn-label,.pl-reserve-btn.on .pl-btn-ico{color:#fff}
+.pl-reserve-btn.on .pl-btn-sub{color:#ffe3de}
+.pl-city-panel{margin-top:10px;background:#fff;border:1.5px solid #f0d9c8;border-radius:18px;padding:14px}
+.pl-city-panel[hidden]{display:none}
+.pl-city-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pl-city-chip{border:1.5px solid #e5d5c5;background:#fff8ec;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:800;color:#493126;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-city-chip .pl-chip-count{font-size:12px;font-weight:700;color:#a08b7a;margin-left:4px}
+.pl-city-chip.on{background:#493126;border-color:#493126;color:#fff}
+.pl-city-chip.on .pl-chip-count{color:#f3d2bd}
+.pl-heading{margin:26px 0 0;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:27px;font-weight:900;line-height:1.35;color:#493126}
+.pl-heading .pl-dow-sat{color:#1d6fa5}
+.pl-heading .pl-dow-sun{color:#c74336}
+.pl-count{margin:2px 0 0;font-size:15px;font-weight:700;color:#8a6a58}
+.pl-filter-note{margin:6px 0 0;font-size:13px;font-weight:800;color:#c74336}
+.pl-filter-note[hidden]{display:none}
+.pl-tabs{margin-top:16px}
+.pl-tabs-row{display:flex;align-items:stretch;gap:8px}
+.pl-tab{background:#fff;border:1.5px solid #f0b9a4;border-bottom:none;border-radius:16px 16px 0 0;color:#9a563f;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 4px 6px}
+.pl-tab b{display:block;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:900;line-height:1.3}
+.pl-tab span{display:block;font-weight:800;opacity:.85}
+.pl-tab-today{flex:4;padding:18px 4px 14px}
+.pl-tab-today b{font-size:32px;letter-spacing:.1em}
+.pl-tab-today span{font-size:16px}
+.pl-tab-small{flex:1;padding:8px 2px 6px}
+.pl-tab-small b{font-size:12.5px;white-space:nowrap}
+.pl-tab-small span{font-size:10px;white-space:nowrap}
+.pl-tab.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
+.pl-tabs-wave{height:9px;line-height:0}
+.pl-tabs-wave svg{display:block;width:100%;height:9px}
+.pl-grid{position:relative;display:flex;flex-direction:column;gap:18px;margin-top:24px;padding:4px 0 12vh}
+.pl-slot{height:min(70dvh,640px);min-height:500px;display:flex;align-items:stretch;justify-content:center}
+.pl-card{position:relative;width:92%;max-width:440px;background:#fff;border:1.5px solid #f3d2bd;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(232,93,79,.12);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;will-change:transform,opacity;backface-visibility:hidden;transition:border-color .35s ease,box-shadow .35s ease}
+.pl-card.pl-card-focus{border-color:#e85d4f;box-shadow:0 14px 34px rgba(151,62,45,.24)}
+.pl-num{margin-left:auto;font-size:12.5px;font-weight:800;color:#b39a86;font-variant-numeric:tabular-nums}
+.pl-card:active{filter:brightness(.97)}
+.pl-ph{position:relative;flex:1 1 auto;min-height:0;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pl-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
+.pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pl-free-badge::before{content:"";position:absolute;inset:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50.0%2013.0%20Q62.7%202.7%2068.5%2018.0%20Q84.6%2015.4%2082.0%2031.5%20Q97.3%2037.3%2087.0%2050.0%20Q97.3%2062.7%2082.0%2068.5%20Q84.6%2084.6%2068.5%2082.0%20Q62.7%2097.3%2050.0%2087.0%20Q37.3%2097.3%2031.5%2082.0%20Q15.4%2084.6%2018.0%2068.5%20Q2.7%2062.7%2013.0%2050.0%20Q2.7%2037.3%2018.0%2031.5%20Q15.4%2015.4%2031.5%2018.0%20Q37.3%202.7%2050.0%2013.0%20Z%27%20fill%3D%27%2369ad3f%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2733%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke-width%3D%272.5%27%20stroke-dasharray%3D%275%204%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(71,122,43,.35));animation:pl-kurukuru 14s linear infinite}
+.pl-free-badge>span{position:relative}
+@keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transform:none!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
+.pl-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.pl-chip{align-self:flex-start;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;letter-spacing:.03em}
+.pl-card-title{margin:9px 0 0;font-size:18px;font-weight:800;line-height:1.45;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:52px}
+.pl-card-meta{margin:auto 0 0;padding-top:8px;font-size:15px;font-weight:700;color:#8a6a58;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pl-free-pill{background:#e3f2d8;color:#4a7a2b;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px}
+.pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px}
+.pl-empty{margin:36px 0;text-align:center;font-size:15px;font-weight:700;color:#8a6a58;line-height:1.8}
+.pl-hint{margin:18px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#a08b7a}
+.pl-fixedbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:470;width:min(528px,calc(100% - 24px));display:flex;gap:6px;background:rgba(255,255,255,.96);border:1.5px solid #f0d9c8;border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(151,62,45,.22)}
+.pl-fixed-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;border-radius:999px;padding:7px 2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#493126;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+.pl-fixed-btn .pl-fixed-ico{font-size:17px;line-height:1;font-weight:900}
+.pl-fixed-btn .pl-fixed-label{font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.pl-fixed-btn:active{background:#fff1e4}
+.pl-fixed-btn.on{background:#e85d4f;color:#fff}
+.pl-fixed-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:469;width:min(528px,calc(100% - 24px));background:#fff;border:1.5px solid #f0d9c8;border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(151,62,45,.24)}
+.pl-fixed-sheet[hidden]{display:none}
+.pl-sheet-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:999px;background:#fff8ec;color:#493126;font-size:20px;font-weight:900;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-sheet-close:active{background:#ffe3de}
+.pl-fixed-sheet h3{margin:0 42px 10px 0;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126}
+.pl-fixed-sheet .pl-sheet-reserve{margin-top:12px;width:100%;border:1.5px solid #f0d9c8;background:#fff8ec;border-radius:999px;padding:11px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:900;color:#c74336;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-fixed-sheet .pl-sheet-reserve.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
+</style>
 </head>
 <body>
 
@@ -96,6 +217,10 @@
       <li><a class="drawer-item" href="iimono.html">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         石見のいいもの
+      </a></li>
+      <li><a class="drawer-item" href="guide.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        観光ガイド
       </a></li>
     </ul>
   </nav>
@@ -204,6 +329,20 @@
         <div id="news-shintenpo-list" class="news-grid sub-tab-panel" hidden></div>
       </section>
 
+      <!-- ===== 観光ガイド ===== -->
+      <section class="guide-section" id="guide-card" aria-label="観光ガイド">
+        <a class="guide-card" href="guide.html">
+          <span class="guide-card-body">
+            <span class="guide-card-en">GUIDE</span>
+            <span class="guide-card-title">観光ガイド</span>
+            <span class="guide-card-text">名所・温泉・まち歩き。益田・津和野・浜田・萩・吉賀・江津の見どころを写真付きで。</span>
+            <span class="guide-card-more">ガイドを見る →</span>
+          </span>
+          <span class="guide-card-art"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/guide-taikodani-20261219-s.jpg" alt="津和野・太皷谷稲成神社の拝殿" loading="lazy"><span class="guide-card-credit">写真 Fg2 / PD</span></span>
+        </a>
+      </section>
+      <!-- ===== 観光ガイドここまで ===== -->
+
       <!-- 石見のいいもの 横流れ -->
       <section class="iimono-section" aria-label="石見のいいもの">
         <div class="iimono-heading"><span class="iimono-en">IWAMI SELECT</span><div class="iimono-row"><span class="iimono-ja">石見のいいもの</span><a class="iimono-more" href="iimono.html">全部見る →</a></div></div>
@@ -213,7 +352,7 @@
 
             <!-- ===== 子育て支援センターまとめ ===== -->
       <section class="kosodate-section" aria-label="子育て支援センターまとめ">
-        <a class="kosodate-card" href="/article/kosodate-support.html">
+        <a class="kosodate-card" href="article/kosodate-support.html">
           <span class="kosodate-img"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/article-kosodate-hero.jpg" alt=""></span>
           <span class="kosodate-body">
             <span class="kosodate-title">益田・津和野の子育て支援センターまとめ</span>
@@ -245,25 +384,50 @@
     <button class="bottom-tab-item" data-target="news-section">ニュース</button>
   </nav>
 
-  <!-- このサイトについて（静的テキスト） -->
-  <section class="site-about">
+  <footer class="pf-footer" id="pf-footer">
     <div class="container">
-      <h2 class="site-about-title">このサイトについて</h2>
-      <p>益田市（津和野町・浜田市・萩市）イベントカレンダーは、島根県西部・萩石見地域のお祭り、マルシェ、コンサート、お祭りなどの様々なイベント情報をまとめた、個人運営の地域情報サイトです。きっかけは「益田でヒマしてる！」。子育て中にイベントを探す大変さから、自分で情報を集めたりして発信し始めました！今ではフォロワーさんからのDM情報にとても助けられていっしょに作り上げています✨</p>
-      <p>掲載する日時・場所・料金は、主催者や自治体などの公式発表を確認して掲載しています。確認できない項目は「未確認」と表示しています。イベントは中止・変更になる場合があるため、お出かけ前に公式ページで最新情報をご確認ください。</p>
-      <p class="site-about-links"><a href="about.html">このサイトについて詳しく</a>　<a href="contact.html">お問い合わせ</a></p>
-    </div>
-  </section>
-
-  <footer class="site-footer-bottom">
-    <div class="container">
-      <p class="footer-copy">&copy; 益田市（津和野町・浜田市・萩市）イベントカレンダー</p>
-      <span>
-        <a href="about.html" class="footer-link">このサイトについて</a>　
-        <a href="contact.html" class="footer-link">お問い合わせ</a>　
-        <a href="articles.html" class="footer-link">読み物</a>　
-        <a href="privacy.html" class="footer-link">プライバシーポリシー</a>
-      </span>
+      <nav class="pf-grid" aria-label="フッターナビゲーション">
+        <div class="pf-col">
+          <h2>日付から探す</h2>
+          <ul>
+            <li><button type="button" class="pf-link" data-pf-cond="today" data-pf-label="今日のイベント">今日のイベント</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="tomorrow" data-pf-label="明日のイベント">明日のイベント</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="weekend" data-pf-label="週末のイベント">週末のイベント</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="month" data-pf-label="これから1か月のイベント">これから1か月のイベント</button></li>
+          </ul>
+          <h2 class="pf-h2-next pf-dot-green">特集・ガイド</h2>
+          <ul>
+            <li><a class="pf-link pf-link-hot" href="onsen.html">温泉まとめ</a></li>
+            <li><a class="pf-link" href="guide.html">観光ガイド</a></li>
+            <li><a class="pf-link" href="iimono.html">石見のいいもの</a></li>
+            <li><a class="pf-link" href="article/kosodate-support.html">子育て支援センターまとめ</a></li>
+          </ul>
+        </div>
+        <div class="pf-col">
+          <h2 class="pf-dot-blue">エリアから探す</h2>
+          <ul>
+            <li><button type="button" class="pf-link" data-pf-cond="益田" data-pf-label="益田市">益田市</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="津和野" data-pf-label="津和野町">津和野町</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="浜田" data-pf-label="浜田市">浜田市</button></li>
+            <li><button type="button" class="pf-link" data-pf-cond="萩" data-pf-label="萩市">萩市</button></li>
+          </ul>
+          <h2 class="pf-h2-next pf-dot-yellow">サイト情報</h2>
+          <ul>
+            <li><a class="pf-link" href="about.html">運営者情報</a></li>
+            <li><a class="pf-link" href="articles.html">読み物</a></li>
+            <li><a class="pf-link" href="privacy.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </nav>
+      <hr class="pf-divider">
+      <p class="pf-site-name">益田暇カレンダー</p>
+      <p class="pf-site-desc">益田市・津和野町・浜田市・萩市のイベント情報を写真付きで毎日更新。今週末のおでかけ先探しに。</p>
+      <a class="pf-contact" href="contact.html">
+        <span class="pf-contact-title">お問い合わせ</span>
+        <span class="pf-contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <p class="pf-contact-desc">イベント掲載のご依頼・修正のご連絡はこちらから</p>
+      <p class="pf-copy">&copy; 益田市（津和野町・浜田市・萩市）イベントカレンダー</p>
     </div>
   </footer>
 
@@ -521,7 +685,54 @@
     </div>
   </div>
 
-  <!-- ライトボックス -->
+ 
+<!-- 一覧プレビュー（山陰版一覧の形） -->
+<div id="pl-list" class="pl-list" hidden role="dialog" aria-modal="true" aria-label="イベント一覧">
+<div class="pl-inner">
+<button type="button" class="pl-back" id="pl-back">‹ カレンダーに戻る</button>
+<div class="pl-actions">
+<button type="button" class="pl-city-btn" id="pl-city-btn" aria-expanded="false">
+<span class="pl-btn-ico" aria-hidden="true">◎</span>
+<span class="pl-btn-label">市町村から探す</span>
+<span class="pl-btn-sub" id="pl-city-sub">益田・津和野・浜田・萩・吉賀・江津</span>
+</button>
+<button type="button" class="pl-reserve-btn" id="pl-reserve-btn" aria-pressed="false">
+<span class="pl-btn-ico" aria-hidden="true">✎</span>
+<span class="pl-btn-label">予約イベント</span>
+<span class="pl-btn-sub">予約・申込あり</span>
+</button>
+</div>
+<div class="pl-city-panel" id="pl-city-panel" hidden>
+<div class="pl-city-chips" id="pl-city-chips"></div>
+</div>
+<h2 class="pl-heading" id="pl-heading"></h2>
+<p class="pl-count" id="pl-count"></p>
+<p class="pl-filter-note" id="pl-filter-note" hidden></p>
+<div class="pl-tabs" role="tablist" aria-label="日付の切り替え">
+<div class="pl-tabs-row">
+<button type="button" class="pl-tab pl-tab-today" id="pl-tab-today" role="tab"></button>
+<button type="button" class="pl-tab pl-tab-small" id="pl-tab-tomorrow" role="tab"></button>
+<button type="button" class="pl-tab pl-tab-small" id="pl-tab-weekend" role="tab"></button>
+</div>
+<div class="pl-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path id="pl-wave-path" d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#e85d4f"/></svg></div>
+</div>
+<div class="pl-grid" id="pl-grid"></div>
+<p class="pl-hint" id="pl-hint">下へスイスイ流すと1枚ずつ大きく表示されます。押すと詳しく開きます</p>
+</div>
+<div class="pl-fixed-sheet" id="pl-fixed-sheet" hidden role="dialog" aria-label="絞り込み">
+<button type="button" class="pl-sheet-close" id="pl-sheet-close" aria-label="絞り込みを閉じる">×</button>
+<h3>市町村から探す</h3>
+<div class="pl-city-chips" id="pl-fixed-chips"></div>
+<button type="button" class="pl-sheet-reserve" id="pl-fixed-reserve" aria-pressed="false">予約イベントだけ表示</button>
+</div>
+<nav class="pl-fixedbar" aria-label="一覧の固定メニュー">
+<button type="button" class="pl-fixed-btn" id="pl-fixed-top"><span class="pl-fixed-ico" aria-hidden="true">↑</span><span class="pl-fixed-label">トップへ</span></button>
+<button type="button" class="pl-fixed-btn" id="pl-fixed-filter" aria-expanded="false"><span class="pl-fixed-ico" aria-hidden="true">◎</span><span class="pl-fixed-label">絞り込む</span></button>
+<button type="button" class="pl-fixed-btn" id="pl-fixed-back"><span class="pl-fixed-ico" aria-hidden="true">‹</span><span class="pl-fixed-label">カレンダー</span></button>
+</nav>
+</div>
+
+ <!-- ライトボックス -->
   <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="画像拡大">
     <button id="lightbox-close" class="lightbox-close" aria-label="閉じる">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -628,5 +839,440 @@
     }
   })();
   </script>
+
+  <script>
+  // フッター: 日付・エリアの絞り込みへ遷移（既存の laneCond 仕組みを利用）
+  (function () {
+    function fmt(d) {
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var dd = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + dd;
+    }
+    function addDays(base, n) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+      return d;
+    }
+    // 明日・週末・1か月の判定を追加（今日・市町は既存のまま）
+    var origLanePass = (typeof lanePass === 'function') ? lanePass : null;
+    if (origLanePass) {
+      lanePass = function (ev, today) {
+        if (laneCond !== 'tomorrow' && laneCond !== 'weekend' && laneCond !== 'month') {
+          return origLanePass(ev, today);
+        }
+        var end = ev.end_date || ev.date;
+        var now = new Date();
+        var from, to;
+        if (laneCond === 'tomorrow') {
+          from = to = fmt(addDays(now, 1));
+        } else if (laneCond === 'month') {
+          from = today;
+          to = fmt(addDays(now, 30));
+        } else {
+          var dow = now.getDay(); // 0=日 6=土
+          var toSat = (dow === 0) ? -1 : (6 - dow);
+          from = fmt(addDays(now, Math.max(toSat, dow === 0 ? 0 : toSat)));
+          if (dow === 0) from = today;
+          to = fmt(addDays(now, toSat + 1));
+          if (dow === 0) to = today;
+        }
+        return ev.date <= to && end >= from;
+      };
+    }
+    document.querySelectorAll('[data-pf-cond]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof laneCond === 'undefined') return;
+        laneCond = el.dataset.pfCond;
+        var btn = document.getElementById('cond-filter-btn');
+        if (btn) {
+          btn.textContent = '条件をしぼる：' + el.dataset.pfLabel;
+          btn.classList.add('active');
+        }
+        if (typeof renderLatest === 'function') renderLatest();
+        if (typeof renderEventList === 'function') renderEventList();
+        var target = document.getElementById('section-events');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+  </script>
+
+<script>
+// 一覧プレビュー: 1枚ずつ主役になる縦スナップ（重なりなし・左右交互の斜め入り）
+(function () {
+var TOWNS = [
+{ k: '益田', label: '益田市', color: '#4a9e4d'},
+{ k: '津和野', label: '津和野町', color: '#7c3aed'},
+{ k: '浜田', label: '浜田市', color: '#ec6a9c'},
+{ k: '萩', label: '萩市', color: '#2b7bbb'},
+{ k: '吉賀', label: '吉賀町', color: '#c9930a'},
+{ k: '江津', label: '江津市', color: '#7a7a7a'}
+];
+var state = { mode: 'today', date: null, town: 'all', reserve: false, evs: []};
+var listEl = document.getElementById('pl-list');
+if (!listEl) return;
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+var emphasisFrame = 0;
+var slotTops = null; // スロット位置のキャッシュ（スクロール中の再計測を無くして滑らかにする）
+
+function fmt(d) {
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addDays(base, n) { return new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);}
+function parse(ds) { var p = ds.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]);}
+function dowName(d) { return '日月火水木金土'[d.getDay()];}
+function escHtml(str) {
+return String(str == null? '': str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function weekendDates() {
+var now = new Date(); var dow = now.getDay();
+if (dow === 6) return [fmt(now), fmt(addDays(now, 1))];
+if (dow === 0) return [fmt(now)];
+var sat = addDays(now, 6 - dow);
+return [fmt(sat), fmt(addDays(sat, 1))];
+}
+function modeDates() {
+var now = new Date();
+if (state.mode === 'today') return [fmt(now)];
+if (state.mode === 'tomorrow') return [fmt(addDays(now, 1))];
+if (state.mode === 'weekend') return weekendDates();
+if (state.mode === 'month') return null; // 期間で判定
+return [state.date || fmt(now)];
+}
+function inMode(ev) {
+if (ev.is_news) return false;
+var end = ev.end_date || ev.date;
+if (state.mode === 'month') {
+var now = new Date();
+return end >= fmt(now) && ev.date <= fmt(addDays(now, 30));
+}
+return modeDates().some(function (ds) {
+return (typeof occursOnDate === 'function')? occursOnDate(ev, ds): (ev.date <= ds && end >= ds);
+});
+}
+function townLabel(ev) {
+var t = (typeof townOf === 'function')? townOf(ev): 'その他';
+var hit = TOWNS.filter(function (x) { return x.k === t;})[0];
+return hit || { k: 'その他', label: 'その他', color: '#9a8a7a'};
+}
+function timeOf(ev) {
+var c = String(ev.comment || '');
+var range = c.match(/(\d{1,2})[:：](\d{2})\s*[〜~～-]\s*(\d{1,2})[:：](\d{2})/);
+if (range) return Number(range[1]) + ':' + range[2] + '〜' + Number(range[3]) + ':' + range[4];
+var re = /(\d{1,2})[:：](\d{2})/g, m;
+while ((m = re.exec(c))) {
+var before = c.slice(Math.max(0, m.index - 14), m.index);
+if (/締切|締め切り|申込|受付終了|まで$/.test(before)) continue;
+return Number(m[1]) + ':' + m[2] + '〜';
+}
+var hm = c.match(/(\d{1,2})時(\d{1,2})分\s*(?:開演|開始|から)/) || c.match(/(\d{1,2})時\s*(?:開演|開始|から)/);
+if (hm) return hm[1] + ':' + String(hm[2] || '00').padStart(2, '0') + '〜';
+return '時間未定';
+}
+function isFree(ev) {
+var c = String(ev.comment || '') + ' ' + String(ev.title || '');
+return /入場無料|参加無料|観覧無料|入館無料|参加費無料|入場料無料|料金[：は]?\s*無料|無料です|無料。|無料）|無料イベント|無料開放/.test(c);
+}
+function needsReserve(ev) {
+var c = String(ev.comment || '') + ' ' + String(ev.title || '');
+return c.split(/[。\n]/).some(function (seg) {
+if (/予約不要|申込不要|申し込み不要|事前申込不要|予約制ではなく|予約なし/.test(seg)) return false;
+return /要予約|予約制|事前予約|予約が必要|要申込|申込が必要|申し込みが必要|予約受付|申込受付|お申し込み|お申込み/.test(seg);
+});
+}
+function imgOf(ev) {
+var imgs = (typeof getImages === 'function')? getImages(ev): [];
+return imgs.length? imgs[0]: '';
+}
+function sortEvs(evs) {
+var span = function (ev) {
+return Math.round((parse(ev.end_date || ev.date) - parse(ev.date)) / 86400000);
+};
+return evs.slice().sort(function (a, b) {
+return span(a) - span(b) || String(a.date).localeCompare(String(b.date)) || String(a.title).localeCompare(String(b.title), 'ja');
+});
+}
+function baseEvs() {
+var all = (typeof allEvents!== 'undefined' && Array.isArray(allEvents))? allEvents: [];
+return sortEvs(all.filter(inMode));
+}
+function filteredEvs() {
+return baseEvs().filter(function (ev) {
+if (state.town!== 'all' && townLabel(ev).k!== state.town) return false;
+if (state.reserve &&!needsReserve(ev)) return false;
+return true;
+});
+}
+
+function headingHtml() {
+var now = new Date();
+if (state.mode === 'month') return 'これから1か月のイベント';
+if (state.mode === 'weekend') {
+var ds = weekendDates().map(function (x) { var d = parse(x); return (d.getMonth() + 1) + '月' + d.getDate() + '日';});
+return '今週末（' + ds.join('・') + '）のイベント';
+}
+var d = state.mode === 'today'? now: state.mode === 'tomorrow'? addDays(now, 1): parse(state.date || fmt(now));
+var dowCls = d.getDay() === 6? ' class="pl-dow-sat"': d.getDay() === 0? ' class="pl-dow-sun"': '';
+return (d.getMonth() + 1) + '月' + d.getDate() + '日(<span' + dowCls + '>' + dowName(d) + '</span>)のイベント';
+}
+function renderTabs() {
+var now = new Date(), tom = addDays(now, 1);
+var wk = weekendDates().map(function (x) { return parse(x).getDate() + '日';}).join('・');
+var tabs = [
+{ id: 'pl-tab-today', mode: 'today', b: '今日', s: (now.getMonth() + 1) + '月' + now.getDate() + '日(' + dowName(now) + ')'},
+{ id: 'pl-tab-tomorrow', mode: 'tomorrow', b: '明日', s: tom.getDate() + '日(' + dowName(tom) + ')'},
+{ id: 'pl-tab-weekend', mode: 'weekend', b: '今週末', s: wk}
+];
+tabs.forEach(function (t) {
+var el = document.getElementById(t.id);
+el.innerHTML = '<b>' + t.b + '</b><span>' + t.s + '</span>';
+var dateMode = null;
+if (state.mode === 'date') {
+var ds0 = modeDates()[0];
+dateMode = ds0 === fmt(now) ? 'today' : ds0 === fmt(tom) ? 'tomorrow' : weekendDates().indexOf(ds0) >= 0 ? 'weekend' : null;
+}
+var active = state.mode === t.mode || dateMode === t.mode;
+el.classList.toggle('on', active);
+el.setAttribute('aria-selected', String(active));
+});
+document.getElementById('pl-wave-path').setAttribute('fill', document.querySelector('.pl-tab.on') ? '#e85d4f' : '#f0b9a4');
+}
+function renderCityChips() {
+var base = baseEvs();
+var opts = [{ k: 'all', label: 'すべて'}].concat(TOWNS);
+var chipsHtml = opts.map(function (o) {
+var n = o.k === 'all'? base.length: base.filter(function (ev) { return townLabel(ev).k === o.k;}).length;
+return '<button type="button" class="pl-city-chip' + (state.town === o.k? ' on': '') + '" data-pl-town="' + o.k + '">' +
+escHtml(o.label) + '<span class="pl-chip-count">' + n + '件</span></button>';
+}).join('');
+['pl-city-chips', 'pl-fixed-chips'].forEach(function (id) {
+var wrap = document.getElementById(id);
+if (!wrap) return;
+wrap.innerHTML = chipsHtml;
+wrap.querySelectorAll('[data-pl-town]').forEach(function (el) {
+el.addEventListener('click', function () {
+state.town = el.dataset.plTown;
+render();
+if (id === 'pl-fixed-chips') closeFixedSheet();
+});
+});
+});
+var sel = TOWNS.filter(function (x) { return x.k === state.town;})[0];
+document.getElementById('pl-city-sub').textContent = sel? sel.label + 'だけ表示中': '益田・津和野・浜田・萩・吉賀・江津';
+}
+function cardHtml(ev, i) {
+var t = townLabel(ev), img = imgOf(ev), free = isFree(ev);
+return '<div class="pl-slot"><button type="button" class="pl-card" data-pl-idx="' + i + '" data-pl-side="' + (i % 2 === 0 ? 'left' : 'right') + '" aria-label="' + escHtml(ev.title) + '">' +
+'<span class="pl-ph">' +
+(img? '<img src="' + escHtml(img) + '" alt="" loading="lazy">': '<span class="pl-ph-none">写真なし</span>') +
+(free? '<span class="pl-free-badge"><span>無料</span></span>': '') +
+'</span>' +
+'<span class="pl-card-body">' +
+'<span class="pl-chip" style="background:' + t.color + '">' + escHtml(t.label) + '</span>' +
+'<span class="pl-card-title">' + escHtml(ev.title) + '</span>' +
+'<span class="pl-card-meta">' + escHtml(timeOf(ev)) +
+(free? '<span class="pl-free-pill">無料</span>': '') +
+(needsReserve(ev)? '<span class="pl-reserve-pill">要予約</span>': '') +
+"<span class=\"pl-num\">" + (i + 1) + ' / ' + state.evs.length + '</span>' +
+'</span>' +
+'</span></button></div>';
+}
+function render() {
+state.evs = filteredEvs();
+document.getElementById('pl-heading').innerHTML = headingHtml();
+document.getElementById('pl-count').textContent = state.evs.length + '件';
+var notes = [];
+var sel = TOWNS.filter(function (x) { return x.k === state.town;})[0];
+if (sel) notes.push(sel.label + 'だけ');
+if (state.reserve) notes.push('予約イベントだけ');
+var noteEl = document.getElementById('pl-filter-note');
+noteEl.hidden = notes.length === 0;
+noteEl.textContent = notes.length? notes.join('・') + 'を表示中': '';
+var rb = document.getElementById('pl-reserve-btn');
+rb.classList.toggle('on', state.reserve);
+rb.setAttribute('aria-pressed', String(state.reserve));
+var frb = document.getElementById('pl-fixed-reserve');
+if (frb) { frb.classList.toggle('on', state.reserve); frb.setAttribute('aria-pressed', String(state.reserve)); }
+var ffb = document.getElementById('pl-fixed-filter');
+if (ffb) ffb.classList.toggle('on', state.town !== 'all' || state.reserve);
+renderTabs();
+renderCityChips();
+var grid = document.getElementById('pl-grid');
+if (state.evs.length === 0) {
+grid.innerHTML = '<p class="pl-empty">この条件のイベントはありません。<br>市町村や予約の絞り込みを外してみてください。</p>';
+} else {
+grid.innerHTML = state.evs.map(function (ev, i) { return cardHtml(ev, i); }).join('');
+grid.querySelectorAll('.pl-card').forEach(function (el) {
+el.addEventListener('click', function () {
+var ev = state.evs[Number(el.dataset.plIdx)];
+if (ev && typeof openDetailModal === 'function') openDetailModal(ev.id);
+});
+});
+}
+document.getElementById('pl-hint').hidden = state.evs.length === 0;
+slotTops = null;
+scheduleScrollEmphasis();
+}
+
+function updateScrollEmphasis() {
+emphasisFrame = 0;
+var grid = document.getElementById('pl-grid');
+var cards = grid ? grid.querySelectorAll('.pl-card') : [];
+if (!cards.length) return;
+if (reduceMotion && reduceMotion.matches) {
+cards.forEach(function (card) {
+card.style.transform = '';
+card.style.filter = '';
+card.style.opacity = '';
+card.classList.remove('pl-card-focus');
+});
+return;
+}
+// 1枚ずつ主役になる連続スクロール。スナップの引っかかりは無くし、
+// スクロール位置だけで主役を決める。カードは通常フローに並び、重なりは作らない。
+// 主役の位置（スロット上端が画面上部に来るスクロール位置）の前後では
+// 大きいまま滞留し、そこから1.2枚分ほどかけてゆっくり次の主役へ移る。
+// 左右交互の斜め（左の番は左下から右下へ寄る動き、右の番は右下から左下へ）で
+// 中央へ寄りながら等倍まで拡大し、離れると少し小さく薄くなる。
+// スロット位置はキャッシュし、画面近くのカードだけを transform / opacity で動かす
+// （filter は再描画が重いので使わない）。
+if (!slotTops || slotTops.length !== cards.length) {
+if (listEl.hidden) return;
+var gridTop = grid.offsetTop;
+slotTops = [];
+cards.forEach(function (card) {
+var slot = card.parentElement;
+slotTops.push({ top: gridTop + slot.offsetTop, h: slot.offsetHeight || 1 });
+});
+}
+var st = listEl.scrollTop;
+cards.forEach(function (card, i) {
+var info = slotTops[i];
+var ideal = info.top - 14;
+var rel = (st - ideal) / info.h;
+// 画面から遠いカードは最小状態に置いて触らない
+if (rel < -2.2 || rel > 2.2) {
+if (card.dataset.plRest !== '1') {
+card.dataset.plRest = '1';
+var d0 = card.dataset.plSide === 'left' ? 1 : -1;
+card.style.transform = 'translate3d(' + (-d0 * 34) + 'px,20px,0) scale(0.94)';
+card.style.opacity = '0.68';
+card.style.filter = '';
+card.classList.remove('pl-card-focus');
+}
+return;
+}
+card.dataset.plRest = '';
+var dist = Math.abs(rel);
+// 滞留: dist<=0.18 は最大のまま。そこから dist=1.25 までなめらかに弱まる
+var t = Math.min(1, Math.max(0, (dist - 0.18) / 1.07));
+var ease = t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
+var p = 1 - ease;
+var dir = card.dataset.plSide === 'left' ? 1 : -1;
+var off = 1 - p;
+var moveX = -dir * 34 * off;
+var moveY = 20 * off;
+var scale = 0.94 + 0.06 * p;
+card.style.transform = 'translate3d(' + moveX.toFixed(1) + 'px,' + moveY.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+card.style.opacity = (0.68 + 0.32 * p).toFixed(2);
+card.style.filter = '';
+card.classList.toggle('pl-card-focus', p > 0.75);
+});
+}
+function scheduleScrollEmphasis() {
+if (emphasisFrame) return;
+emphasisFrame = requestAnimationFrame(updateScrollEmphasis);
+}
+
+function openList(mode, dateStr, town) {
+state.mode = mode || 'today';
+state.date = dateStr || null;
+state.town = town || 'all';
+state.reserve = false;
+document.getElementById('pl-city-panel').hidden = true;
+document.getElementById('pl-city-btn').setAttribute('aria-expanded', 'false');
+document.getElementById('pl-fixed-sheet').hidden = true;
+document.getElementById('pl-fixed-filter').setAttribute('aria-expanded', 'false');
+render();
+listEl.hidden = false;
+listEl.scrollTop = 0;
+document.body.classList.add('modal-open');
+scheduleScrollEmphasis();
+}
+function closeList() {
+listEl.hidden = true;
+if (typeof syncModalOpen === 'function') syncModalOpen();
+else document.body.classList.remove('modal-open');
+}
+
+document.getElementById('pl-back').addEventListener('click', closeList);
+document.getElementById('pl-fixed-back').addEventListener('click', function () { closeFixedSheet(); closeList(); });
+document.getElementById('pl-fixed-top').addEventListener('click', function () {
+var smooth = !(reduceMotion && reduceMotion.matches);
+listEl.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+});
+function closeFixedSheet() {
+document.getElementById('pl-fixed-sheet').hidden = true;
+document.getElementById('pl-fixed-filter').setAttribute('aria-expanded', 'false');
+}
+document.getElementById('pl-fixed-filter').addEventListener('click', function () {
+var sheet = document.getElementById('pl-fixed-sheet');
+var open = sheet.hidden;
+sheet.hidden = !open;
+this.setAttribute('aria-expanded', String(open));
+});
+document.getElementById('pl-sheet-close').addEventListener('click', closeFixedSheet);
+document.getElementById('pl-fixed-reserve').addEventListener('click', function () {
+state.reserve = !state.reserve;
+render();
+closeFixedSheet();
+});
+// シートの外をタップしたら閉じる（固定バー自体は除く）
+listEl.addEventListener('click', function (e) {
+var sheet = document.getElementById('pl-fixed-sheet');
+if (sheet.hidden) return;
+if (e.target.closest('#pl-fixed-sheet') || e.target.closest('.pl-fixedbar')) return;
+closeFixedSheet();
+}, true);
+document.getElementById('pl-city-btn').addEventListener('click', function () {
+var panel = document.getElementById('pl-city-panel');
+var open = panel.hidden;
+panel.hidden =!open;
+this.setAttribute('aria-expanded', String(open));
+});
+document.getElementById('pl-reserve-btn').addEventListener('click', function () {
+state.reserve =!state.reserve;
+render();
+});
+document.getElementById('pl-tab-today').addEventListener('click', function () { state.mode = 'today'; render();});
+document.getElementById('pl-tab-tomorrow').addEventListener('click', function () { state.mode = 'tomorrow'; render();});
+document.getElementById('pl-tab-weekend').addEventListener('click', function () { state.mode = 'weekend'; render();});
+listEl.addEventListener('scroll', scheduleScrollEmphasis, { passive: true });
+window.addEventListener('resize', function () { slotTops = null; scheduleScrollEmphasis(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { slotTops = null; scheduleScrollEmphasis(); });
+document.addEventListener('keydown', function (e) {
+if (e.key!== 'Escape') return;
+var detail = document.getElementById('detail-modal');
+if (detail &&!detail.hidden) return; // 詳細モーダル側の処理に任せる
+if (!document.getElementById('pl-fixed-sheet').hidden) { closeFixedSheet(); return; }
+if (!listEl.hidden) closeList();
+});
+
+// カレンダーの日付タップを新しい一覧へ差し替え
+window.openDayModal = function (dateStr) { openList('date', dateStr, 'all');};
+// フッターの日付・エリアからも新しい一覧を開く（既存の絞り込み遷移より先に捕まえる）
+document.addEventListener('click', function (e) {
+var el = e.target.closest ? e.target.closest('[data-pf-cond]') : null;
+if (!el) return;
+var cond = el.dataset.pfCond;
+if (cond === 'today' || cond === 'tomorrow' || cond === 'weekend' || cond === 'month') {
+e.stopPropagation();
+openList(cond, null, 'all');
+} else if (TOWNS.some(function (x) { return x.k === cond; })) {
+e.stopPropagation();
+openList('month', null, cond);
+}
+}, true);
+})();
+</script>
 </body>
 </html>
