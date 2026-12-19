@@ -39,6 +39,7 @@ async function init() {
   setupReloadButton();
   setupCalendarNav();
   setupModalListeners();
+  renderSavedTop();
   setupLatestCardFocus();
   setupCondFilter();
   setupLatestAutoScroll();
@@ -96,6 +97,7 @@ async function loadEvents() {
   renderEventList();
   renderNews();
   renderOshirase();
+  renderSavedTop();
 }
 
 // ===================================================================
@@ -1197,7 +1199,7 @@ function buildDayEventRow(ev) {
 
 // どれか1つでもモーダルが開いている間は背景スクロールを止める
 function syncModalOpen() {
-  const anyOpen = ['day-modal', 'detail-modal', 'agenda-modal', 'gallery-modal']
+  const anyOpen = ['day-modal', 'detail-modal', 'agenda-modal', 'gallery-modal', 'saved-modal']
     .some(id => !document.getElementById(id).hidden);
   document.body.classList.toggle('modal-open', anyOpen);
 }
@@ -1251,7 +1253,7 @@ async function openDetailModal(id) {
   titleEl.className = 'detail-title';
   titleEl.textContent = ev.title;
 
-  // タイトルの横にアイコン列（カレンダー追加・ブックマーク案内・ブックマーク保存）
+  // タイトルの横にアイコン列（カレンダー追加・ブックマーク保存）
   const titleRow = document.createElement('div');
   titleRow.className = 'detail-title-row';
   titleRow.appendChild(titleEl);
@@ -1373,14 +1375,144 @@ async function openDetailModal(id) {
 // ===================================================================
 const SAVED_KEY = 'masuda-saved-events';
 
+// 保存形式: [{id,title,date,end_date,place,area,is_news,saved_at}]
+// 旧形式（ID文字列の配列）も読めるよう、文字列は {id} に正規化する
 function getSavedEvents() {
-  try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch (e) { return []; }
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map(x => (typeof x === 'string' ? { id: x } : x))
+      .filter(x => x && x.id);
+  } catch (e) { return []; }
 }
-function isSavedEvent(id) { return getSavedEvents().includes(id); }
-function setSavedEvent(id, on) {
-  const list = getSavedEvents().filter(x => x !== id);
-  if (on) list.push(id);
+function isSavedEvent(id) { return getSavedEvents().some(x => x.id === id); }
+function setSavedEvent(ev, on) {
+  const id = typeof ev === 'string' ? ev : ev.id;
+  const list = getSavedEvents().filter(x => x.id !== id);
+  if (on) {
+    const entry = { id, saved_at: new Date().toISOString() };
+    if (typeof ev === 'object' && ev) {
+      entry.title = ev.title || '';
+      entry.date = ev.date || '';
+      entry.end_date = ev.end_date || '';
+      entry.place = ev.place || '';
+      entry.area = ev.area || '';
+      entry.is_news = !!ev.is_news;
+    }
+    list.push(entry);
+  }
   try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+// 保存済み一覧（旧形式IDだけの保存は読み込み済みイベントから補って保存し直す）
+function getSavedListEnriched() {
+  let list = getSavedEvents();
+  let backfilled = false;
+  list = list.map(entry => {
+    if (entry.title) return entry;
+    const ev = allEvents.find(e => e.id === entry.id);
+    if (!ev) return entry;
+    backfilled = true;
+    return {
+      ...entry,
+      title: ev.title || '', date: ev.date || '', end_date: ev.end_date || '',
+      place: ev.place || '', area: ev.area || '', is_news: !!ev.is_news,
+    };
+  });
+  if (backfilled) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  list.sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')));
+  return list;
+}
+
+// ブックマーク1件分の行（押したら詳細、「外す」ボタン付き）
+function buildSavedRow(entry, onRemoved) {
+  const row = document.createElement('div');
+  row.className = 'saved-row';
+
+  const main = document.createElement('button');
+  main.type = 'button';
+  main.className = 'saved-main';
+  const title = document.createElement('span');
+  title.className = 'saved-title';
+  title.textContent = entry.title || '（タイトル未取得のイベント）';
+  main.appendChild(title);
+  const metaParts = [];
+  if (entry.date) {
+    metaParts.push(entry.end_date && entry.end_date !== entry.date
+      ? `${formatDateJa(entry.date)}〜${formatDateJa(entry.end_date)}`
+      : formatDateJa(entry.date));
+  }
+  if (entry.place) metaParts.push(entry.place);
+  if (metaParts.length) {
+    const meta = document.createElement('span');
+    meta.className = 'saved-meta';
+    meta.textContent = metaParts.join('　');
+    main.appendChild(meta);
+  }
+  main.addEventListener('click', () => openDetailModal(entry.id));
+  row.appendChild(main);
+
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'saved-del';
+  del.textContent = '外す';
+  del.setAttribute('aria-label', `${entry.title || 'イベント'}のブックマークを外す`);
+  del.addEventListener('click', () => {
+    setSavedEvent(entry.id, false);
+    renderSavedTop();
+    if (onRemoved) onRemoved();
+    showToast('ブックマークを外しました');
+  });
+  row.appendChild(del);
+  return row;
+}
+
+// トップのブックマーク欄（カレンダーの下、保存がある時だけ表示）
+function renderSavedTop() {
+  const section = document.getElementById('section-saved');
+  if (!section) return;
+  const list = getSavedListEnriched();
+  section.hidden = list.length === 0;
+  if (list.length === 0) return;
+  document.getElementById('saved-top-count').textContent = `${list.length}件`;
+  const wrap = document.getElementById('saved-top-list');
+  wrap.innerHTML = '';
+  list.forEach(entry => wrap.appendChild(buildSavedRow(entry)));
+}
+
+// ブックマーク一覧モーダル（ハンバーガーメニュー／フッターから開く）
+function openSavedModal() {
+  const body = document.getElementById('saved-body');
+  body.innerHTML = '';
+  const list = getSavedListEnriched();
+
+  const note = document.createElement('p');
+  note.className = 'saved-note';
+  note.textContent = 'この端末のブラウザに保存されています。押すと詳細が開きます。';
+  body.appendChild(note);
+
+  if (list.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'saved-empty';
+    empty.textContent = 'まだブックマークがありません。';
+    body.appendChild(empty);
+  } else {
+    const wrap = document.createElement('div');
+    wrap.className = 'saved-list';
+    list.forEach(entry => wrap.appendChild(buildSavedRow(entry, openSavedModal)));
+    body.appendChild(wrap);
+  }
+
+  document.getElementById('saved-modal').hidden = false;
+  document.body.classList.add('modal-open');
+}
+
+function closeSavedModal() {
+  document.getElementById('saved-modal').hidden = true;
+  syncModalOpen();
 }
 
 // 説明文から時刻（開始〜終了）を抜き出す。取れなければ null（終日扱い）
@@ -1466,7 +1598,6 @@ function downloadIcs(ev) {
 }
 
 const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="13" x2="12" y2="19"/><line x1="9" y1="16" x2="15" y2="16"/></svg>';
-const ICON_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 const ICON_BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
 
 function buildDetailActions(ev) {
@@ -1507,12 +1638,6 @@ function buildDetailActions(ev) {
     }
   });
 
-  const bellBtn = document.createElement('button');
-  bellBtn.type = 'button';
-  bellBtn.className = 'detail-icon-btn';
-  bellBtn.setAttribute('aria-label', '開催前に思い出す');
-  bellBtn.innerHTML = ICON_BELL;
-
   const bmBtn = document.createElement('button');
   bmBtn.type = 'button';
   bmBtn.className = 'detail-icon-btn';
@@ -1523,27 +1648,19 @@ function buildDetailActions(ev) {
     const on = isSavedEvent(ev.id);
     bmBtn.classList.toggle('on', on);
     bmBtn.setAttribute('aria-pressed', String(on));
-    bellBtn.classList.toggle('on', on);
   }
   bmBtn.addEventListener('click', () => {
     const on = !isSavedEvent(ev.id);
-    setSavedEvent(ev.id, on);
+    setSavedEvent(ev, on);
     refreshSaved();
-    showToast(on ? 'ブックマークしました' : 'ブックマークを外しました');
-  });
-  bellBtn.addEventListener('click', () => {
-    if (!isSavedEvent(ev.id)) {
-      setSavedEvent(ev.id, true);
-      refreshSaved();
-      showToast('ブックマークしました。カレンダーに追加すると開催前に思い出せます');
-    } else {
-      showToast('ブックマーク済みです。通知はカレンダーに追加すると設定できます');
-    }
+    renderSavedTop();
+    showToast(on
+      ? 'ブックマークしました。メニューの「ブックマークしたイベント」から見られます'
+      : 'ブックマークを外しました');
   });
   refreshSaved();
 
   wrap.appendChild(calBtn);
-  wrap.appendChild(bellBtn);
   wrap.appendChild(bmBtn);
   wrap.appendChild(menu);
   return wrap;
@@ -1594,10 +1711,11 @@ let _toastTimer;
 function showToast(msg, type = 'info') {
   const el = document.getElementById('toast');
   el.textContent = msg;
-  el.className = `toast toast--${type}`;
+  el.className = `toast toast--${type} toast-${type}`;
   el.hidden = false;
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
+  _toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+  el.onclick = () => { clearTimeout(_toastTimer); el.hidden = true; };
 }
 
 // ===================================================================
@@ -1840,6 +1958,8 @@ function setupModalListeners() {
         closeDrawer();
         if (btn.dataset.action === 'agenda') {
           openAgendaModal();
+        } else if (btn.dataset.action === 'saved') {
+          openSavedModal();
         } else if (btn.dataset.action === 'gallery') {
           openGalleryModal();
         } else if (btn.dataset.action === 'map') {
@@ -1871,6 +1991,13 @@ function setupModalListeners() {
     if (e.target === e.currentTarget) closeDayModal();
   });
 
+  // ブックマーク一覧（フッターのリンク含む）
+  document.getElementById('saved-modal-close').addEventListener('click', closeSavedModal);
+  document.getElementById('saved-modal-overlay').addEventListener('click', closeSavedModal);
+  document.querySelectorAll('.js-saved-open').forEach(el => {
+    el.addEventListener('click', openSavedModal);
+  });
+
   // 詳細モーダル
   document.getElementById('detail-modal-close').addEventListener('click', closeDetailModal);
   document.getElementById('detail-modal').addEventListener('click', e => {
@@ -1894,6 +2021,7 @@ function setupModalListeners() {
       return;
     }
     if (!document.getElementById('detail-modal').hidden) { closeDetailModal(); return; }
+    if (!document.getElementById('saved-modal').hidden) { closeSavedModal(); return; }
     if (!document.getElementById('day-modal').hidden) { closeDayModal(); return; }
     if (!document.getElementById('agenda-modal').hidden) { closeAgendaModal(); return; }
     if (!document.getElementById('gallery-modal').hidden) { closeGalleryModal(); return; }
