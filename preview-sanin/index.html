@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>山陰ひまじゃない（仮）試作プレビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Maru Gothic",sans-serif;background:#f6f3fb;color:#2b2438;font-size:14px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+header{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;padding:22px 16px 18px;border-radius:0 0 18px 18px;margin:0 -12px 14px}
+header .kicker{font-size:11px;letter-spacing:.18em;opacity:.85}
+header h1{font-size:26px;font-weight:900;line-height:1.3}
+header .sub{font-size:13px;margin-top:4px;opacity:.95}
+.badge{display:inline-block;background:#fff;color:#5b21b6;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.note{background:#fff;border:1px dashed #b79ced;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5b4a7a;margin-bottom:14px}
+h2.sec{font-size:18px;font-weight:900;border-left:5px solid #7c3aed;padding-left:8px;margin:22px 0 10px}
+.placeholder{border:2px dashed #c9b8f2;background:#efe9fd;border-radius:14px;padding:26px 14px;text-align:center;color:#6d28d9;font-weight:700}
+.placeholder small{display:block;font-weight:500;color:#7c6aa8;font-size:12px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1.5px solid #7c3aed;background:#fff;color:#5b21b6;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.chip.on{background:#7c3aed;color:#fff}
+.count{font-size:12.5px;color:#6b6280;border-bottom:1px solid #ddd3f5;padding:8px 2px;margin-bottom:4px}
+.card{background:#fff;border-bottom:1px solid #e3dcf5;padding:14px 4px}
+.card-top{display:flex;gap:12px}
+.thumb{width:90px;height:90px;flex:0 0 90px;border-radius:10px;overflow:hidden;background:#ece5fa}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9a8bb8;font-size:11px}
+.card-main h3{font-size:16px;font-weight:900;color:#5b21b6;line-height:1.45}
+.catch{font-size:13px;color:#55496e;margin-top:3px}
+.rows{margin-top:10px;display:grid;gap:5px}
+.rows p{font-size:13.5px}
+.label{display:inline-block;background:#ede9fe;color:#5b21b6;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:8px}
+.tags{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11.5px;font-weight:700;border:1.5px solid;border-radius:4px;padding:1px 8px;background:#fff}
+.tag.orange{color:#c2410c;border-color:#fb923c}
+.tag.green{color:#15803d;border-color:#4ade80}
+.tag.purple{color:#6d28d9;border-color:#a78bfa}
+.maplink{margin-left:auto;font-size:12.5px;font-weight:700;color:#5b21b6}
+.empty{display:none;background:#fff;border-radius:12px;padding:26px 14px;text-align:center;color:#6b6280;margin-top:10px}
+.newlist{background:#fff;border-radius:12px;padding:6px 12px;list-style:none}
+.newlist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eee7fb;font-size:13px;align-items:baseline}
+.newlist li:last-child{border-bottom:none}
+.ndate{flex:0 0 74px;color:#6d28d9;font-weight:700;font-variant-numeric:tabular-nums}
+.ntitle{flex:1;font-weight:700}
+.narea{flex:0 0 auto;color:#8a7fa8;font-size:12px}
+.detail{background:#fff;border-radius:14px;padding:16px 14px}
+.detail h3{font-size:19px;font-weight:900;line-height:1.45}
+.detail .catch{font-weight:700;color:#2b2438;margin:8px 0}
+.detail img.main{width:100%;border-radius:10px;margin:10px 0;display:block}
+.detail p.body{font-size:14px;line-height:1.9}
+table.info{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+table.info th{width:32%;text-align:left;vertical-align:top;color:#5b21b6;font-weight:900;padding:9px 8px 9px 0;border-top:1px solid #e3dcf5}
+table.info td{padding:9px 0;border-top:1px solid #e3dcf5}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions a{flex:1;text-align:center;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:10px 6px;text-decoration:none;white-space:nowrap}
+.actions a.sub{background:#fff;color:#5b21b6;border:1.5px solid #7c3aed}
+footer{text-align:center;color:#8a7fa8;font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">SHIMANE × TOTTORI EVENT</p>
+  <h1>山陰ひまじゃない<span class="badge">仮タイトル・試作</span></h1>
+  <p class="sub">島根・鳥取のイベントカレンダー</p>
+</header>
+
+<p class="note">これは山陰版の試作プレビューです。本番 masuda-event.com には一切影響しません。カレンダーと横流れは本番と同じものを入れる想定で、下に枠だけ示しています。イベントデータは現在の益田・浜田・津和野・萩分を「益田・石見西部」として表示しています。</p>
+
+<h2 class="sec">カレンダー</h2>
+<div class="placeholder">カレンダー（本番と同じもの）<small>山陰全域のイベントを日付で表示する想定</small></div>
+
+<h2 class="sec">注目のイベント</h2>
+<div class="placeholder">横流れスライダー（本番と同じもの）<small>写真が左右に流れる想定</small></div>
+
+<h2 class="sec">エリアで探す</h2>
+<div class="chips" id="chips">
+  <button class="chip on" data-area="all">すべて</button>
+  <button class="chip" data-area="iwami">益田・石見西部</button>
+  <button class="chip" data-area="izumo">出雲・松江</button>
+  <button class="chip" data-area="tottori-w">鳥取西部</button>
+  <button class="chip" data-area="tottori-e">鳥取東部</button>
+</div>
+<p class="count" id="count"></p>
+<div id="list">
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://prcdn.freetls.fastly.net/release_image/92249/190/92249-190-1c56e2e4201ac5818e37ce43b6cf4fd4-1800x1080.png?width=1950&amp;height=1350&amp;quality=85%2C65&amp;format=jpeg&amp;auto=webp&amp;fit=bounds&amp;bg-color=fff" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>益田市日本遺産デジタルスタンプラリー</h3><p class="catch">益田市の日本遺産「中世日本の傑作 益田を味わう」をテーマにしたデジタルスタンプラリー。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>11月15日(日)〜2月14日(日)</p>
+    <p><span class="label">会場</span><strong>益田市内各所（萬福寺、医光寺、雪舟の郷記念館・大喜庵、グラントワ、高津柿本神社など約15か所）</strong></p>
+  </div>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag green">無料</span><span class="tag purple">市街地</span><a class="maplink" href="https://www.google.com/maps/search/益田市内各所（萬福寺、医光寺、雪舟の郷記念館・大喜庵、グラントワ、高津柿本神社など約15か所）" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/tuwanoillumination2026.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>津和野イルミネーション 殿町通り 銀杏並木＆津和野駅駅舎回廊</h3><p class="catch">津和野を代表する殿町通りの銀杏並木（約150m区間）に淡くやさしい光が灯る。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>11月21日(土)〜2月28日(日)</p>
+    <p><span class="label">会場</span><strong>殿町通り銀杏並木・津和野駅舎回廊（津和野町後田）</strong></p>
+  </div>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag purple">津和野</span><a class="maplink" href="https://www.google.com/maps/search/殿町通り銀杏並木・津和野駅舎回廊（津和野町後田）" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2025/12/illumination_mantouyama2025_2.png" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>浜田駅周辺イルミネーション</h3><p class="catch">JR浜田駅から万灯山公園までの歩道を彩るイルミネーション。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>11月23日(月)〜2月28日(日)</p>
+    <p><span class="label">会場</span><strong>JR浜田駅〜万灯山公園の歩道（浜田市浅井町〜琵琶町）</strong></p>
+  </div>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag purple">浜田市</span><a class="maplink" href="https://www.google.com/maps/search/JR浜田駅〜万灯山公園の歩道（浜田市浅井町〜琵琶町）" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-yasuda-illumination.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>イルミネーション×クリスマス×お化け屋敷（安田公民館）</h3><p class="catch">安田公民館でイルミネーションが点灯中です。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>12月19日(土)〜1月3日(日)</p>
+    <p><span class="label">会場</span><strong>安田公民館</strong></p>
+  </div>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag green">無料</span><span class="tag purple">市街地</span><a class="maplink" href="https://www.google.com/maps/search/安田公民館" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/2026tsuwanoXsmasnightNEW.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>津和野駅 X&#x27;mas Night2026 ～津和野の小さなクリスマス～</h3><p class="catch">津和野駅イルミネーション点灯式にあわせたクリスマスイベント。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>12月19日(土)</p>
+    <p><span class="label">会場</span><strong>津和野駅周辺（津和野町後田）</strong></p>
+  </div>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag purple">津和野</span><a class="maplink" href="https://www.google.com/maps/search/津和野駅周辺（津和野町後田）" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-20-ohanashikai.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>冬のスペシャル おはなし会（益田市立図書館）</h3><p class="catch">益田市立図書館で、冬のスペシャルおはなし会が開かれます。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>12月20日(日)</p>
+    <p><span class="label">会場</span><strong>益田市立図書館 2F 視聴覚室</strong></p>
+  </div>
+  <div class="tags"><span class="tag green">無料</span><span class="tag purple">市街地</span><a class="maplink" href="https://www.google.com/maps/search/益田市立図書館 2F 視聴覚室" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/20261220saimatsumitoonsenkagurakouenomote.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>歳末 美都温泉神楽公演</h3><p class="catch">美都温泉湯元館大広間で「歳末 美都温泉神楽公演」が開かれる。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>12月20日(日)</p>
+    <p><span class="label">会場</span><strong>美都温泉 湯元館大広間（益田市美都町宇津川ロ630-3）</strong></p>
+  </div>
+  <div class="tags"><span class="tag purple">美都</span><a class="maplink" href="https://www.google.com/maps/search/美都温泉 湯元館大広間（益田市美都町宇津川ロ630-3）" target="_blank" rel="noopener">地図で見る</a></div>
+</article>
+<article class="card" data-area="iwami">
+  <div class="card-top"><div class="thumb"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-27-daibonenkai.jpg" alt="" loading="lazy"></div>
+  <div class="card-main"><h3>「大忘年会」RIP SLYMEのSUさんがスペシャルゲストDJ出演</h3><p class="catch">ASOBU GROUP主催、ニュートネ4th &amp; MaJo Reef 3rd ANNIVERSARYの「大忘年会」です。</p></div></div>
+  <div class="rows">
+    <p><span class="label">期間</span>12月27日(日)</p>
+    <p><span class="label">会場</span><strong>MaJo Reef（マジョリーフ、益田市あけぼの東町9-2）</strong></p>
+  </div>
+  <div class="tags"><span class="tag purple">市街地</span><a class="maplink" href="https://www.google.com/maps/search/MaJo Reef（マジョリーフ、益田市あけぼの東町9-2）" target="_blank" rel="noopener">地図で見る</a></div>
+</article></div>
+<div class="empty" id="empty">このエリアは準備中です。<br>イベントの収集を始めたら、ここに表示されます。</div>
+
+<h2 class="sec">新着・更新されたイベント</h2>
+<ul class="newlist"><li><span class="ndate">1月1日(金)</span><span class="ntitle">山口線「津和野稲成号」運転（2027年1月1日〜3日）</span><span class="narea">津和野</span></li><li><span class="ndate">12月20日(日)</span><span class="ntitle">美又温泉 夜神楽追加公演（追原神楽社中）</span><span class="narea">浜田市</span></li><li><span class="ndate">12月29日(火)</span><span class="ntitle">暮れの市・お魚の市（道の駅 ゆとりパークたまがわ）</span><span class="narea">その他</span></li><li><span class="ndate">12月26日(土)</span><span class="ntitle">歳末大売り出し（道の駅 ハピネスふくえ）</span><span class="narea">その他</span></li><li><span class="ndate">12月27日(日)</span><span class="ntitle">萩・年末お魚市（道の駅 萩しーまーと）</span><span class="narea">その他</span></li></ul>
+
+<h2 class="sec">イベント詳細の見本</h2>
+<div class="detail">
+  <h3>津和野駅 X&#x27;mas Night2026 ～津和野の小さなクリスマス～</h3>
+  <img class="main" src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/2026tsuwanoXsmasnightNEW.jpg" alt="">
+  <p class="catch">津和野駅イルミネーション点灯式にあわせたクリスマスイベント。</p>
+  <p class="body">津和野駅イルミネーション点灯式にあわせたクリスマスイベント。毎年恒例の駅探検クイズや屋台縁日ブースもある。18:00〜津和野駅イルミネーション点灯式・駅前D51194ミニライトアップ。主催：（一社）津和野町観光協会、共催：津和野町商工会。問合せ：津和野町観光協会 0856-72-1771。</p>
+  <div class="tags"><span class="tag orange">開催中</span><span class="tag purple">津和野</span></div>
+  <table class="info">
+    <tr><th>開催期間・時間</th><td>12月19日(土)</td></tr>
+    <tr><th>会場</th><td>津和野駅周辺（津和野町後田）</td></tr>
+    <tr><th>エリア</th><td>益田・石見西部（津和野）</td></tr>
+    <tr><th>参考URL</th><td><a href="https://tsuwano-kanko.net/261219xmasnigt/">公式サイト</a></td></tr>
+  </table>
+  <div class="actions">
+    <a href="#">カレンダーに追加</a>
+    <a class="sub" href="https://www.google.com/maps/search/津和野駅周辺（津和野町後田）" target="_blank" rel="noopener">地図で見る</a>
+    <a class="sub" href="https://tsuwano-kanko.net/261219xmasnigt/">公式サイト</a>
+  </div>
+</div>
+
+<footer>山陰ひまじゃない（仮）試作プレビュー</footer>
+</div>
+<script>
+var chips=document.querySelectorAll('#chips .chip');
+var cards=document.querySelectorAll('#list .card');
+var empty=document.getElementById('empty');
+var count=document.getElementById('count');
+function apply(area){
+  var n=0;
+  cards.forEach(function(c){
+    var show=(area==='all'||c.dataset.area===area);
+    c.style.display=show?'':'none';
+    if(show)n++;
+  });
+  empty.style.display=n?'none':'block';
+  count.textContent=n?('1〜'+n+'件を表示中（開催日順）'):'0件';
+}
+chips.forEach(function(ch){
+  ch.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')});
+    ch.classList.add('on');
+    apply(ch.dataset.area);
+  });
+});
+apply('all');
+</script>
+</body>
+</html>
