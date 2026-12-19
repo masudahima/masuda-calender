@@ -164,6 +164,44 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .meta .f{font-size:11px}
 .free{font-family:'Zen Maru Gothic',sans-serif;letter-spacing:.04em}
 .empty{font-size:13.5px;font-weight:700;line-height:1.8;color:#6d5f8f}
+
+/* ===== 詳細画面（イベントタップ後） ===== */
+#detailScreen{background:#f7f3fd;min-height:100dvh;padding-bottom:48px}
+.detail-top{padding-top:14px}
+.detail-cat{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.detail-cat span{font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;letter-spacing:.03em;border-radius:999px;padding:4px 12px}
+.detail-cat .cat{background:#7c3aed;color:#fff}
+.detail-cat .area{background:#fff;color:#6d28d9;border:1.5px solid #ddd0f5}
+.detail-title{font-family:'Zen Maru Gothic',sans-serif;font-size:22px;font-weight:900;line-height:1.45;letter-spacing:.01em;color:#2e1f52;text-wrap:balance}
+.detail-info{background:#fff;border:1px solid #e9e1f8;border-radius:18px;box-shadow:0 1px 6px rgba(91,33,182,.06);padding:6px 16px;margin:16px 0}
+.detail-info div{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #e3d8f7}
+.detail-info div:last-child{border-bottom:none}
+.detail-info dt{flex:0 0 64px;font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;font-weight:900;color:#7c3aed;letter-spacing:.04em;padding-top:2px}
+.detail-info dd{flex:1;font-size:14.5px;font-weight:700;color:#2e1f52;line-height:1.6;min-width:0}
+.detail-info dd small{display:block;font-size:12px;font-weight:700;color:#6d5f8f}
+.detail-ph{position:relative;background:#efe9fb;border:1px solid #e9e1f8;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:200px}
+.detail-ph img{width:100%;max-height:520px;object-fit:contain;display:block}
+.detail-ph .noimg{color:#b7a3dd;font-size:13px;font-weight:700;padding:60px 10px}
+.detail-ph .free{width:52px;height:52px;font-size:14px;top:10px;left:10px}
+.detail-sec{margin-top:26px}
+.detail-sec h2{font-family:'Zen Maru Gothic',sans-serif;font-size:17px;font-weight:900;color:#3b2a5d;letter-spacing:.02em;margin-bottom:10px}
+.detail-sec h2::before{content:'';display:inline-block;width:5px;height:16px;border-radius:3px;background:#7c3aed;margin-right:8px;vertical-align:-2px}
+.detail-desc{background:#fff;border:1px solid #e9e1f8;border-radius:18px;padding:16px;font-size:14px;line-height:1.85;color:#241b3a;white-space:pre-wrap;text-wrap:pretty}
+.detail-note{font-size:12px;color:#6d5f8f;line-height:1.75;margin-top:10px}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.guide-box{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ede9fe,#faf7ff);border:1.5px dashed #c4b5fd;border-radius:18px;padding:16px;color:#5b21b6}
+.guide-box b{font-family:'Zen Maru Gothic',sans-serif;font-size:15px;font-weight:900;display:block;line-height:1.45}
+.guide-box small{font-size:12px;font-weight:700;color:#6d5f8f}
+.guide-box .arrow{margin-left:auto;font-size:20px;font-weight:900;color:#7c3aed;flex:0 0 auto}
+.keywords{display:flex;flex-wrap:wrap;gap:7px}
+.keywords span{background:#fff;border:1px solid #ddd0f5;color:#6d28d9;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.detail-foot{margin-top:26px;background:#fff;border:1px solid #e9e1f8;border-radius:18px;padding:6px 16px}
+.detail-foot div{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #e3d8f7}
+.detail-foot div:last-child{border-bottom:none}
+.detail-foot dt{flex:0 0 84px;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;color:#7c3aed;padding-top:2px}
+.detail-foot dd{flex:1;font-size:13.5px;font-weight:700;color:#2e1f52;line-height:1.65;min-width:0}
+.map-btn{display:inline-flex;align-items:center;gap:6px;background:#7c3aed;color:#fff;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;border-radius:999px;padding:9px 18px;box-shadow:2px 2px 0 #c4b5fd}
+.card{cursor:pointer}
 </style>
 </head>
 <body>
@@ -235,6 +273,15 @@ p,.note,.empty,.card h3{text-wrap:pretty}
   </div>
 </div>
 
+
+<!-- ===== 詳細画面: カードタップ後 ===== -->
+<div id="detailScreen" hidden>
+  <div class="wrap detail-top">
+    <button id="detailBack" class="back-btn">‹ 一覧に戻る</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
 <script>
 var EV=[{"t": "益田市日本遺産デジタルスタンプラリー", "d": "2026-11-15", "e": "2027-02-14", "p": "益田市内各所（萬福寺、医光寺、雪舟の郷記念館・大喜庵、グラントワ、高津柿本神社など約15か所）", "a": "市街地", "chip": "島根 益田市", "img": "https://prcdn.freetls.fastly.net/release_image/92249/190/92249-190-1c56e2e4201ac5818e37ce43b6cf4fd4-1800x1080.png?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff", "time": "", "free": true, "tk": true, "c": "益田市の日本遺産「中世日本の傑作 益田を味わう」をテーマにしたデジタルスタンプラリー。市内の約15か所のパワースポットを巡り、各スポット設置の二次元コードを読み取ってLINEでスタンプを取得する。専用アプリは不要。取得したスタンプの数に応じて、萩・石見空港〜羽田空港往復ペアチケット、柴犬グッズ、日本遺産グッズの抽選に応募できる。参加費は無料（通信料は自己負担、一部スポットは入館料が別途必要な場合あり）。実施：益田市歴史文化活用推進協議会、運営：日本郵便。"}, {"t": "津和野イルミネーション 殿町通り 銀杏並木＆津和野駅駅舎回廊", "d": "2026-11-21", "e": "2027-02-28", "p": "殿町通り銀杏並木・津和野駅舎回廊（津和野町後田）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/tuwanoillumination2026.jpg", "time": "18:00〜", "free": false, "tk": false, "c": "津和野を代表する殿町通りの銀杏並木（約150m区間）に淡くやさしい光が灯る。白壁と掘割の鯉を淡く照らす幻想的な空間。津和野駅舎回廊のイルミネーションは12月19日（土）からで、同日は点灯式あり。12月31日（木）のみ18:00〜翌6:00。問合せ：津和野町観光協会 0856-72-1771。"}, {"t": "浜田駅周辺イルミネーション", "d": "2026-11-23", "e": "2027-02-28", "p": "JR浜田駅〜万灯山公園の歩道（浜田市浅井町〜琵琶町）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2025/12/illumination_mantouyama2025_2.png", "time": "", "free": false, "tk": false, "c": "JR浜田駅から万灯山公園までの歩道を彩るイルミネーション。シンボルツリーは高さ約10mのヒマラヤ杉です。万灯山公園に駐車場はありません。問合せ：浜田市建設企画課 0855-25-9601。"}, {"t": "グラナリエ 2026 in グラントワ", "d": "2026-11-26", "e": "2026-12-25", "p": "島根県芸術文化センター「グラントワ」中庭広場（益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "グラントワの冬の風物詩。中庭広場に色とりどりのイルミネーションで装飾されたツリーが出現し、中庭の水盤や回廊のガラスに反射して幻想的な空間になる。12月8日（火）と12月22日（火）は全館休館日のため点灯しない。点灯式の有無は未確認。"}, {"t": "萩イルミネフェスタ", "d": "2026-11-28", "e": "2027-01-05", "p": "JR萩駅前ロータリー（萩市椿）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2026/10/萩イルミネフェスタ2026.jpg", "time": "17:30〜", "free": false, "tk": false, "c": "萩市での開催。国登録有形文化財の萩駅舎周辺をイルミネーションが彩る。点灯式は11月28日（土）17:30〜で、ステージイベントやキッチンカーの出店、パトカー・消防車・自衛隊の展示、17:00〜の菓子まきがある。点灯時間は17:30〜22:00。終了日は2027年1月5日（山口カレンダーによる）。観覧料は未確認。"}, {"t": "しまね海洋館アクアス「アクアス スペシャル クリスマス」", "d": "2026-12-02", "e": "2026-12-25", "p": "島根県立しまね海洋館アクアス（浜田市久代町1117-2）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/akuasu_kurisumasu2026-900x1262.jpg", "time": "", "free": false, "tk": false, "c": "今年もアクアスがクリスマス仕様に大変身。期間中はクリスマス水槽やフォトスポット水槽、さまざまなイベントを開催。12/2〜12/25は「サンタなみちゃんをさがせ！」、12/19〜12/25はひれあしfunfunタイム＆アザラシほのぼのタイム クリスマスVer.、12/19・20はアクアススペシャルクリスマス（ハイブリッドウインドオーケストラ コンサート、ペンギン館ホワイトクリスマス、サンタダイバーとトークタイム、クリスマス工作ほか）。問合せ：島根県立しまね海洋館アクアス 0855-28-3900。"}, {"t": "ちびっこ集まれ！クリスマス限定イベント（匹見峡温泉 やすらぎの湯）", "d": "2026-12-02", "e": "2026-12-30", "p": "匹見峡温泉 やすらぎの湯（益田市匹見町）", "a": "匹見", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-02-yasuragi-christmas.jpg", "time": "", "free": false, "tk": false, "c": "開催期間：2026年12月2日（水）〜12月30日（水）。平日も開催します。期間中に当館で入浴したお子さまへ、「お菓子の詰め合わせ」をプレゼントします。対象は入浴を利用した幼児・小学生・中学生で、お帰りの際にフロントでお渡しします。お1人様につき1個、期間中は入浴の都度プレゼントします。保護者の方と一緒にご来館ください。"}, {"t": "道の駅シルクウェイにちはら イルミネーション", "d": "2026-12-06", "e": "2027-01-11", "p": "道の駅シルクウェイにちはら（津和野町池村1997-4）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/wp-content/uploads/2023/12/silkway_illumi2023.jpg", "time": "", "free": false, "tk": false, "c": "清流日本一に選ばれた高津川すぐそばの道の駅が、あたたかい光に包まれるイルミネーション。本館南側の芝生に高津川をイメージしたイルミネーションのほか、ツリーや星型のイルミネーションもある。12月6日初日はステージイベント「らっせによさこい2026」も開催される。問合せ：道の駅シルクウェイにちはら 0856-74-2045。"}, {"t": "いわみの冬至祭 光の回廊2026", "d": "2026-12-08", "e": "2026-12-25", "p": "浜田市立石正美術館 ギャラリー、回廊・中庭・前庭（浜田市三隅町古市場589）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "17:00〜", "free": false, "tk": false, "c": "一年で一番日の短い冬至の季節に、手作りの作品の優しい光を楽しむ催し。期間中の土曜日（12月12日・19日）は20時まで夜間開館し、建物のライトアップを行う。12月12日17:00〜ウクレレの生演奏、12月19日18:00〜光の回廊コンサートがある。休館日は月曜日。問合せ：浜田市立石正美術館 0855-32-4388。"}, {"t": "浜田市立石正美術館 開館25周年企画展「石本正の視点vol.3 久遠の女性美」", "d": "2026-12-08", "e": "2027-03-07", "p": "浜田市立石正美術館 石本正記念展示室（浜田市三隅町古市場589）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": true, "tk": false, "c": "開館25周年企画展の第3弾。石本正の描く女性美をテーマにした展示。休館日は月曜日（祝日の場合は開館、翌平日休館）と年末年始（12月26日〜2027年1月4日）。「しまね家庭の日」毎月第3日曜日にご家族で来館された高校生以下は観覧無料。問合せ：浜田市立石正美術館 0855-32-4388。"}, {"t": "コレクション展「そこには誰もいません」", "d": "2026-12-09", "e": "2027-02-01", "p": "島根県立石見美術館 展示室A（グラントワ、益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "ひとけのない空間や風景を捉えた作品を紹介するコレクション展。主な展示作品は和田英作《風景》。毎週火曜日と年末年始は休館。12月13日のMUSEUM×THEATER本公演の入場料には本展観覧料を含む。観覧料は未確認。"}, {"t": "正直屋本店 ガラポン抽選会（お買い上げ3,300円ごとに1回）", "d": "2026-12-12", "e": "2026-12-27", "p": "正直屋駅前本店（益田市駅前町30-28）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-12-syozikiya-garapon.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "正直屋本店で、期間中のお買い上げ3,300円ごとにガラポン抽選のチャンスがあります。\n\n日時：12月12日（土）〜12月27日（日）\n営業時間：10:00〜18:00\n\n賞品\n・特賞：商品券10,000円\n・1等：商品券5,000円\n・2等：商品券3,000円\n・3等：商品券2,000円\n・4等：商品券1,000円\n・5等：商品券500円\n・6等：商品券300円\n・参加賞：おかし（白玉5個で300円の商品券と交換）\n\n問い合わせ：正直屋駅前本店 0856-22-1362"}, {"t": "益田市立歴史文化交流館 れきしーな 企画展「むかしのくらし」", "d": "2026-12-12", "e": "2027-03-22", "p": "益田市立歴史文化交流館「れきしーな」（益田市本町6-8）", "a": "市街地", "chip": "島根 益田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/rekishieena_kikakuten202612-900x1273.jpg", "time": "", "free": false, "tk": false, "c": "懐かしい道具や写真を通して、昔の暮らしや人々の知恵、時代の移り変わりを感じる企画展。休館日：毎週火曜日（2/23は開館）、年末年始12月29日〜1月3日、2月24日。問合せ：益田市立歴史文化交流館 0856-23-2635。"}, {"t": "ピュアラインドライブスタンプラリー", "d": "2026-12-14", "e": "2027-02-28", "p": "益田市・津和野町・吉賀町〜山口県岩国市の立ち寄りポイント各所（グラントワ、持石海陽王国、多田温泉 白龍館、にちはら賑わい創出拠点 かわべ、道の駅シルクウェイにちはら、産直物産館やくろ、錦帯橋ほか）", "a": "その他", "chip": "その他", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/2026purelinedrivestamplally-.jpg", "time": "9:00〜", "free": false, "tk": false, "c": "益田市、津和野町、吉賀町と山口県岩国市を結ぶ国道（通称：ピュアライン）沿いの施設やグルメ、温泉を巡るドライブスタンプラリー。立ち寄りポイントでスタンプを3個以上取得すると、取得したスタンプ数に応じたプレゼント（益田松永牛やよつぼし紅ほっぺなどの特産品）に応募できる（抽選）。参加費は公式ページに記載がなく未確認。問合せ：JAF総合案内サービスセンター 0570-00-2811（9:00〜17:30、年末年始休業）。"}, {"t": "12月限定 キッチンカーがやってくる（太陽フィットネスクラブ石見）", "d": "2026-12-15", "e": "2026-12-26", "p": "太陽フィットネスクラブ石見（益田市駅前町37-13）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-15-taiyo-kitchencar.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "12月限定で、太陽フィットネスクラブ石見に日替わりでキッチンカーがやってきます。\n\n12月15日（火）・19日（土）・23日（水）\nRoman's cafe（クレープ）10:00〜未定\n\n12月16日（水）\nAgepanTRUST（揚げパン・ドリンク）10:00〜16:00\n\n12月17日（木）\n焼き鳥 紘（焼き鳥）10:00〜15:00\n\n12月22日（火）\nすなぎつねのきまぐれロールケーキッ茶（ロールケーキ）15:00〜17:00\n\n12月24日（木）\nNAF竹田屋欽ちゃん焼き（大判焼き）10:00〜未定\n\n12月25日（金）\nLibero（りんご飴・たこ焼き etc）10:00〜未定\n\n"}, {"t": "特別公開 重要文化財 木造阿弥陀如来立像（心覚院蔵）", "d": "2026-12-16", "e": "2027-02-01", "p": "島根県立石見美術館 展示室D（グラントワ、益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "9:30〜", "free": false, "tk": false, "c": "浜田市松原町の心覚院蔵・重要文化財「木造阿弥陀如来立像」の特別公開が、島根県立石見美術館展示室Dで12月16日から2027年2月1日まで行われる。開館時間は9:30〜18:00（入場は17:30まで）。観覧料・休館日は未確認。"}, {"t": "第17回 ハマグリ貝アート展（グラントワ多目的ギャラリー）", "d": "2026-12-16", "e": "2026-12-20", "p": "グラントワ多目的ギャラリー（島根県芸術文化センター）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-16-hamaguri-art.jpg", "time": "9:30〜", "free": true, "tk": false, "c": "益田産ハマグリの中はアートな世界が詰まってる。第17回ハマグリ貝アート展です。\n\n日時：12月16日（水）〜20日（日）9:30〜18:00（最終日のみ15:00まで）\n入場無料（一部体験コーナーでは材料費が必要になります）\n\n応募作品は全品展示しています。受賞作品の表彰式は12月20日（日）午前11時から展示会場で行われます。\n\n見る・学ぶ「世界の貝、大集合」\n今年は「万国博覧貝！」を会場にて開催。びっくりするほど大きな貝、切手になっている美しい貝、猛毒の毒を持っている貝、不思議な形の貝、なかなか見つからない珍しい貝など、世界中の貝をじっくりご覧いただけます。地元で集めた貝もいっぱい。米粒大"}, {"t": "コレクション展「銀幕の森英恵」", "d": "2026-12-17", "e": "2027-03-08", "p": "島根県立石見美術館 展示室C（益田市有明町5-15、グラントワ内）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "吉賀町出身の世界的ファッションデザイナー森英恵の作品を紹介するコレクション展。映画『狂った果実』の衣装「赤い花柄の男性用アロハシャツ」などを展示。会期は2026年12月17日〜2027年3月8日。休館日は未確認。観覧料は未確認。"}, {"t": "はぎマルシェ", "d": "2026-12-19", "e": "2026-12-19", "p": "中央公園（山縣有朋像周辺、萩市江向552-2）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "", "free": false, "tk": false, "c": "萩市での開催。中央公園（山縣有朋像周辺）ではぎマルシェが開かれ、農家さんおすすめの萩の季節野菜や加工品などを直売する。少雨決行で、天候により中止する場合があり、詳しくはFacebook確認と案内されている。出典は萩市ホームページ掲載の「ナナシマチ（山口県央連携都市圏域）イベント情報2026年12月号」PDF。"}, {"t": "イルミネーション×クリスマス×お化け屋敷（安田公民館）", "d": "2026-12-19", "e": "2027-01-03", "p": "安田公民館", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-yasuda-illumination.jpg", "time": "17:30〜", "free": true, "tk": false, "c": "安田公民館でイルミネーションが点灯中です。12月19日（土）にはクリスマスイベントとお化け屋敷も開催されます。\n\nイルミネーション点灯期間：11月28日〜1月3日\n点灯時間：17:30〜20:30（期間中毎日点灯予定）\n安田小学校5・6年生、遠田保育園の子どもたちがペットボトル灯ろうを作りました。\n\nクリスマスイベント\n日時：12月19日（土）17:00〜19:30（出店は20:30まで）\nステージは室内開催。サンタさんがプレゼントを持ってやってきます。\n・東陽中吹奏楽部 17:00〜17:30\n・Happy Sunshine（ダンス＆ドラム）17:40〜17:55\n\nお化け屋敷〜ようこそ、恐"}, {"t": "津和野夜神楽公演（12月・長福千原座神楽社中）", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野町（会場は未確認）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "毎月第3土曜日に開催される津和野の夜神楽公演。12月は長福千原座神楽社中が出演する。会場と料金は未確認。"}, {"t": "津和野駅 X'mas Night2026 ～津和野の小さなクリスマス～", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野駅周辺（津和野町後田）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/2026tsuwanoXsmasnightNEW.jpg", "time": "18:00〜", "free": false, "tk": false, "c": "津和野駅イルミネーション点灯式にあわせたクリスマスイベント。毎年恒例の駅探検クイズや屋台縁日ブースもある。18:00〜津和野駅イルミネーション点灯式・駅前D51194ミニライトアップ。主催：（一社）津和野町観光協会、共催：津和野町商工会。問合せ：津和野町観光協会 0856-72-1771。"}, {"t": "美又温泉 夜神楽定期公演（追原神楽社中）", "d": "2026-12-19", "e": "2027-03-20", "p": "美又温泉会館2階（浜田市金城町追原）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-mimata-yokagura.jpg", "time": "20:00〜", "free": false, "tk": false, "c": "美又温泉で開かれる夜神楽の定期公演。出演は追原神楽社中です。\n\n日時：2026年12月19日（土）〜2027年3月20日（土）20:00開演\n上演日は下記の日程のみです。\n2026年12月19日（土）・20日（日）\n2027年1月15日（金）・16日（土）・22日（金）・29日（金）・30日（土）\n2027年2月5日（金）・12日（金）・19日（金）・20日（土）・26日（金）・27日（土）\n2027年3月20日（土）\n\n会場：美又温泉会館（浜田市金城町追原）\n入場料：1,000円（小学生以下無料）\n予約制ではなく、先着順でご案内となります。\n演目：大蛇＋1〜2演目\n写真・動画の撮影は可能です"}, {"t": "自然のリース（ホリデー創作活動）", "d": "2026-12-19", "e": "2026-12-20", "p": "浜田市世界こども美術館 1F創作室（浜田市野原町859-1）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "企画展「たんけん！生きもの展」の関連ホリデー創作活動。土・日・祝日に事前予約なしで参加できる。自然のリースを作る。参加申込は15:30まで。美術館の観覧料が別途必要かどうかは未確認。"}, {"t": "萩・明倫学舎ライトアップ", "d": "2026-12-19", "e": "2027-01-06", "p": "萩・明倫学舎 本館正面玄関周辺（山口県萩市）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "18:00〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式の年末年始案内によると、萩・明倫学舎正面玄関周辺で2026年12月19日から2027年1月6日まで18:00〜21:00にライトアップが行われる。料金は公式ページに記載がなく未確認。"}, {"t": "養老館ナイト～藩校養老館で過ごす土曜の夜", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野藩校養老館（津和野町後田ロ66）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "12月と2027年1月16日までの毎週土曜の夜に開催される「養老館ナイト」。12月19日・26日、1月2日・9日・16日も開催予定で、地酒や石見神楽など津和野の暮らしや文化を見て・聞いて・体験できる時間と案内されている。各回事前申し込み不要。12月19日の具体的なプログラム内容は未確認。"}, {"t": "冬のスペシャル おはなし会（益田市立図書館）", "d": "2026-12-20", "e": "2026-12-20", "p": "益田市立図書館 2F 視聴覚室", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-20-ohanashikai.jpg", "time": "10:30〜", "free": false, "tk": false, "c": "益田市立図書館で、冬のスペシャルおはなし会が開かれます。申込不要・無料です。\n\n日時：12月20日（日）10:30〜11:30\n対象：親子（幼児〜小学校低学年）\n出演：たぁびいちいろの会・宮崎真理子先生\n\n人形劇・絵本の読み語り他\nたぁびいちいろの会は、市内の保育所・小学校・福祉施設に「おはなし」を届けているボランティアグループです。\n\n楽しい歌と楽器の演奏\n宮崎真理子先生は、市内の保育所・福祉施設等あらゆる場所で活動されている音楽療法士さんです。\n\n問い合わせ：益田市立図書館 TEL 22-4222"}, {"t": "松永さんのハーブ教室〈薬研や乳鉢を使ってつくるお香とハーブボール〉", "d": "2026-12-20", "e": "2026-12-20", "p": "旧畑迫病院（津和野町邑輝829-1）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "旧畑迫病院で開催中の企画「薬を作る道具たち」の関連イベント（要申込）。夏の間にドライにしたヨモギやミントなどを薬研や乳鉢で細かくし、冬のお供になるお香やハーブボールを作る。講師はセラピストの松永明子さん。問合せ：旧畑迫病院 0856-72-0338。"}, {"t": "歳末 美都温泉神楽公演", "d": "2026-12-20", "e": "2026-12-20", "p": "美都温泉 湯元館大広間（益田市美都町宇津川ロ630-3）", "a": "美都", "chip": "島根 益田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/20261220saimatsumitoonsenkagurakouenomote.jpg", "time": "10:30〜", "free": false, "tk": false, "c": "美都温泉湯元館大広間で「歳末 美都温泉神楽公演」が開かれる。丸茂神楽社中（ゲスト：種神楽保存会）による演目は神祇太鼓・塵輪・鍾馗・八岐大蛇。同日10:30〜12:00には小学生対象の子ども神楽体験教室もあり、事前申し込みはチラシ参照。問合せ：美都温泉 湯元館 0856-52-2100。"}, {"t": "浜田市民合唱団演奏会～明日を見つめて～", "d": "2026-12-20", "e": "2026-12-20", "p": "島根県立大学浜田キャンパス 講堂ホール（浜田市野原町）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "浜田市民合唱団の演奏会。閉校した浜田市立雲雀丘小学校卒業生のLilyさんが作詞作曲した『ハジマリノ丘』などを合同で演奏する。ゲストは浜田高校合唱部と弥栄中学校音楽部。問合せ：浜田市民合唱団 050-6867-4637。"}, {"t": "第45回年忘れ益田市民余芸大会", "d": "2026-12-20", "e": "2026-12-20", "p": "島根県芸術文化センター「グラントワ」（益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "益田市の市民による年末恒例の余芸大会。開演時刻・入場料は未確認。"}, {"t": "ホリデー創作活動「ダンボールの写真たて」", "d": "2026-12-26", "e": "2026-12-27", "p": "浜田市世界こども美術館 1F創作室（浜田市野原町859-1）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "土・日・祝日に事前予約なしで参加できる浜田市世界こども美術館の「ホリデー創作活動」の一つ。12月26日・27日は「ダンボールの写真たて」を作る回で、参加費は300円。時間・会場・事前予約なしは公式ページのホリデー創作活動の案内で確認した。なお12月分の日程・参加費は公式ページの検索掲載で確認したもので、現在の公式ページ表示は次の企画展（2027年1月分）に切り替わっているため、掲載前に公式へ再確認が必要。"}, {"t": "歳末大売り出し（道の駅 ハピネスふくえ）", "d": "2026-12-26", "e": "2026-12-28", "p": "道の駅 ハピネスふくえ（山口県萩市大字福井下4014-2）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "8:30〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式の年末年始案内で、道の駅ハピネスふくえの歳末大売り出しが12月26日から28日まで8:30〜17:00と案内されている。内容の詳細は公式ページに記載がなく未確認。"}, {"t": "石見の夜神楽益田公演 夜神楽舞い納め公演", "d": "2026-12-26", "e": "2026-12-26", "p": "益田駅前ビル EAGA3階 大ホール（益田市）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "19:00〜", "free": false, "tk": false, "c": "石見の夜神楽益田公演の2026年の舞い納め公演。石見神楽上吉田保存会×真砂神楽保存会による豪華2社中のコラボ公演で、演目は黒塚・日本武尊・大江山。会場は益田駅前ビルEAGA3階大ホール。舞い納め公演の開演時刻は未確認（定期公演の案内では開場19:00・開演19:30・終演21:00予定）。問合せ：益田市石見神楽公演事業実行委員会（事務局：益田市観光協会内）0856-22-7120。"}, {"t": "「大忘年会」RIP SLYMEのSUさんがスペシャルゲストDJ出演", "d": "2026-12-27", "e": "2026-12-27", "p": "MaJo Reef（マジョリーフ、益田市あけぼの東町9-2）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-27-daibonenkai.jpg", "time": "15:00〜", "free": false, "tk": true, "c": "ASOBU GROUP主催、ニュートネ4th & MaJo Reef 3rd ANNIVERSARYの「大忘年会」です。日時：2026年12月27日（日）15:00〜18:00。スペシャルゲストDJは、RIP SLYMEのSUさんです。ゲストDJはiD-GNZLS（from Kyoto）、ローカルDJはASOBU Groove、AALTO & Tatsu。フードはニュートネ（おでん・なむる）と、すし善（にぎり・巻物）。料金は当日3,500円、前売り3,500円（1ドリンク付き）で、50枚限定です。問い合わせ：ニュートネ 0856-23-3339、マジョリーフ 0856-22-6207。"}, {"t": "萩・年末お魚市（道の駅 萩しーまーと）", "d": "2026-12-27", "e": "2026-12-31", "p": "道の駅 萩しーまーと（山口県萩市椿東4160-61）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2022/12/900008.jpg", "time": "", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、真鯛・ブリ・アワビ・サザエ・フグなどの生鮮魚介や焼抜き蒲鉾、田作り、数の子、干しふぐ、地物野菜など年末年始食材の特売を行う。27・28日はいりこすくいどり、29〜31日は新鮮朝市年末スペシャルもある。"}, {"t": "萩市×TVアニメ『銀魂』コラボ【銀魂暦】閉幕前イベント「感謝のおもちをGETせよ！」", "d": "2026-12-27", "e": "2026-12-27", "p": "萩・明倫学舎 南門付近（山口県萩市、雨天時は萩市民館予定）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2026/12/もちまき2-1024x573.png", "time": "", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、銀魂コラボ閉幕前イベントとして12月27日15:00から萩・明倫学舎南門付近でもちまきを行う。おもちは3,000個。13:30からは本館周辺で先着300人分のフグ鍋お振る舞いもある。料金は公式ページに記載がなく未確認。"}, {"t": "暮れの市・お魚の市（道の駅 ゆとりパークたまがわ）", "d": "2026-12-29", "e": "2026-12-31", "p": "道の駅 ゆとりパークたまがわ（山口県萩市下田万2849-1）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "8:30〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、12月29・30日に暮れの市、31日にお魚の市が8:30〜18:00に開かれる。"}, {"t": "山口線「津和野稲成号」運転（2027年1月1日〜3日）", "d": "2027-01-01", "e": "2027-01-03", "p": "山口線 新山口駅〜津和野駅", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "太皷谷稲成神社への初詣に向けた臨時列車「津和野稲成号」が2027年1月1日〜3日に山口線・新山口駅〜津和野駅間で1日1往復運転される。オリジナルヘッドマークを付けて運行。当初予定のC57 1号機から、全運転日ともけん引車がD51 200号機に変更された（12月11日追記）。「SLやまぐち号」と同時刻で運転。運賃・料金は公式プレスリリースに記載がなく未確認。"}, {"t": "追原神楽社中 新春神楽", "d": "2027-01-01", "e": "2027-01-01", "p": "美又まちづくりセンター（浜田市金城町追原176）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2027-01-01-oihara-shinshun-kagura.jpg", "time": "13:00〜", "free": false, "tk": false, "c": "追原神楽社中による新春神楽です。\n\n日時：2027年1月1日（金）13:00開演（12:00開場）〜17:00終了予定\n会場：美又まちづくりセンター（浜田市金城町追原176）\n※例年とは会場が異なりますのでご注意ください。\n料金：大人1,000円（小学生以下無料）\n\n出店（美食工房みまた）：豚汁・おにぎり・焼きそば\n会場内飲食可能です。\n写真撮影・投稿可能、動画撮影は禁止です。\n\n問い合わせ：080-6327-1722（高原）"}, {"t": "来ぶらりマルシェ", "d": "2027-01-09", "e": "2027-01-09", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "1月9日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}, {"t": "ブルージードーナツ 益田市出張販売（島根銀行益田支店）", "d": "2027-01-22", "e": "2027-01-22", "p": "島根銀行益田支店 店内", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-18-blueg-masuda.jpg", "time": "11:00〜", "free": false, "tk": false, "c": "江津市のBLUE-G DONUT&CAFE（ブルージードーナツ）の、益田市出張販売です。日時：2027年1月22日（金）11:00〜。場所は島根銀行益田支店の店内です。問い合わせ：BLUE-G DONUT&CAFE 0855-52-7007（江津市江津町1258-3）。"}, {"t": "来ぶらりマルシェ", "d": "2027-02-06", "e": "2027-02-06", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "2月6日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}, {"t": "来ぶらりマルシェ", "d": "2027-03-06", "e": "2027-03-06", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "3月6日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}];
 var WD=['日','月','火','水','木','金','土'];
@@ -280,11 +327,12 @@ function drawList(){
   :(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント';
  document.getElementById('dayCount').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.map(function(e){
-  return '<article class="card"><div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
+  return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細">'+'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
   +'<span class="place">'+esc(e.chip)+'</span><h3>'+esc(e.t)+'</h3>'
   +'<p class="meta">'+esc(e.time||'時間未定')+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
  }).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
+ document.querySelectorAll('#grid .card').forEach(function(c){c.onclick=function(){showDetail(+c.dataset.i)};c.onkeydown=function(ev){if(ev.key==='Enter')showDetail(+c.dataset.i)}});
  var tom=new Date(today);tom.setDate(tom.getDate()+1);
  [['todayBtn','今日',today],['tomBtn','明日',tom]].forEach(function(x){
   var b=document.getElementById(x[0]);
@@ -320,8 +368,102 @@ document.querySelectorAll('#areas button').forEach(function(b){b.onclick=functio
 document.getElementById('areaBtn').onclick=function(){document.getElementById('areas').classList.toggle('show')};
 document.getElementById('crit').onclick=function(){document.getElementById('areas').classList.add('show')};
 document.getElementById('tkBtn').onclick=function(){ticket=!ticket;this.classList.toggle('on',ticket);drawList()};
+
+/* ===== 詳細画面 ===== */
+var CAT_RULES=[
+ ['マルシェ・マーケット',/マルシェ|市場|直売|売り出し|お魚市|暮れの市/],
+ ['イルミネーション',/イルミネーション|ライトアップ|光の回廊/],
+ ['神楽・伝統芸能',/神楽/],
+ ['展示・企画展',/企画展|コレクション展|美術館|展覧|写真展|アート展|特別公開/],
+ ['音楽・コンサート',/コンサート|演奏会|合唱|DJ|ライブ/],
+ ['子ども・親子',/こども|子ども|親子|おはなし会|ちびっこ/],
+ ['体験・ワークショップ',/体験|ワークショップ|教室|創作|工作/],
+ ['スタンプラリー',/スタンプラリー/],
+ ['お祭り',/祭り|まつり|フェスタ|感謝祭/],
+ ['温泉',/温泉/],
+ ['クリスマス',/クリスマス|X'mas/]
+];
+function categories(e){
+ var text=e.t+' '+e.c, out=[];
+ CAT_RULES.forEach(function(r){if(r[1].test(text)&&out.indexOf(r[0])<0)out.push(r[0])});
+ return out.slice(0,3);
+}
+function keywords(e){
+ var words=['クリスマス','イルミネーション','神楽','マルシェ','温泉','スタンプラリー','無料','親子','子ども','ワークショップ','コンサート','企画展','ライトアップ','キッチンカー','抽選会','おはなし会'];
+ var text=e.t+' '+e.c;
+ return words.filter(function(w){return text.indexOf(w)>=0}).slice(0,6);
+}
+function dateLabel(e){
+ function p(ds){var a=ds.split('-');var d=new Date(+a[0],+a[1]-1,+a[2]);return (+a[1])+'/'+(+a[2])+'('+WD[d.getDay()]+')'}
+ var label=e.d===e.e?p(e.d):p(e.d)+' 〜 '+p(e.e);
+ return label+(e.time?' '+e.time:'');
+}
+function venueParts(e){
+ var m=e.p.match(/^(.*?)（(.+)）$/);
+ if(m&&/(市|町|村)/.test(m[2]))return{venue:m[1],addr:m[2]};
+ return{venue:e.p,addr:''};
+}
+function cardHtml(e){
+ return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細"><div class="ph">'
+ +(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')
+ +(e.free?'<span class="free">無料</span>':'')+'</div>'
+ +'<span class="place">'+esc(e.chip)+'</span><h3>'+esc(e.t)+'</h3>'
+ +'<p class="meta">'+esc(e.time||'時間未定')+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
+}
+function showDetail(i){
+ var e=EV[i]; if(!e)return;
+ var cats=categories(e), kws=keywords(e), vp=venueParts(e);
+ var rel=EV.filter(function(x){return x!==e&&x.chip===e.chip})
+   .sort(function(a,b){return Math.abs(new Date(a.d)-new Date(e.d))-Math.abs(new Date(b.d)-new Date(e.d))})
+   .slice(0,6);
+ var mapQ=encodeURIComponent((e.chip!=='その他'?e.chip+' ':'')+(vp.addr||vp.venue));
+ var city=e.chip.replace(/^(島根|山口)\s*/,'');
+ var html=''
+  +'<div class="detail-cat">'
+  +cats.map(function(c){return '<span class="cat">'+esc(c)+'</span>'}).join('')
+  +'<span class="area">◎ '+esc(e.chip)+'</span></div>'
+  +'<h2 class="detail-title">'+esc(e.t)+'</h2>'
+  +'<dl class="detail-info">'
+  +'<div><dt>日時</dt><dd>'+esc(dateLabel(e))+(e.d!==e.e?'<small>開催期間中の日程は補足をご確認ください</small>':'')+'</dd></div>'
+  +'<div><dt>会場</dt><dd>'+esc(vp.venue)+'<small>'+esc(e.chip)+'</small></dd></div>'
+  +'</dl>'
+  +'<div class="detail-ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="'+esc(e.t)+'のチラシ画像">':'<span class="noimg">写真なし</span>')
+  +(e.free?'<span class="free">無料</span>':'')+'</div>';
+ if(rel.length){
+  html+='<section class="detail-sec"><h2>関連イベント</h2><div class="rel-grid">'
+   +rel.map(cardHtml).join('')+'</div></section>';
+ }
+ html+='<section class="detail-sec"><h2>お出かけガイド</h2>'
+  +'<div class="guide-box"><div><b>'+esc(city)+'のお出かけガイド</b><small>このエリアの見どころ・温泉・グルメまとめ（準備中）</small></div><span class="arrow">›</span></div></section>'
+  +'<section class="detail-sec"><h2>補足</h2><div class="detail-desc">'+esc(e.c)+'</div>'
+  +'<p class="detail-note">※ 地図のピンは会場名・住所をもとに表示しています。正確な場所は公式情報をご確認ください。</p></section>';
+ if(kws.length){
+  html+='<section class="detail-sec"><h2>関連キーワード</h2><div class="keywords">'
+   +kws.map(function(k){return '<span>#'+esc(k)+'</span>'}).join('')+'</div></section>';
+ }
+ html+='<dl class="detail-foot">'
+  +'<div><dt>情報時点</dt><dd>2026年12月19日時点の登録情報です</dd></div>'
+  +'<div><dt>住所</dt><dd>'+esc(vp.addr||vp.venue)+'</dd></div>'
+  +'<div><dt>地図</dt><dd><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query='+mapQ+'" target="_blank" rel="noopener">◎ Googleマップで開く</a></dd></div>'
+  +'</dl>';
+ document.getElementById('detailBody').innerHTML=html;
+ document.querySelectorAll('#detailBody .card').forEach(function(c){
+  c.onclick=function(){showDetail(+c.dataset.i)};
+  c.onkeydown=function(ev){if(ev.key==='Enter')showDetail(+c.dataset.i)};
+ });
+ document.getElementById('topScreen').hidden=true;
+ document.getElementById('listScreen').hidden=true;
+ document.getElementById('detailScreen').hidden=false;
+ window.scrollTo(0,0);
+}
+document.getElementById('detailBack').onclick=function(){
+ document.getElementById('detailScreen').hidden=true;
+ showList();
+};
+
 drawCal();
-if(location.hash==='#list'){sel=new Date(today);showList()}
+if(location.hash==='#detail'){var di=EV.findIndex(function(e){return e.img&&e.free});showDetail(di>=0?di:0)}
+else if(location.hash==='#list'){sel=new Date(today);showList()}
 </script>
 </body>
 </html>
