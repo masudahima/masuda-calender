@@ -977,7 +977,7 @@ var TOWNS = [
 { k: '吉賀', label: '吉賀町', color: '#c9930a'},
 { k: '江津', label: '江津市', color: '#7a7a7a'}
 ];
-var state = { mode: 'today', date: null, town: 'all', reserve: false, evs: []};
+var state = { mode: 'day', baseDate: null, town: 'all', reserve: false, evs: []};
 var listEl = document.getElementById('pl-list');
 if (!listEl) return;
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -991,20 +991,22 @@ function dowName(d) { return '日月火水木金土'[d.getDay()];}
 function escHtml(str) {
 return String(str == null? '': str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+function baseDateObj() { return state.baseDate ? parse(state.baseDate) : new Date(); }
 function weekendDates() {
-var now = new Date(); var dow = now.getDay();
-if (dow === 6) return [fmt(now), fmt(addDays(now, 1))];
-if (dow === 0) return [fmt(now)];
-var sat = addDays(now, 6 - dow);
+// 選んだ日（基準日）の週末。土曜なら土・日、日曜ならその日、平日なら次の土・日
+var base = baseDateObj(); var dow = base.getDay();
+if (dow === 6) return [fmt(base), fmt(addDays(base, 1))];
+if (dow === 0) return [fmt(base)];
+var sat = addDays(base, 6 - dow);
 return [fmt(sat), fmt(addDays(sat, 1))];
 }
 function modeDates() {
-var now = new Date();
-if (state.mode === 'today') return [fmt(now)];
-if (state.mode === 'tomorrow') return [fmt(addDays(now, 1))];
+var base = baseDateObj();
+if (state.mode === 'day') return [fmt(base)];
+if (state.mode === 'next') return [fmt(addDays(base, 1))];
 if (state.mode === 'weekend') return weekendDates();
 if (state.mode === 'month') return null; // 期間で判定
-return [state.date || fmt(now)];
+return [fmt(base)];
 }
 function inMode(ev) {
 if (ev.is_news) return false;
@@ -1072,33 +1074,29 @@ return true;
 }
 
 function headingHtml() {
-var now = new Date();
 if (state.mode === 'month') return 'これから1か月のイベント';
 if (state.mode === 'weekend') {
 var ds = weekendDates().map(function (x) { var d = parse(x); return (d.getMonth() + 1) + '月' + d.getDate() + '日';});
-return '今週末（' + ds.join('・') + '）のイベント';
+return '週末（' + ds.join('・') + '）のイベント';
 }
-var d = state.mode === 'today'? now: state.mode === 'tomorrow'? addDays(now, 1): parse(state.date || fmt(now));
+var d = parse(modeDates()[0]);
 var dowCls = d.getDay() === 6? ' class="pl-dow-sat"': d.getDay() === 0? ' class="pl-dow-sun"': '';
 return (d.getMonth() + 1) + '月' + d.getDate() + '日(<span' + dowCls + '>' + dowName(d) + '</span>)のイベント';
 }
 function renderTabs() {
-var now = new Date(), tom = addDays(now, 1);
+// タブは選んだ日が基準: 当日／次の日／その週末
+var base = baseDateObj(), next = addDays(base, 1);
 var wk = weekendDates().map(function (x) { return parse(x).getDate() + '日';}).join('・');
+var nextLabel = (next.getMonth() === base.getMonth() ? '' : (next.getMonth() + 1) + '月') + next.getDate() + '日(' + dowName(next) + ')';
 var tabs = [
-{ id: 'pl-tab-today', mode: 'today', b: '今日', s: (now.getMonth() + 1) + '月' + now.getDate() + '日(' + dowName(now) + ')'},
-{ id: 'pl-tab-tomorrow', mode: 'tomorrow', b: '明日', s: tom.getDate() + '日(' + dowName(tom) + ')'},
+{ id: 'pl-tab-today', mode: 'day', b: '当日', s: (base.getMonth() + 1) + '月' + base.getDate() + '日(' + dowName(base) + ')'},
+{ id: 'pl-tab-tomorrow', mode: 'next', b: '次の日', s: nextLabel},
 { id: 'pl-tab-weekend', mode: 'weekend', b: '今週末', s: wk}
 ];
 tabs.forEach(function (t) {
 var el = document.getElementById(t.id);
 el.innerHTML = '<b>' + t.b + '</b><span>' + t.s + '</span>';
-var dateMode = null;
-if (state.mode === 'date') {
-var ds0 = modeDates()[0];
-dateMode = ds0 === fmt(now) ? 'today' : ds0 === fmt(tom) ? 'tomorrow' : weekendDates().indexOf(ds0) >= 0 ? 'weekend' : null;
-}
-var active = state.mode === t.mode || dateMode === t.mode;
+var active = state.mode === t.mode;
 el.classList.toggle('on', active);
 el.setAttribute('aria-selected', String(active));
 });
@@ -1179,8 +1177,12 @@ document.getElementById('pl-hint').hidden = state.evs.length === 0;
 }
 
 function openList(mode, dateStr, town) {
-state.mode = mode || 'today';
-state.date = dateStr || null;
+var now = new Date();
+if (mode === 'date' && dateStr) { state.baseDate = dateStr; state.mode = 'day'; }
+else if (mode === 'tomorrow') { state.baseDate = fmt(addDays(now, 1)); state.mode = 'day'; }
+else if (mode === 'weekend') { state.baseDate = fmt(now); state.mode = 'weekend'; }
+else if (mode === 'month') { state.baseDate = fmt(now); state.mode = 'month'; }
+else { state.baseDate = fmt(now); state.mode = 'day'; }
 state.town = town || 'all';
 state.reserve = false;
 document.getElementById('pl-city-panel').hidden = true;
@@ -1237,8 +1239,8 @@ document.getElementById('pl-reserve-btn').addEventListener('click', function () 
 state.reserve =!state.reserve;
 render();
 });
-document.getElementById('pl-tab-today').addEventListener('click', function () { state.mode = 'today'; render();});
-document.getElementById('pl-tab-tomorrow').addEventListener('click', function () { state.mode = 'tomorrow'; render();});
+document.getElementById('pl-tab-today').addEventListener('click', function () { state.mode = 'day'; render();});
+document.getElementById('pl-tab-tomorrow').addEventListener('click', function () { state.mode = 'next'; render();});
 document.getElementById('pl-tab-weekend').addEventListener('click', function () { state.mode = 'weekend'; render();});
 document.addEventListener('keydown', function (e) {
 if (e.key!== 'Escape') return;
