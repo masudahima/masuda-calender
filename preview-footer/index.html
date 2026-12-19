@@ -169,7 +169,9 @@
 .pl-fixed-btn.on{background:#e85d4f;color:#fff}
 .pl-fixed-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:469;width:min(528px,calc(100% - 24px));background:#fff;border:1.5px solid #f0d9c8;border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(151,62,45,.24)}
 .pl-fixed-sheet[hidden]{display:none}
-.pl-fixed-sheet h3{margin:0 0 10px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126}
+.pl-sheet-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:999px;background:#fff8ec;color:#493126;font-size:20px;font-weight:900;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-sheet-close:active{background:#ffe3de}
+.pl-fixed-sheet h3{margin:0 42px 10px 0;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126}
 .pl-fixed-sheet .pl-sheet-reserve{margin-top:12px;width:100%;border:1.5px solid #f0d9c8;background:#fff8ec;border-radius:999px;padding:11px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:900;color:#c74336;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pl-fixed-sheet .pl-sheet-reserve.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
 </style>
@@ -712,7 +714,8 @@
 <div class="pl-grid" id="pl-grid"></div>
 <p class="pl-hint" id="pl-hint">下へスイスイ流すと1枚ずつ大きく表示されます。押すと詳しく開きます</p>
 </div>
-<div class="pl-fixed-sheet" id="pl-fixed-sheet" hidden>
+<div class="pl-fixed-sheet" id="pl-fixed-sheet" hidden role="dialog" aria-label="絞り込み">
+<button type="button" class="pl-sheet-close" id="pl-sheet-close" aria-label="絞り込みを閉じる">×</button>
 <h3>市町村から探す</h3>
 <div class="pl-city-chips" id="pl-fixed-chips"></div>
 <button type="button" class="pl-sheet-reserve" id="pl-fixed-reserve" aria-pressed="false">予約イベントだけ表示</button>
@@ -1044,6 +1047,7 @@ wrap.querySelectorAll('[data-pl-town]').forEach(function (el) {
 el.addEventListener('click', function () {
 state.town = el.dataset.plTown;
 render();
+if (id === 'pl-fixed-chips') closeFixedSheet();
 });
 });
 });
@@ -1196,21 +1200,34 @@ else document.body.classList.remove('modal-open');
 }
 
 document.getElementById('pl-back').addEventListener('click', closeList);
-document.getElementById('pl-fixed-back').addEventListener('click', closeList);
+document.getElementById('pl-fixed-back').addEventListener('click', function () { closeFixedSheet(); closeList(); });
 document.getElementById('pl-fixed-top').addEventListener('click', function () {
 var smooth = !(reduceMotion && reduceMotion.matches);
 listEl.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
 });
+function closeFixedSheet() {
+document.getElementById('pl-fixed-sheet').hidden = true;
+document.getElementById('pl-fixed-filter').setAttribute('aria-expanded', 'false');
+}
 document.getElementById('pl-fixed-filter').addEventListener('click', function () {
 var sheet = document.getElementById('pl-fixed-sheet');
 var open = sheet.hidden;
 sheet.hidden = !open;
 this.setAttribute('aria-expanded', String(open));
 });
+document.getElementById('pl-sheet-close').addEventListener('click', closeFixedSheet);
 document.getElementById('pl-fixed-reserve').addEventListener('click', function () {
 state.reserve = !state.reserve;
 render();
+closeFixedSheet();
 });
+// シートの外をタップしたら閉じる（固定バー自体は除く）
+listEl.addEventListener('click', function (e) {
+var sheet = document.getElementById('pl-fixed-sheet');
+if (sheet.hidden) return;
+if (e.target.closest('#pl-fixed-sheet') || e.target.closest('.pl-fixedbar')) return;
+closeFixedSheet();
+}, true);
 document.getElementById('pl-city-btn').addEventListener('click', function () {
 var panel = document.getElementById('pl-city-panel');
 var open = panel.hidden;
@@ -1231,6 +1248,7 @@ document.addEventListener('keydown', function (e) {
 if (e.key!== 'Escape') return;
 var detail = document.getElementById('detail-modal');
 if (detail &&!detail.hidden) return; // 詳細モーダル側の処理に任せる
+if (!document.getElementById('pl-fixed-sheet').hidden) { closeFixedSheet(); return; }
 if (!listEl.hidden) closeList();
 });
 
