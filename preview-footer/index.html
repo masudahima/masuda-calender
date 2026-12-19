@@ -144,7 +144,7 @@
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
 .pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;background:#69ad3f;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.85);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 2px 6px rgba(71,122,43,.32);animation:pl-kurukuru 14s linear infinite}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transform:none!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
 .pl-card-body{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1}
 .pl-chip{align-self:flex-start;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
 .pl-card-title{margin:7px 0 0;font-size:14.5px;font-weight:800;line-height:1.5;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
@@ -1063,6 +1063,7 @@ rows.forEach(function (row) {
 row.querySelectorAll('.pl-card').forEach(function (card) {
 card.style.flexBasis = '';
 card.style.height = '';
+card.style.transform = '';
 card.style.zIndex = '';
 card.style.filter = '';
 card.style.opacity = '';
@@ -1101,6 +1102,13 @@ card.style.flexBasis = 'calc(' + pct.toFixed(2) + '% - 6px)';
 // 反対側は高さ最小80%まで縮んで引く。文字は歪まないよう実寸を変える。
 var hPct = row.children.length === 1 ? 100 + 22 * p : (isFocus ? 100 + 22 * p : 100 - 20 * p);
 card.style.height = hPct.toFixed(2) + '%';
+// 斜め移動: 注目カードは中央下へシュワンと寄りながら大きくなり、
+// 反対側は外側上へ小さく引く。pが滞留区間で一定になるため、
+// 拡大完了後は斜め移動も止まって見える。
+var dir = focusSide === 'left' ? 1 : -1;
+var moveX = isFocus ? dir * 22 * p : -dir * 10 * p;
+var moveY = isFocus ? 34 * p : -14 * p;
+card.style.transform = 'translate3d(' + moveX.toFixed(1) + 'px,' + moveY.toFixed(1) + 'px,0)';
 card.style.zIndex = isFocus ? String(2 + Math.round(p * 4)) : '1';
 // 小さい側は薄く・彩度を落として、大きい側に視線が集まるようにする
 if (isFocus) {
