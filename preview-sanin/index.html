@@ -179,8 +179,6 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .dh-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dh-right{flex:0 0 auto;display:flex;align-items:center;gap:12px}
 .dh-globe{background:none;border:none;color:#315267;padding:4px;display:flex}
-.dh-reg{background:none;border:none;color:#135f91;font-family:inherit;font-size:11px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;gap:0;padding:2px;line-height:1.25}
 .detail-top{padding-top:14px}
 #detailScreen .back-btn{background:none;border:none;box-shadow:none;color:#5b7a8f;font-family:inherit;
   font-size:12.5px;font-weight:500;padding:2px 0;margin-bottom:8px}
@@ -686,7 +684,7 @@ function showDetail(i){
   +'<button class="dh-home" id="dhHome" aria-label="ホームに戻る">'+ico('home',25)+'</button>'
   +'<div class="dh-title"><span class="dh-cal">'+ico('cal',19)+'</span><span>'+esc(e.t)+'</span></div>'
   +'<div class="dh-right"><a class="dh-globe" href="https://www.google.com/maps/search/?api=1&query='+mapQ+'" target="_blank" rel="noopener" aria-label="地図で見る">'+ico('globe',24)+'</a>'
-  +'<button class="dh-reg" id="dhReg" aria-pressed="false">'+ico('userplus',23)+'登録</button></div>'
+  +'</div>'
   +'</div></div>';
 
  var html=''
@@ -775,7 +773,7 @@ function showDetail(i){
  if(rad)rad.onclick=function(){var p=dayRef.split('-');goList(new Date(+p[0],+p[1]-1,+p[2]),'all')};
  var rac=document.getElementById('relAllCat');
  if(rac)rac.onclick=function(){goList(today,e.chip)};
- ['dBell','dhReg'].forEach(function(id){
+ ['dBell'].forEach(function(id){
   var b=document.getElementById(id);
   b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on?'true':'false')};
  });
