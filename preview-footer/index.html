@@ -7,7 +7,7 @@
   <meta name="google-site-verification" content="2GM80F5q17TgnJM3KFOeJWxo3SGxKlp2-C6Bc9MTbds" />
   <link rel="canonical" href="https://masuda-event.com/">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3995348213708590" crossorigin="anonymous"></script>
-  <title>益田市（津和野町・浜田市・萩市）イベントカレンダー｜フッタープレビュー</title>
+  <title>益田市（津和野町・浜田市・萩市）イベントカレンダー｜2列一覧プレビュー</title>
   <meta name="description" content="益田市・津和野町・浜田市・萩市のイベント情報カレンダー。お祭り、マルシェ、石見神楽、展覧会などを写真付きで毎日更新。今週末のおでかけ先探しに。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="益田市（津和野町・浜田市・萩市）イベントカレンダー">
@@ -60,7 +60,7 @@
 .guide-card-art{flex:0 0 132px;display:flex;position:relative}
 .guide-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
 .guide-card-credit{position:absolute;right:4px;bottom:4px;font-size:8px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:2px 4px}
-@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-list{scroll-snap-type:none}.pl-slot{height:auto;min-height:0}.pl-card{width:100%;transform:none!important;opacity:1!important;filter:none!important}.pl-ph{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{animation:none}}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-192.png" type="image/png" sizes="192x192">
@@ -68,7 +68,7 @@
   <link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/apple-touch-icon.png" sizes="180x180">
 
 <style>
-/* ===== フッタープレビュー（山陰版フッターの見え方） ===== */
+/* ===== フッター（山陰版フッターの見え方） ===== */
 .pf-footer{margin-top:36px;background:#fff8ec;border-top:2px solid #f3d2bd;padding:30px 0 118px;color:#493126}
 .pf-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
 .pf-col h2{display:flex;align-items:center;gap:7px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:.06em;color:#8a563f;margin:0 0 8px}
@@ -94,7 +94,7 @@
 </style>
 
 <style>
-/* ===== 一覧プレビュー（1枚ずつ主役になる連続スクロール・左右交互の斜め入り） ===== */
+/* ===== 一覧プレビュー（2列グリッド・フライヤーが一瞬で見渡せる形） ===== */
 .pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#493126}
 .pl-list[hidden]{display:none}
 .pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 150px}
@@ -140,27 +140,25 @@
 .pl-tab.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
 .pl-tabs-wave{height:9px;line-height:0}
 .pl-tabs-wave svg{display:block;width:100%;height:9px}
-.pl-grid{position:relative;display:flex;flex-direction:column;gap:18px;margin-top:24px;padding:4px 0 12vh}
-.pl-slot{height:min(70dvh,640px);min-height:500px;display:flex;align-items:stretch;justify-content:center}
-.pl-card{position:relative;width:92%;max-width:440px;background:#fff;border:1.5px solid #f3d2bd;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(232,93,79,.12);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;will-change:transform,opacity;backface-visibility:hidden;transition:border-color .35s ease,box-shadow .35s ease}
-.pl-card.pl-card-focus{border-color:#e85d4f;box-shadow:0 14px 34px rgba(151,62,45,.24)}
-.pl-num{margin-left:auto;font-size:12.5px;font-weight:800;color:#b39a86;font-variant-numeric:tabular-nums}
+.pl-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding:2px 0 8px;align-items:stretch}
+.pl-card{position:relative;width:100%;background:#fff;border:1.5px solid #f3d2bd;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(232,93,79,.10);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;animation:pl-fade .35s ease both}
+@keyframes pl-fade{from{opacity:0}to{opacity:1}}
 .pl-card:active{filter:brightness(.97)}
-.pl-ph{position:relative;flex:1 1 auto;min-height:0;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pl-ph{position:relative;flex:0 0 auto;aspect-ratio:4/3;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pl-ph img{width:100%;height:100%;object-fit:contain;display:block}
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
-.pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pl-free-badge{position:absolute;top:5px;left:5px;width:37px;height:37px;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .pl-free-badge::before{content:"";position:absolute;inset:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50.0%2013.0%20Q62.7%202.7%2068.5%2018.0%20Q84.6%2015.4%2082.0%2031.5%20Q97.3%2037.3%2087.0%2050.0%20Q97.3%2062.7%2082.0%2068.5%20Q84.6%2084.6%2068.5%2082.0%20Q62.7%2097.3%2050.0%2087.0%20Q37.3%2097.3%2031.5%2082.0%20Q15.4%2084.6%2018.0%2068.5%20Q2.7%2062.7%2013.0%2050.0%20Q2.7%2037.3%2018.0%2031.5%20Q15.4%2015.4%2031.5%2018.0%20Q37.3%202.7%2050.0%2013.0%20Z%27%20fill%3D%27%2369ad3f%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2733%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke-width%3D%272.5%27%20stroke-dasharray%3D%275%204%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(71,122,43,.35));animation:pl-kurukuru 14s linear infinite}
 .pl-free-badge>span{position:relative}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transform:none!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
-.pl-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
-.pl-chip{align-self:flex-start;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;letter-spacing:.03em}
-.pl-card-title{margin:9px 0 0;font-size:18px;font-weight:800;line-height:1.45;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:52px}
-.pl-card-meta{margin:auto 0 0;padding-top:8px;font-size:15px;font-weight:700;color:#8a6a58;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.pl-free-pill{background:#e3f2d8;color:#4a7a2b;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px}
-.pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px}
-.pl-empty{margin:36px 0;text-align:center;font-size:15px;font-weight:700;color:#8a6a58;line-height:1.8}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{animation:none}}
+.pl-card-body{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1}
+.pl-chip{align-self:flex-start;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;letter-spacing:.03em}
+.pl-card-title{margin:7px 0 0;font-size:14.5px;font-weight:800;line-height:1.45;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.pl-card-meta{margin:auto 0 0;padding-top:7px;font-size:12.5px;font-weight:700;color:#8a6a58;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pl-free-pill{background:#e3f2d8;color:#4a7a2b;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px}
+.pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px}
+.pl-empty{grid-column:1/-1;margin:36px 0;text-align:center;font-size:15px;font-weight:700;color:#8a6a58;line-height:1.8}
 .pl-hint{margin:18px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#a08b7a}
 .pl-fixedbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:470;width:min(528px,calc(100% - 24px));display:flex;gap:6px;background:rgba(255,255,255,.96);border:1.5px solid #f0d9c8;border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(151,62,45,.22)}
 .pl-fixed-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;border-radius:999px;padding:7px 2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#493126;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
@@ -175,6 +173,42 @@
 .pl-fixed-sheet h3{margin:0 42px 10px 0;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126}
 .pl-fixed-sheet .pl-sheet-reserve{margin-top:12px;width:100%;border:1.5px solid #f0d9c8;background:#fff8ec;border-radius:999px;padding:11px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:900;color:#c74336;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pl-fixed-sheet .pl-sheet-reserve.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
+.detail-title-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.detail-title-row .detail-title{flex:1;min-width:0;margin:0}
+.detail-actions{position:relative;display:flex;gap:7px;flex:0 0 auto;padding-top:2px}
+.detail-icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid #e5d9f5;background:#fff;color:#5b21b6;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
+.detail-icon-btn svg{width:21px;height:21px}
+.detail-icon-btn:active{background:#ede9fe}
+.detail-icon-btn.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.detail-icon-btn.on svg{fill:currentColor}
+.detail-cal-menu{position:absolute;top:48px;right:0;z-index:5;background:#fff;border:1.5px solid #e5d9f5;border-radius:16px;box-shadow:0 14px 34px rgba(91,33,182,.22);padding:6px;min-width:230px}
+.detail-cal-menu[hidden]{display:none}
+.detail-cal-item{display:flex;align-items:center;gap:10px;width:100%;border:none;background:transparent;border-radius:11px;padding:12px 12px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:700;color:#2a2440;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.detail-cal-item:active{background:#ede9fe}
+.detail-cal-item svg{width:20px;height:20px;color:#7c3aed;flex:0 0 20px}
+/* トースト（本文と重なっても読めるよう濃い背景＋折り返し。css/style.cssの.toastを上書き） */
+.toast{position:fixed;left:50%;right:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2000;width:max-content;max-width:min(440px,calc(100vw - 32px));padding:13px 20px;border-radius:16px;background:#3b1470;color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 14px 34px rgba(40,10,90,.45);font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:800;line-height:1.55;text-align:center;white-space:normal;overflow-wrap:break-word;cursor:pointer}
+.toast[hidden]{display:none}
+.toast--info,.toast-info{background:#3b1470;color:#fff;border-color:rgba(255,255,255,.35)}
+.toast--success,.toast-success{background:#14532d;color:#fff;border-color:rgba(255,255,255,.35)}
+.toast--error,.toast-error{background:#7f1d1d;color:#fff;border-color:rgba(255,255,255,.35)}
+/* ブックマーク一覧 */
+.saved-note{margin:0 0 14px;font-size:13.5px;font-weight:700;color:#8a6a58;line-height:1.6}
+.saved-empty{margin:28px 0;text-align:center;font-size:15.5px;font-weight:800;color:#8a6a58;line-height:1.9}
+.saved-list{display:flex;flex-direction:column;gap:10px}
+.saved-row{display:flex;align-items:stretch;gap:8px}
+.saved-main{flex:1;min-width:0;text-align:left;background:#fff;border:1.5px solid #e5d9f5;border-radius:16px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.saved-main:active{background:#f5f0ff}
+.saved-title{display:block;font-size:16px;font-weight:800;line-height:1.45;color:#2a2440}
+.saved-meta{display:block;margin-top:5px;font-size:13.5px;font-weight:700;line-height:1.55;color:#7a6a8a}
+.saved-del{flex:0 0 auto;width:52px;border:1.5px solid #f3c2c2;background:#fff5f5;color:#c74336;border-radius:16px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.saved-del:active{background:#ffe3de}
+/* トップのブックマーク欄（カレンダーの下、保存がある時だけ表示） */
+.saved-top-section{margin:26px 0 6px}
+.saved-top-section[hidden]{display:none}
+.saved-top-heading{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:19px;font-weight:900;color:#3b1470}
+.saved-top-heading svg{width:21px;height:21px;color:#7c3aed;fill:#7c3aed}
+.saved-top-count{font-size:13px;font-weight:900;color:#fff;background:#7c3aed;border-radius:999px;padding:2px 10px}
 </style>
 </head>
 <body>
@@ -197,6 +231,10 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         イベント一覧（画像）
       </button></li>
+      <li><button class="drawer-item" data-action="saved">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        ブックマークしたイベント
+      </button></li>
       <li class="drawer-section-label">益田市近隣のニュース</li>
       <li><button class="drawer-item drawer-item--sub" data-action="news-scroll" data-area="all">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
@@ -218,6 +256,10 @@
       <li><a class="drawer-item" href="../iimono.html">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         石見のいいもの
+      </a></li>
+      <li><a class="drawer-item" href="../guide.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        観光ガイド
       </a></li>
     </ul>
   </nav>
@@ -290,6 +332,16 @@
         </div>
       </section>
 
+      <!-- ブックマークしたイベント（保存がある時だけ表示） -->
+      <section id="section-saved" class="saved-top-section" aria-label="ブックマークしたイベント" hidden>
+        <h2 class="saved-top-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          ブックマークしたイベント
+          <span id="saved-top-count" class="saved-top-count"></span>
+        </h2>
+        <div id="saved-top-list" class="saved-list"></div>
+      </section>
+
       <!-- イベント一覧（横スクロールカード） -->
       <section id="section-events" class="latest-section" aria-label="近日のイベント">
         <div class="latest-heading">
@@ -328,7 +380,7 @@
 
       <!-- ===== 観光ガイド ===== -->
       <section class="guide-section" id="guide-card" aria-label="観光ガイド">
-        <a class="guide-card" href="../preview-guide/guide.html">
+        <a class="guide-card" href="../guide.html">
           <span class="guide-card-body">
             <span class="guide-card-en">GUIDE</span>
             <span class="guide-card-title">観光ガイド</span>
@@ -395,8 +447,10 @@
           <h2 class="pf-h2-next pf-dot-green">特集・ガイド</h2>
           <ul>
             <li><a class="pf-link pf-link-hot" href="../onsen.html">温泉まとめ</a></li>
+            <li><a class="pf-link" href="../guide.html">観光ガイド</a></li>
             <li><a class="pf-link" href="../iimono.html">石見のいいもの</a></li>
             <li><a class="pf-link" href="../article/kosodate-support.html">子育て支援センターまとめ</a></li>
+            <li><button type="button" class="pf-link js-saved-open">ブックマークしたイベント</button></li>
           </ul>
         </div>
         <div class="pf-col">
@@ -507,6 +561,20 @@
         <span class="day-scroll-hint-arrow">↓</span>
         <span>スクロールして確認</span>
       </div>
+    </div>
+  </div>
+
+  <!-- ブックマーク一覧（詳細モーダルより前に置き、詳細が上に重なる） -->
+  <div id="saved-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-overlay" id="saved-modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="saved-modal-title" class="modal-title">ブックマークしたイベント</h2>
+        <button class="modal-close" id="saved-modal-close" aria-label="閉じる">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="saved-body" class="modal-body"></div>
     </div>
   </div>
 
@@ -713,7 +781,7 @@
 <div class="pl-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path id="pl-wave-path" d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#e85d4f"/></svg></div>
 </div>
 <div class="pl-grid" id="pl-grid"></div>
-<p class="pl-hint" id="pl-hint">下へスイスイ流すと1枚ずつ大きく表示されます。押すと詳しく開きます</p>
+<p class="pl-hint" id="pl-hint">気になるフライヤーを押すと詳しく開きます</p>
 </div>
 <div class="pl-fixed-sheet" id="pl-fixed-sheet" hidden role="dialog" aria-label="絞り込み">
 <button type="button" class="pl-sheet-close" id="pl-sheet-close" aria-label="絞り込みを閉じる">×</button>
@@ -742,7 +810,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/config.js?v=24"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="../js/app.js?v=56"></script>
+  <script src="../js/app.js?v=58"></script>
   <script src="../js/admin.js?v=25"></script>
 
   <script>
@@ -837,7 +905,7 @@
   </script>
 
   <script>
-  // フッタープレビュー: 日付・エリアの絞り込みへ遷移（既存の laneCond 仕組みを利用）
+  // フッター: 日付・エリアの絞り込みへ遷移（既存の laneCond 仕組みを利用）
   (function () {
     function fmt(d) {
       var m = String(d.getMonth() + 1).padStart(2, '0');
@@ -893,7 +961,7 @@
   </script>
 
 <script>
-// 一覧プレビュー: 1枚ずつ主役になる縦スナップ（重なりなし・左右交互の斜め入り）
+// 一覧プレビュー: 2列グリッド（フライヤーが一瞬で見渡せる形・拡大アニメーションなし）
 (function () {
 var TOWNS = [
 { k: '益田', label: '益田市', color: '#4a9e4d'},
@@ -907,8 +975,6 @@ var state = { mode: 'today', date: null, town: 'all', reserve: false, evs: []};
 var listEl = document.getElementById('pl-list');
 if (!listEl) return;
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-var emphasisFrame = 0;
-var slotTops = null; // スロット位置のキャッシュ（スクロール中の再計測を無くして滑らかにする）
 
 function fmt(d) {
 return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1057,7 +1123,7 @@ document.getElementById('pl-city-sub').textContent = sel? sel.label + 'だけ表
 }
 function cardHtml(ev, i) {
 var t = townLabel(ev), img = imgOf(ev), free = isFree(ev);
-return '<div class="pl-slot"><button type="button" class="pl-card" data-pl-idx="' + i + '" data-pl-side="' + (i % 2 === 0 ? 'left' : 'right') + '" aria-label="' + escHtml(ev.title) + '">' +
+return '<button type="button" class="pl-card" data-pl-idx="' + i + '" style="animation-delay:' + Math.min(i * 30, 300) + 'ms" aria-label="' + escHtml(ev.title) + '">' +
 '<span class="pl-ph">' +
 (img? '<img src="' + escHtml(img) + '" alt="" loading="lazy">': '<span class="pl-ph-none">写真なし</span>') +
 (free? '<span class="pl-free-badge"><span>無料</span></span>': '') +
@@ -1068,9 +1134,8 @@ return '<div class="pl-slot"><button type="button" class="pl-card" data-pl-idx="
 '<span class="pl-card-meta">' + escHtml(timeOf(ev)) +
 (free? '<span class="pl-free-pill">無料</span>': '') +
 (needsReserve(ev)? '<span class="pl-reserve-pill">要予約</span>': '') +
-"<span class=\"pl-num\">" + (i + 1) + ' / ' + state.evs.length + '</span>' +
 '</span>' +
-'</span></button></div>';
+'</span></button>';
 }
 function render() {
 state.evs = filteredEvs();
@@ -1105,78 +1170,6 @@ if (ev && typeof openDetailModal === 'function') openDetailModal(ev.id);
 });
 }
 document.getElementById('pl-hint').hidden = state.evs.length === 0;
-slotTops = null;
-scheduleScrollEmphasis();
-}
-
-function updateScrollEmphasis() {
-emphasisFrame = 0;
-var grid = document.getElementById('pl-grid');
-var cards = grid ? grid.querySelectorAll('.pl-card') : [];
-if (!cards.length) return;
-if (reduceMotion && reduceMotion.matches) {
-cards.forEach(function (card) {
-card.style.transform = '';
-card.style.filter = '';
-card.style.opacity = '';
-card.classList.remove('pl-card-focus');
-});
-return;
-}
-// 1枚ずつ主役になる連続スクロール。スナップの引っかかりは無くし、
-// スクロール位置だけで主役を決める。カードは通常フローに並び、重なりは作らない。
-// 主役の位置（スロット上端が画面上部に来るスクロール位置）の前後では
-// 大きいまま滞留し、そこから1.2枚分ほどかけてゆっくり次の主役へ移る。
-// 左右交互の斜め（左の番は左下から右下へ寄る動き、右の番は右下から左下へ）で
-// 中央へ寄りながら等倍まで拡大し、離れると少し小さく薄くなる。
-// スロット位置はキャッシュし、画面近くのカードだけを transform / opacity で動かす
-// （filter は再描画が重いので使わない）。
-if (!slotTops || slotTops.length !== cards.length) {
-if (listEl.hidden) return;
-var gridTop = grid.offsetTop;
-slotTops = [];
-cards.forEach(function (card) {
-var slot = card.parentElement;
-slotTops.push({ top: gridTop + slot.offsetTop, h: slot.offsetHeight || 1 });
-});
-}
-var st = listEl.scrollTop;
-cards.forEach(function (card, i) {
-var info = slotTops[i];
-var ideal = info.top - 14;
-var rel = (st - ideal) / info.h;
-// 画面から遠いカードは最小状態に置いて触らない
-if (rel < -2.2 || rel > 2.2) {
-if (card.dataset.plRest !== '1') {
-card.dataset.plRest = '1';
-var d0 = card.dataset.plSide === 'left' ? 1 : -1;
-card.style.transform = 'translate3d(' + (-d0 * 34) + 'px,20px,0) scale(0.94)';
-card.style.opacity = '0.68';
-card.style.filter = '';
-card.classList.remove('pl-card-focus');
-}
-return;
-}
-card.dataset.plRest = '';
-var dist = Math.abs(rel);
-// 滞留: dist<=0.18 は最大のまま。そこから dist=1.25 までなめらかに弱まる
-var t = Math.min(1, Math.max(0, (dist - 0.18) / 1.07));
-var ease = t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
-var p = 1 - ease;
-var dir = card.dataset.plSide === 'left' ? 1 : -1;
-var off = 1 - p;
-var moveX = -dir * 34 * off;
-var moveY = 20 * off;
-var scale = 0.94 + 0.06 * p;
-card.style.transform = 'translate3d(' + moveX.toFixed(1) + 'px,' + moveY.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
-card.style.opacity = (0.68 + 0.32 * p).toFixed(2);
-card.style.filter = '';
-card.classList.toggle('pl-card-focus', p > 0.75);
-});
-}
-function scheduleScrollEmphasis() {
-if (emphasisFrame) return;
-emphasisFrame = requestAnimationFrame(updateScrollEmphasis);
 }
 
 function openList(mode, dateStr, town) {
@@ -1192,7 +1185,6 @@ render();
 listEl.hidden = false;
 listEl.scrollTop = 0;
 document.body.classList.add('modal-open');
-scheduleScrollEmphasis();
 }
 function closeList() {
 listEl.hidden = true;
@@ -1242,9 +1234,6 @@ render();
 document.getElementById('pl-tab-today').addEventListener('click', function () { state.mode = 'today'; render();});
 document.getElementById('pl-tab-tomorrow').addEventListener('click', function () { state.mode = 'tomorrow'; render();});
 document.getElementById('pl-tab-weekend').addEventListener('click', function () { state.mode = 'weekend'; render();});
-listEl.addEventListener('scroll', scheduleScrollEmphasis, { passive: true });
-window.addEventListener('resize', function () { slotTops = null; scheduleScrollEmphasis(); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { slotTops = null; scheduleScrollEmphasis(); });
 document.addEventListener('keydown', function (e) {
 if (e.key!== 'Escape') return;
 var detail = document.getElementById('detail-modal');
