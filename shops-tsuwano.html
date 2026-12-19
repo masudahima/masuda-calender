@@ -78,6 +78,16 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .sheet-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:16px;color:var(--purple-dark)}
 .sheet-close{background:#faf6ff;border:1.5px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:900;color:#554e70;cursor:pointer}
 @media(max-width:420px){.shop-grid{gap:9px}.shop-desc{font-size:12px}.fixed-bar button,.fixed-bar a{padding:10px 12px;font-size:13px}}
+
+.like-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.like-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13px;color:#b04a6e;background:#fff5f8;border:1.5px solid #f3c3d4;border-radius:999px;padding:6px 13px;cursor:pointer;line-height:1}
+.like-btn svg{width:16px;height:16px;flex:none}
+.like-btn .heart-path{fill:none;stroke:#e75480;stroke-width:2}
+.like-btn.liked{background:#e75480;border-color:#e75480;color:#fff;cursor:default}
+.like-btn.liked .heart-path{fill:#fff;stroke:#fff}
+.like-btn:disabled{opacity:.65}
+.like-count{font-size:13px;font-weight:900}
+.sort-note{font-size:11px;color:#a39bb8;margin:-6px 2px 10px}
 </style>
 </head>
 <body>
@@ -99,6 +109,9 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 <div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>43件</span></button><button class="chip" data-tag="個室あり">個室あり<span>1件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>1件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>2件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>1件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>23件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>14件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>5件</span></button><button class="chip" data-tag="お弁当注文可">お弁当注文可<span>1件</span></button><button class="chip" data-tag="モーニングあり">モーニングあり<span>2件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>5件</span></button><button class="chip" data-tag="ペット可">ペット可<span>2件</span></button></div>
 <p class="filter-label">ジャンルで探す</p>
 <div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて</button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>8件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>5件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>12件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>4件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>7件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>4件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>3件</span></button></div>
+<p class="filter-label">並び替え</p>
+<div class="chip-row" id="sort-row"><button class="chip chip-s active" data-sort="default">おすすめ順</button><button class="chip chip-s" data-sort="popular">人気順（いいね多い順）</button></div>
+<p class="sort-note">気に入ったお店のハートを押してね。1つのお店につき1回だけ押せます。</p>
 </section>
 <p class="result-line"><b id="result-count">43</b> 件のお店</p>
 <div class="shop-grid" id="shop-grid">
@@ -469,6 +482,108 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeSheet();});
   document.getElementById('fb-top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   apply();
+})();
+</script>
+
+<script src="js/config.js?v=24"></script>
+<script>
+(function(){
+  var PREFIX='tsuwano:';
+  var LS_KEY='tsuwano-shop-likes-v1';
+  var grid=document.getElementById('shop-grid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.shop-card'));
+  var emptyEl=document.getElementById('empty-note');
+  var counts={};
+  var liked={};
+  try{JSON.parse(localStorage.getItem(LS_KEY)||'[]').forEach(function(k){liked[k]=true;});}catch(e){}
+  function saveLiked(){try{localStorage.setItem(LS_KEY,JSON.stringify(Object.keys(liked)));}catch(e){}}
+  function keyOf(card){
+    var name=card.querySelector('.shop-name').textContent.trim();
+    return PREFIX+name;
+  }
+  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-path" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
+  cards.forEach(function(card,i){
+    card.dataset.order=i;
+    var key=keyOf(card);
+    card.dataset.shopKey=key;
+    var row=document.createElement('div');
+    row.className='like-row';
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='like-btn';
+    btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-label','いいね');
+    btn.innerHTML=HEART+'<span>いいね</span><span class="like-count">0</span>';
+    row.appendChild(btn);
+    card.querySelector('.shop-body').appendChild(row);
+    card._likeBtn=btn;
+    card._likeCount=btn.querySelector('.like-count');
+    if(liked[key])markLiked(card);
+    btn.addEventListener('click',function(){onLike(card);});
+  });
+  function markLiked(card){
+    card._likeBtn.classList.add('liked');
+    card._likeBtn.setAttribute('aria-pressed','true');
+    card._likeBtn.setAttribute('aria-label','いいね済み');
+  }
+  function renderCount(card){
+    card._likeCount.textContent=counts[card.dataset.shopKey]||0;
+  }
+  function apiHeaders(){
+    return {'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+  }
+  function loadCounts(){
+    if(typeof SUPABASE_URL==='undefined'||typeof SUPABASE_ANON_KEY==='undefined')return;
+    fetch(SUPABASE_URL+'/rest/v1/shop_likes?select=shop_key,likes&shop_key=like.'+encodeURIComponent(PREFIX)+'*',{headers:apiHeaders()})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(rows){
+        rows.forEach(function(row){counts[row.shop_key]=row.likes;});
+        cards.forEach(renderCount);
+        if(currentSort==='popular')sortCards();
+      })
+      .catch(function(){/* テーブル未作成・通信失敗時は0件表示のまま */});
+  }
+  function onLike(card){
+    var key=card.dataset.shopKey;
+    if(liked[key]||card._sending)return;
+    card._sending=true;
+    card._likeBtn.disabled=true;
+    liked[key]=true;
+    saveLiked();
+    markLiked(card);
+    counts[key]=(counts[key]||0)+1;
+    renderCount(card);
+    if(typeof SUPABASE_URL==='undefined'||typeof SUPABASE_ANON_KEY==='undefined'){card._sending=false;card._likeBtn.disabled=false;return;}
+    fetch(SUPABASE_URL+'/rest/v1/rpc/increment_shop_like',{
+      method:'POST',headers:apiHeaders(),body:JSON.stringify({p_shop_key:key})
+    }).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(v){
+        if(typeof v==='number'){counts[key]=v;renderCount(card);}
+      })
+      .catch(function(){/* 保存できなくても押した状態は端末に残す */})
+      .then(function(){card._sending=false;card._likeBtn.disabled=false;});
+  }
+  var currentSort='default';
+  function sortCards(){
+    var sorted=cards.slice();
+    if(currentSort==='popular'){
+      sorted.sort(function(a,b){
+        var d=(counts[b.dataset.shopKey]||0)-(counts[a.dataset.shopKey]||0);
+        return d!==0?d:(a.dataset.order-b.dataset.order);
+      });
+    }else{
+      sorted.sort(function(a,b){return a.dataset.order-b.dataset.order;});
+    }
+    sorted.forEach(function(c){grid.insertBefore(c,emptyEl);});
+  }
+  document.getElementById('sort-row').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-sort]');
+    if(!b)return;
+    currentSort=b.dataset.sort;
+    document.querySelectorAll('[data-sort]').forEach(function(x){x.classList.toggle('active',x===b);});
+    sortCards();
+  });
+  loadCounts();
 })();
 </script>
 </body>
