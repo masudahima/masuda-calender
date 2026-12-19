@@ -110,6 +110,60 @@ button{font-family:inherit;cursor:pointer}
 .day-tabs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
 .day-tabs-wave{height:9px;line-height:0}
 .day-tabs-wave svg{display:block;width:100%;height:9px}
+
+/* ===== フォント整え（2026-12-19）: 階層・濃淡・数字揃え ===== */
+body{font-weight:500;color:#241b3a;line-height:1.65;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;line-break:strict;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3,.btns button,.areas button,.day-tabs button,.back-btn{text-wrap:balance}
+p,.note,.empty,.card h3{text-wrap:pretty}
+
+/* トップ: ヘッダー */
+.site-title{font-size:16.5px;letter-spacing:.02em}
+.site-title-sub{font-size:11px;font-weight:700;color:#5f6b7a;letter-spacing:.05em;margin-top:1px}
+
+/* トップ: ヒーロー */
+.hero-logo{font-size:28px;letter-spacing:.05em}
+.hero-logo small{font-size:11px;font-weight:700;letter-spacing:.24em;margin-top:3px}
+.hero-sub{font-size:15px;font-weight:900;letter-spacing:.03em}
+
+/* トップ: カレンダー */
+.calendar-nav h2{font-size:20px;letter-spacing:.02em;line-height:1.4}
+.calendar-hint{font-size:12px;font-weight:700;color:#6b7280;letter-spacing:.02em}
+.calendar-weekdays span{font-size:12px;font-weight:900;letter-spacing:.08em}
+.day-number{font-size:14px;font-weight:800}
+.calendar-cell.today .day-number{font-weight:900}
+.day-count-pill{font-size:11px;font-weight:900;letter-spacing:.01em}
+.day-count-pill .num{font-size:13px}
+.day-count-pill .unit{font-size:10px;font-weight:800}
+.note{font-size:12px;font-weight:500;color:#5f4b8b;line-height:1.8;letter-spacing:0}
+
+/* 一覧: 戻る・検索・ボタン */
+.back-btn{font-size:14px;letter-spacing:.02em}
+.search input{font-size:15px;font-weight:700;letter-spacing:.02em}
+.search input::placeholder{color:#8b7bb8;font-weight:500}
+.btns button{font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:.03em;line-height:1.4}
+.btns small{font-size:17px;line-height:1.2}
+.areas button{font-size:12.5px;font-weight:800;letter-spacing:.02em}
+
+/* 一覧: 見出し・件数・探す基準 */
+.head h2{font-size:20px;letter-spacing:.02em;line-height:1.4}
+.head p{font-size:13px;font-weight:800;color:#6d5f8f;letter-spacing:.02em;margin-top:2px}
+.crit small{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#8b7bb8}
+.crit b{font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;letter-spacing:.02em}
+
+/* 一覧: 波形タブ */
+.day-tabs button b{font-size:16.5px;letter-spacing:.04em}
+.day-tabs button span{font-size:12px;font-weight:800;letter-spacing:.02em;opacity:.85}
+.day-tabs button.on span{opacity:.92}
+
+/* 一覧: カード */
+.place{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:3px 8px;line-height:1.4}
+.card h3{font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.01em;color:#2e1f52;min-height:39px}
+.meta{font-size:12px;font-weight:700;color:#6d5f8f;letter-spacing:.01em}
+.meta .f{font-size:11px}
+.free{font-family:'Zen Maru Gothic',sans-serif;letter-spacing:.04em}
+.empty{font-size:13.5px;font-weight:700;line-height:1.8;color:#6d5f8f}
 </style>
 </head>
 <body>
@@ -145,7 +199,7 @@ button{font-family:inherit;cursor:pointer}
         <div class="calendar-weekdays"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div>
         <div id="calGrid" class="calendar-grid"></div>
       </div>
-      <p class="note">試作プレビューです。トップは今の益田サイト風、カレンダーの日付に件数が出て、押すと一覧画面に切り替わります。データは現在の益田・浜田・津和野・萩分です。</p>
+      <p class="note">試作プレビューです。トップは今の益田サイト風、カレンダーの日付に件数が出て、押すと一覧画面に<span style="display:inline-block;white-space:nowrap">切り替わります。</span>データは現在の益田・浜田・津和野・萩分です。</p>
     </section>
   </main>
 </div>
