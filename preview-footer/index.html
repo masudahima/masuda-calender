@@ -84,7 +84,7 @@
 
 <style>
 /* ===== 一覧プレビュー（山陰版一覧の形・2列＋スクロールで左右交互に拡大） ===== */
-.pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#493126}
+.pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#493126;scroll-snap-type:y proximity}
 .pl-list[hidden]{display:none}
 .pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 60px}
 .pl-back{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #493126;border-radius:999px;padding:10px 20px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126;box-shadow:3px 3px 0 #bfe3f5;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -130,7 +130,7 @@
 .pl-tabs-wave{height:9px;line-height:0}
 .pl-tabs-wave svg{display:block;width:100%;height:9px}
 .pl-grid{display:flex;flex-direction:column;gap:22px;margin-top:24px;padding:8px 2px 18px}
-.pl-row{display:flex;gap:12px;height:min(60vh,560px);min-height:470px}
+.pl-row{display:flex;gap:12px;height:min(56vh,540px);min-height:450px;scroll-snap-align:center}
 .pl-card{position:relative;z-index:1;flex:0 0 calc(50% - 6px);min-width:0;height:100%;background:#fff;border:1px solid #f3d2bd;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(232,93,79,.08);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;transition:box-shadow .25s ease,border-color .25s ease}
 .pl-card.pl-card-focus{border-color:#e85d4f;box-shadow:0 18px 38px rgba(151,62,45,.28)}
 .pl-card.pl-card-small .pl-card-body{padding:7px 6px 9px}
@@ -144,7 +144,7 @@
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
 .pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;background:#69ad3f;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.85);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 2px 6px rgba(71,122,43,.32);animation:pl-kurukuru 14s linear infinite}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;transition:none}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
 .pl-card-body{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1}
 .pl-chip{align-self:flex-start;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
 .pl-card-title{margin:7px 0 0;font-size:14.5px;font-weight:800;line-height:1.5;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
@@ -1062,29 +1062,49 @@ if (reduceMotion && reduceMotion.matches) {
 rows.forEach(function (row) {
 row.querySelectorAll('.pl-card').forEach(function (card) {
 card.style.flexBasis = '';
+card.style.filter = '';
+card.style.opacity = '';
 card.classList.remove('pl-card-focus', 'pl-card-small');
 });
 });
 return;
 }
 var viewportH = listEl.clientHeight || window.innerHeight || 1;
+// 拡大が完了する位置: 行の中心が画面の46%（中央やや上）に来た時。
+// その前後 ±0.20行分は最大78%のまま保つ（滞留区間 約200px）。
+// 切り替わりは 0.20〜0.58行分の短い区間（約185px）で済ませ、
+// 中途半端な比率で動き続ける状態を減らす。隣の行とは同時に最大にならない。
+var focusY = viewportH * 0.46;
 rows.forEach(function (row) {
 var rect = row.getBoundingClientRect();
-// 下から入ってくる段階で拡大が進み、上へ抜ける段階で戻る。開いた直後の1行目も大きく見える
-var enter = Math.min(1, Math.max(0, (viewportH * 1.02 - rect.top) / (viewportH * 0.5)));
-var exit = Math.min(1, Math.max(0, (rect.bottom - viewportH * 0.16) / (viewportH * 0.5)));
-var raw = Math.min(enter, exit);
+var pitch = rect.height + 22; // 行の高さ＋行間
+var center = rect.top + rect.height / 2;
+var d = Math.abs(center - focusY) / pitch; // 焦点からの距離（行単位）
+var raw = Math.min(1, Math.max(0, (0.58 - d) / 0.38));
 var p = raw * raw * (3 - 2 * raw);
 var rowIdx = Number(row.dataset.plRow || 0);
+// 開いた直後は1行目の左を確定で大きく見せ、少しスクロールしたら通常の計算へなじませる
+if (rowIdx === 0 && listEl.scrollTop < 220) {
+var intro = 1 - listEl.scrollTop / 220;
+p = Math.max(p, intro);
+}
 var focusSide = rowIdx % 2 === 0 ? 'left' : 'right';
 var big = 50 + 28 * p;   // 注目側は最大78%
 var small = 50 - 28 * p; // 反対側は最小22%
 row.querySelectorAll('.pl-card').forEach(function (card) {
 var isFocus = card.dataset.plSide === focusSide;
-var pct = row.children.length === 1 ? 78 : (isFocus ? big : small);
+var pct = row.children.length === 1 ? 50 + 28 * p : (isFocus ? big : small);
 card.style.flexBasis = 'calc(' + pct.toFixed(2) + '% - 6px)';
-card.classList.toggle('pl-card-focus', isFocus && p > 0.45);
-card.classList.toggle('pl-card-small', !isFocus && p > 0.45);
+// 小さい側は薄く・彩度を落として、大きい側に視線が集まるようにする
+if (isFocus) {
+card.style.filter = '';
+card.style.opacity = '';
+} else {
+card.style.filter = 'saturate(' + (1 - 0.45 * p).toFixed(2) + ')';
+card.style.opacity = (1 - 0.22 * p).toFixed(2);
+}
+card.classList.toggle('pl-card-focus', isFocus && p > 0.7);
+card.classList.toggle('pl-card-small', !isFocus && p > 0.7);
 });
 });
 }
