@@ -49,7 +49,17 @@
 .iimono-badge{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;font-family:'Zen Maru Gothic',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1;color:#fff;background:#f472b6;padding:7px 10px 8px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;box-shadow:0 2px 0 #db2777;transform:rotate(-2deg)}
 .iimono-badge::before{content:"●";font-size:6px;margin-right:5px;color:#fff7ed}
 .iimono-note{font-size:11.5px;line-height:1.75;letter-spacing:.03em;line-break:strict;text-wrap:balance;color:#8a84a3;margin-top:2px}
-@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-list{scroll-snap-type:none}.pl-slot{height:auto;min-height:0}.pl-card{width:100%;transform:none!important;opacity:1!important;filter:none!important}.pl-ph{min-height:300px}}
+/* ===== 観光ガイドカード（プレビュー） ===== */
+.guide-section{margin:22px 0 6px}
+.guide-card{display:flex;align-items:stretch;background:#fff8ec;border:2px solid #ddd3f5;border-radius:20px;overflow:hidden;text-decoration:none;color:#2a2440;box-shadow:0 3px 0 rgba(124,58,237,.14)}
+.guide-card-body{flex:1;padding:16px 6px 16px 18px;display:flex;flex-direction:column;justify-content:center}
+.guide-card-en{font-family:'Inter','Noto Sans JP',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:#0284c7}
+.guide-card-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:22px;font-weight:900;color:#5b21b6;line-height:1.35;margin:2px 0 4px}
+.guide-card-text{font-size:13px;line-height:1.65;color:#554e70}
+.guide-card-more{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;color:#7c3aed;margin-top:10px}
+.guide-card-art{flex:0 0 118px;display:flex}
+.guide-card-art svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-list{scroll-snap-type:none}.pl-slot{height:auto;min-height:0}.pl-card{width:100%;transform:none!important;opacity:1!important;filter:none!important}.pl-ph{min-height:300px}}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-192.png" type="image/png" sizes="192x192">
@@ -138,9 +148,11 @@
 .pl-ph{position:relative;flex:1 1 auto;min-height:0;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pl-ph img{width:100%;height:100%;object-fit:contain;display:block}
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
-.pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;background:#69ad3f;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.85);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 2px 6px rgba(71,122,43,.32);animation:pl-kurukuru 14s linear infinite}
+.pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pl-free-badge::before{content:"";position:absolute;inset:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50.0%2013.0%20Q62.7%202.7%2068.5%2018.0%20Q84.6%2015.4%2082.0%2031.5%20Q97.3%2037.3%2087.0%2050.0%20Q97.3%2062.7%2082.0%2068.5%20Q84.6%2084.6%2068.5%2082.0%20Q62.7%2097.3%2050.0%2087.0%20Q37.3%2097.3%2031.5%2082.0%20Q15.4%2084.6%2018.0%2068.5%20Q2.7%2062.7%2013.0%2050.0%20Q2.7%2037.3%2018.0%2031.5%20Q15.4%2015.4%2031.5%2018.0%20Q37.3%202.7%2050.0%2013.0%20Z%27%20fill%3D%27%2369ad3f%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2733%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke-width%3D%272.5%27%20stroke-dasharray%3D%275%204%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(71,122,43,.35));animation:pl-kurukuru 14s linear infinite}
+.pl-free-badge>span{position:relative}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transform:none!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;height:100%!important;transform:none!important;transition:none;filter:none!important;opacity:1!important}.pl-list{scroll-snap-type:none}}
 .pl-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .pl-chip{align-self:flex-start;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;letter-spacing:.03em}
 .pl-card-title{margin:9px 0 0;font-size:18px;font-weight:800;line-height:1.45;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:52px}
@@ -310,6 +322,20 @@
         <div id="news-tsuwano-list"   class="news-grid sub-tab-panel" hidden></div>
         <div id="news-shintenpo-list" class="news-grid sub-tab-panel" hidden></div>
       </section>
+
+      <!-- ===== 観光ガイド ===== -->
+      <section class="guide-section" id="guide-card" aria-label="観光ガイド">
+        <a class="guide-card" href="../preview-guide/guide.html">
+          <span class="guide-card-body">
+            <span class="guide-card-en">GUIDE</span>
+            <span class="guide-card-title">観光ガイド</span>
+            <span class="guide-card-text">名所・温泉・まち歩き。益田・津和野・浜田・萩・吉賀・江津の見どころを写真付きで。</span>
+            <span class="guide-card-more">ガイドを見る →</span>
+          </span>
+          <span class="guide-card-art" aria-hidden="true"><svg viewBox="0 0 118 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="118" height="150" fill="#dff2fc"/><circle cx="88" cy="30" r="14" fill="#f6c945"/><path d="M0 96 L34 52 L58 82 L78 58 L118 100 L118 150 L0 150 Z" fill="#79b94a"/><path d="M0 116 Q20 106 40 116 T80 116 T118 116 L118 150 L0 150 Z" fill="#55aee0"/><path d="M0 132 Q20 124 40 132 T80 132 T118 132 L118 150 L0 150 Z" fill="#7c3aed" opacity=".55"/></svg></span>
+        </a>
+      </section>
+      <!-- ===== 観光ガイドここまで ===== -->
 
       <!-- 石見のいいもの 横流れ -->
       <section class="iimono-section" aria-label="石見のいいもの">
@@ -1029,7 +1055,7 @@ var t = townLabel(ev), img = imgOf(ev), free = isFree(ev);
 return '<div class="pl-slot"><button type="button" class="pl-card" data-pl-idx="' + i + '" data-pl-side="' + (i % 2 === 0 ? 'left' : 'right') + '" aria-label="' + escHtml(ev.title) + '">' +
 '<span class="pl-ph">' +
 (img? '<img src="' + escHtml(img) + '" alt="" loading="lazy">': '<span class="pl-ph-none">写真なし</span>') +
-(free? '<span class="pl-free-badge">無料</span>': '') +
+(free? '<span class="pl-free-badge"><span>無料</span></span>': '') +
 '</span>' +
 '<span class="pl-card-body">' +
 '<span class="pl-chip" style="background:' + t.color + '">' + escHtml(t.label) + '</span>' +
