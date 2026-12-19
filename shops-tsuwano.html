@@ -22,87 +22,113 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a2440;--purple:#7c3aed;--purple-dark:#5b21b6;--cream:#fff8ec;--peach:#f3d2bd;--line:#ddd3f5}
+:root{--ink:#33302c;--sub:#6f6a63;--faint:#a39c92;--accent:#2e4a62;--accent-soft:#e8eef3;--paper:#fdfcfa;--line:#e4ded4;--rose:#c2516f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fffdf8;color:var(--ink);font-size:14.5px;line-height:1.7;padding-bottom:110px}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
-.shops-header{background:linear-gradient(180deg,#efe7ff,#faf6ff);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.shops-header-inner{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.shops-back{font-size:20px;font-weight:900;color:var(--purple-dark);text-decoration:none;line-height:1;padding:8px 6px}
-.shops-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;color:var(--purple-dark)}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.7;padding-bottom:104px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
+.shops-header{background:rgba(253,252,250,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.shops-header-inner{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.shops-back{font-size:18px;font-weight:500;color:var(--sub);text-decoration:none;line-height:1;padding:8px 6px}
+.shops-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:16.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
 .shops-header-spacer{width:32px}
-.breadcrumb{font-size:13px;color:#8a84a3;margin:16px 2px 10px}
-.breadcrumb a{color:var(--purple);font-weight:700}
-.hero{background:var(--cream);border:1.5px solid var(--peach);border-radius:18px;padding:14px 14px 0;text-align:center;overflow:hidden}
-.hero-icon{display:block;margin:0 auto 2px}
-.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:900;line-height:1.3;color:var(--purple-dark)}
-.hero p{margin-top:3px;color:#554e70;line-height:1.5;font-size:13.5px}
-.hero-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;justify-content:center}
-.hero-wave{display:block;width:calc(100% + 28px);margin:10px -14px 0}
-.hero-links a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:900;font-size:12.5px;color:var(--purple);text-decoration:none}
-.filter-box{background:#fff;border:1.5px solid var(--peach);border-radius:20px;padding:14px 14px 10px;margin:16px 0 6px}
-.filter-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:14px;color:var(--purple-dark);margin:4px 2px 8px}
-.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.chip{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13.5px;color:#554e70;background:#faf6ff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
-.chip span{font-size:11px;color:#a39bb8;margin-left:5px}
-.chip.active{background:var(--purple);border-color:var(--purple);color:#fff}
-.chip.active span{color:#e9e2ff}
-.result-line{font-size:13px;color:#8a84a3;margin:12px 2px 2px}
-.result-line b{color:var(--purple-dark);font-size:16px}
-.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}
-.shop-card{border:1.5px solid #f0e2d4;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 3px 0 rgba(124,58,237,.08)}
+.breadcrumb{font-size:12px;color:var(--faint);margin:14px 0 4px}
+.breadcrumb a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line)}
+.hero{padding:10px 0 16px;border-bottom:1px solid var(--line)}
+.hero-icon{display:block;margin:0 0 4px -2px}
+.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:25px;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+.hero p{margin-top:2px;color:var(--sub);line-height:1.5;font-size:13px}
+.hero-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.hero-wave{display:none}
+.hero-links a{font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #b7c8d6;padding-bottom:1px}
+.filter-box{margin:4px 0 6px}
+.filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin:18px 0 8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.chip{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+.chip span{font-size:11px;color:var(--faint);margin-left:5px}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active span{color:#d9d2f0}
+.result-line{font-size:13px;color:var(--sub);margin:20px 0 2px}
+.result-line b{color:var(--ink);font-size:16px;font-weight:700}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:10px}
+.shop-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .shop-card[hidden]{display:none}
-.shop-photo{display:block;position:relative;aspect-ratio:4/3;background:#efe7ff}
+.shop-photo{display:block;position:relative;aspect-ratio:4/3;background:#f3f0ea}
 .shop-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.shop-photo-none{display:flex;align-items:center;justify-content:center;background:var(--cream)}
-.shop-area{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:var(--purple-dark);font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;box-shadow:0 1px 4px rgba(42,36,64,.2)}
+.shop-photo-none{display:flex;align-items:center;justify-content:center;background:#f7f4ee}
+.shop-area{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--sub);font-size:11px;font-weight:500;border-radius:3px;padding:2px 7px}
 .shop-body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
-.shop-genre{font-size:11px;font-weight:900;color:#e75480}
-.shop-name{font-family:'Zen Maru Gothic',sans-serif;font-size:15.5px;font-weight:900;line-height:1.4;margin:2px 0 4px}
-.shop-desc{font-size:12.5px;line-height:1.65;color:#554e70;flex:1}
-.shop-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tag{font-size:11px;font-weight:900;color:var(--purple-dark);background:#efe7ff;border-radius:999px;padding:3px 9px}
-.shop-src{font-size:10px;color:#a39bb8;margin-top:8px;line-height:1.5}
-.shop-link{margin-top:6px;font-size:12.5px;font-weight:900;color:var(--purple);text-decoration:none}
-.empty-note{grid-column:1/-1;text-align:center;color:#8a84a3;padding:36px 10px;font-weight:700}
-.footer-note{font-size:11.5px;color:#8a84a3;margin-top:26px;line-height:1.8}
-.footer-back{display:inline-block;margin-top:18px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:var(--purple);text-decoration:none}
-.fixed-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:4px;background:rgba(255,255,255,.96);border:1.5px solid var(--peach);border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(42,36,64,.18);max-width:calc(100vw - 24px)}
-.fixed-bar button,.fixed-bar a{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13.5px;color:#554e70;background:none;border:none;border-radius:999px;padding:10px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.fixed-bar .fb-filter{background:#efe7ff;color:var(--purple-dark)}
-.fixed-bar .fb-filter.on{background:var(--purple);color:#fff}
-.filter-sheet{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + env(safe-area-inset-bottom));z-index:61;width:min(430px,calc(100vw - 24px));background:#fff;border:1.5px solid var(--peach);border-radius:22px;padding:16px 16px 8px;box-shadow:0 14px 36px rgba(42,36,64,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.shop-genre{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--faint)}
+.shop-name{font-family:'Zen Maru Gothic',sans-serif;font-size:15.5px;font-weight:700;line-height:1.45;margin:1px 0 4px}
+.shop-desc{font-size:12.5px;line-height:1.7;color:var(--sub);flex:1}
+.shop-tags{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:9px}
+.tag{font-size:11px;font-weight:500;color:var(--accent)}
+.tag::before{content:"#";color:#b7abd8;margin-right:1px}
+.shop-src{font-size:10px;color:var(--faint);margin-top:8px;line-height:1.5}
+.shop-link{margin-top:6px;font-size:12px;line-height:1.5;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #b7c8d6;align-self:flex-start;padding-bottom:1px}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--sub);padding:36px 10px}
+.footer-note{font-size:11.5px;color:var(--faint);margin-top:26px;line-height:1.8}
+.footer-back{display:inline-block;margin-top:18px;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #b7c8d6;padding-bottom:1px}
+.fixed-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 4px 16px rgba(51,48,44,.10);max-width:calc(100vw - 24px)}
+.fixed-bar button,.fixed-bar a{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13.5px;color:var(--sub);background:none;border:none;border-radius:7px;padding:9px 15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fixed-bar .fb-filter{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fixed-bar .fb-filter.on{background:var(--accent);color:#fff}
+.filter-sheet{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + env(safe-area-inset-bottom));z-index:61;width:min(430px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 8px;box-shadow:0 10px 30px rgba(51,48,44,.14);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .filter-sheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.sheet-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:16px;color:var(--purple-dark)}
-.sheet-close{background:#faf6ff;border:1.5px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:900;color:#554e70;cursor:pointer}
-@media(max-width:420px){.shop-grid{gap:9px}.shop-desc{font-size:12px}.fixed-bar button,.fixed-bar a{padding:10px 12px;font-size:13px}}
-
-.like-row{display:flex;align-items:center;gap:8px;margin-top:10px}
-.like-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13px;color:#b04a6e;background:#fff5f8;border:1.5px solid #f3c3d4;border-radius:999px;padding:6px 13px;cursor:pointer;line-height:1}
-.like-btn svg{width:16px;height:16px;flex:none}
-.like-btn .heart-path{fill:none;stroke:#e75480;stroke-width:2}
-.like-btn.liked{background:#e75480;border-color:#e75480;color:#fff;cursor:default}
+.sheet-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:var(--ink)}
+.sheet-close{background:none;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;font-size:15px;color:var(--sub);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){.shop-grid{gap:12px 9px}.shop-desc{font-size:12px}.fixed-bar button,.fixed-bar a{padding:9px 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.filter-sheet{transition:none}}
+.like-row{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #efe9df}
+.like-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:12.5px;color:var(--rose);background:#fff;border:1px solid #e8c9d2;border-radius:6px;padding:5px 11px;cursor:pointer;line-height:1}
+.like-btn svg{width:15px;height:15px;flex:none}
+.like-btn .heart-path{fill:none;stroke:var(--rose);stroke-width:2}
+.like-btn.liked{background:var(--rose);border-color:var(--rose);color:#fff;cursor:default}
 .like-btn.liked .heart-path{fill:#fff;stroke:#fff}
 .like-btn:disabled{opacity:.65}
-.like-count{font-size:13px;font-weight:900}
-.sort-note{font-size:11px;color:#a39bb8;margin:-6px 2px 10px}
+.like-count{font-size:12.5px;font-weight:500;color:var(--sub)}
+.sort-note{font-size:11px;color:var(--faint);margin:6px 0 4px;line-height:1.6}
+.shop-hours{font-size:11.5px;color:var(--sub);margin-top:7px;line-height:1.6}
+.shop-hours .unknown{color:var(--faint)}
+.day-note{font-size:11px;color:var(--faint);margin:6px 0 4px;line-height:1.6}
 
-.shop-hours{font-size:11.5px;color:#554e70;margin-top:7px;line-height:1.55}
-.shop-hours .unknown{color:#a39bb8}
-.day-note{font-size:11px;color:#a39bb8;margin:-6px 2px 10px;line-height:1.6}
+/* あとひとおし: 町内メモ帳の人の気配 */
+.hero{position:relative}
+.hero-icon{transform:rotate(-2deg)}
+.hero h1{display:inline-block;position:relative}
+.hero h1::after{content:"お店\Aメモ";white-space:pre;position:absolute;left:calc(100% + 18px);top:-8px;width:50px;height:50px;display:grid;place-items:center;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.06em;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #b7c8d6;transform:rotate(8deg);opacity:.78}
+.hero-links a{border-bottom-style:dashed}
+.filter-label{display:flex;align-items:center;gap:9px}
+.filter-label::before{content:"";width:7px;height:7px;flex:none;background:var(--accent);transform:rotate(45deg);opacity:.75}
+.filter-label::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.chip{border-radius:4px;box-shadow:1px 1px 0 #efe9df}
+.chip.active{transform:rotate(-.6deg);box-shadow:1px 2px 0 #d9d2f0}
+.result-line{border-top:1px dashed var(--line);padding-top:14px}
+.shop-card{border-radius:3px;background:#fffefa}
+.shop-photo{margin:7px 7px 0;border-radius:2px}
+.shop-card:nth-child(odd) .shop-photo{transform:rotate(-.35deg)}
+.shop-card:nth-child(even) .shop-photo{transform:rotate(.35deg)}
+.shop-photo::before{content:"";position:absolute;z-index:2;top:0;left:50%;width:46px;height:13px;background:rgba(233,221,194,.78);border-left:1px dashed rgba(160,145,110,.45);border-right:1px dashed rgba(160,145,110,.45);transform:translate(-50%,-45%) rotate(-2deg)}
+.shop-area{border:1px solid var(--line);transform:rotate(-2deg)}
+.shop-name{width:fit-content;max-width:100%;padding:0 2px;box-shadow:inset 0 -7px 0 var(--accent-soft)}
+.like-btn{border-style:dashed;background:#fffdf8;transform:rotate(-1deg)}
+.like-btn.liked{transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--rose)}
+.fixed-bar{border-radius:6px;box-shadow:0 3px 10px rgba(51,48,44,.08)}
+.footer-note{border-top:1px dashed var(--line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.hero-icon,.chip.active,.shop-card .shop-photo,.like-btn,.like-btn.liked{transform:none}}
 </style>
 </head>
 <body>
 <header class="shops-header"><div class="shops-header-inner">
 <a class="shops-back" href="index.html" aria-label="トップに戻る">←</a>
-<p class="shops-header-title">◎ 津和野のお店</p><span class="shops-header-spacer"></span>
+<p class="shops-header-title">津和野のお店</p><span class="shops-header-spacer"></span>
 </div></header>
 <main class="wrap">
 <p class="breadcrumb"><a href="index.html">ホーム</a> ／ 津和野のお店</p>
 <section class="hero">
-<svg class="hero-icon" width="54" height="38" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg>
+<svg class="hero-icon" width="54" height="38" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#2e4a62" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#2e4a62" stroke-width="3.5" stroke-linecap="round"/></svg>
 <h1>津和野のお店</h1>
 <p>津和野の飲食店・カフェ 43件</p>
 <div class="hero-links"><a href="guide.html">観光ガイド</a><a href="onsen.html">温泉まとめ</a><a href="shops.html">益田のお店</a></div>
@@ -464,7 +490,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 <p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://www.pref.shimane.lg.jp/life/syoku/anzen/eisei/eigyoukyokashisetu.data/R6_05all_06masuda.pdf" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
 <article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="ランチあり" data-genre="和食・海鮮">
-<a class="shop-photo shop-photo-none" href="https://tsuwano.ai/p/campaign" target="_blank" rel="noopener" aria-label="食堂 わた屋 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
+<a class="shop-photo shop-photo-none" href="https://tsuwano.ai/p/campaign" target="_blank" rel="noopener" aria-label="食堂 わた屋 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#2e4a62" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#2e4a62" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">食堂</p><h3 class="shop-name">食堂 わた屋</h3>
 <p class="shop-desc">城下町の一角で昼食が楽しめる小さな食堂です。</p>
 <p class="shop-hours"><span class="unknown">定休日未確認</span></p>
@@ -496,7 +522,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 </div>
 <nav class="fixed-bar" aria-label="固定バー">
 <button type="button" id="fb-top">↑ トップへ</button>
-<button type="button" class="fb-filter" id="fb-filter" aria-expanded="false">◎ 絞り込む</button>
+<button type="button" class="fb-filter" id="fb-filter" aria-expanded="false">絞り込む</button>
 <a href="index.html">‹ カレンダー</a>
 </nav>
 <script>
@@ -628,7 +654,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
     btn.className='like-btn';
     btn.setAttribute('aria-pressed','false');
     btn.setAttribute('aria-label','いいね');
-    btn.innerHTML=HEART+'<span>いいね</span><span class="like-count">0</span>';
+    btn.innerHTML=HEART+'<span>いいね</span><span class="like-count" hidden></span>';
     row.appendChild(btn);
     card.querySelector('.shop-body').appendChild(row);
     card._likeBtn=btn;
@@ -642,7 +668,9 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
     card._likeBtn.setAttribute('aria-label','いいね済み');
   }
   function renderCount(card){
-    card._likeCount.textContent=counts[card.dataset.shopKey]||0;
+    var n=counts[card.dataset.shopKey]||0;
+    card._likeCount.textContent=n>0?n:'';
+    card._likeCount.hidden=!(n>0);
   }
   function apiHeaders(){
     return {'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
@@ -656,7 +684,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
         cards.forEach(renderCount);
         if(currentSort==='popular')sortCards();
       })
-      .catch(function(){/* テーブル未作成・通信失敗時は0件表示のまま */});
+      .catch(function(){/* テーブル未作成・通信失敗時は数字なしのまま */});
   }
   function onLike(card){
     var key=card.dataset.shopKey;
