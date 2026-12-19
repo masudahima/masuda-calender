@@ -83,9 +83,9 @@
 </style>
 
 <style>
-/* ===== 一覧プレビュー（山陰版一覧の形・2列＋拡大スライド） ===== */
-.pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#493126}
-.pl-list[hidden],.pl-zoom[hidden]{display:none}
+/* ===== 一覧プレビュー（山陰版一覧の形・2列＋スクロールで左右交互に拡大） ===== */
+.pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#493126}
+.pl-list[hidden]{display:none}
 .pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 60px}
 .pl-back{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #493126;border-radius:999px;padding:10px 20px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126;box-shadow:3px 3px 0 #bfe3f5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pl-back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #bfe3f5}
@@ -120,24 +120,31 @@
 .pl-tab{background:#fff;border:1.5px solid #f0b9a4;border-bottom:none;border-radius:16px 16px 0 0;color:#9a563f;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 4px 6px}
 .pl-tab b{display:block;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:900;line-height:1.3}
 .pl-tab span{display:block;font-weight:800;opacity:.85}
-.pl-tab-today{flex:3;padding:16px 4px 12px}
-.pl-tab-today b{font-size:28px;letter-spacing:.08em}
-.pl-tab-today span{font-size:15px}
-.pl-tab-small{flex:1}
-.pl-tab-small b{font-size:13.5px}
-.pl-tab-small span{font-size:10.5px}
+.pl-tab-today{flex:4;padding:18px 4px 14px}
+.pl-tab-today b{font-size:32px;letter-spacing:.1em}
+.pl-tab-today span{font-size:16px}
+.pl-tab-small{flex:1;padding:8px 2px 6px}
+.pl-tab-small b{font-size:12.5px;white-space:nowrap}
+.pl-tab-small span{font-size:10px;white-space:nowrap}
 .pl-tab.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
 .pl-tabs-wave{height:9px;line-height:0}
 .pl-tabs-wave svg{display:block;width:100%;height:9px}
-.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.pl-card{background:#fff;border:1px solid #f3d2bd;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(232,93,79,.08);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit}
-.pl-card:active{transform:scale(.985)}
-.pl-ph{position:relative;aspect-ratio:3/3.3;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pl-grid{display:flex;flex-direction:column;gap:22px;margin-top:24px;padding:8px 2px 18px}
+.pl-row{display:flex;gap:12px;height:min(60vh,560px);min-height:470px}
+.pl-card{position:relative;z-index:1;flex:0 0 calc(50% - 6px);min-width:0;height:100%;background:#fff;border:1px solid #f3d2bd;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(232,93,79,.08);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;transition:box-shadow .25s ease,border-color .25s ease}
+.pl-card.pl-card-focus{border-color:#e85d4f;box-shadow:0 18px 38px rgba(151,62,45,.28)}
+.pl-card.pl-card-small .pl-card-body{padding:7px 6px 9px}
+.pl-card.pl-card-small .pl-chip{font-size:10px;padding:2px 6px;white-space:nowrap}
+.pl-card.pl-card-small .pl-card-title{font-size:11px;min-height:0}
+.pl-card.pl-card-small .pl-card-meta{font-size:10.5px}
+.pl-card.pl-card-small .pl-free-badge{width:30px;height:30px;font-size:9.5px}
+.pl-card:active{filter:brightness(.97)}
+.pl-ph{position:relative;flex:1 1 auto;min-height:0;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pl-ph img{width:100%;height:100%;object-fit:contain;display:block}
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
 .pl-free-badge{position:absolute;top:6px;left:6px;width:42px;height:42px;background:#69ad3f;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.85);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 2px 6px rgba(71,122,43,.32);animation:pl-kurukuru 14s linear infinite}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}}
+@media (prefers-reduced-motion:reduce){.pl-free-badge{animation:none}.pl-card{flex-basis:calc(50% - 6px)!important;transition:none}}
 .pl-card-body{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1}
 .pl-chip{align-self:flex-start;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
 .pl-card-title{margin:7px 0 0;font-size:14.5px;font-weight:800;line-height:1.5;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
@@ -146,27 +153,6 @@
 .pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 9px}
 .pl-empty{margin:36px 0;text-align:center;font-size:15px;font-weight:700;color:#8a6a58;line-height:1.8}
 .pl-hint{margin:18px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#a08b7a}
-/* 拡大スライド */
-.pl-zoom{position:fixed;inset:0;z-index:470;background:rgba(59,42,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.pl-zoom-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;pointer-events:none}
-.pl-zoom-count{background:rgba(255,248,236,.94);color:#493126;font-weight:900;font-size:14px;border-radius:999px;padding:7px 16px;font-variant-numeric:tabular-nums}
-.pl-zoom-close{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:none;background:#fff8ec;color:#493126;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
-.pl-zoom-scroll{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.pl-zoom-scroll::-webkit-scrollbar{display:none}
-.pl-slide{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:72px 14px 44px;box-sizing:border-box}
-.pl-slide-card{width:min(94vw,430px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pl-slide-ph{position:relative;background:#e8f4fb;display:flex;align-items:center;justify-content:center;max-height:46dvh;overflow:hidden}
-.pl-slide-ph img{width:100%;max-height:46dvh;object-fit:contain;display:block}
-.pl-slide-ph .pl-ph-none{padding:56px 0}
-.pl-slide-ph .pl-free-badge{width:52px;height:52px;font-size:14px;top:10px;left:10px}
-.pl-slide-body{padding:16px 18px 18px}
-.pl-slide-title{margin:9px 0 0;font-size:20px;font-weight:900;line-height:1.45;color:#493126}
-.pl-slide-place{margin:8px 0 0;font-size:14px;font-weight:700;color:#765849;line-height:1.6}
-.pl-slide-meta{margin:8px 0 0;font-size:15px;font-weight:800;color:#c74336;font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pl-slide-desc{margin:10px 0 0;font-size:13.5px;line-height:1.75;color:#5d4a3d;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pl-slide-btn{display:block;width:100%;margin-top:16px;background:#e85d4f;color:#fff;border:none;border-radius:999px;padding:15px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:17px;font-weight:900;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 0 #c74336;-webkit-tap-highlight-color:transparent}
-.pl-slide-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c74336}
-.pl-zoom-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:12.5px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.5);pointer-events:none}
 </style>
 </head>
 <body>
@@ -691,18 +677,8 @@
 <div class="pl-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path id="pl-wave-path" d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#e85d4f"/></svg></div>
 </div>
 <div class="pl-grid" id="pl-grid"></div>
-<p class="pl-hint" id="pl-hint">カードを軽くタップすると、大きく表示されます</p>
+<p class="pl-hint" id="pl-hint">スクロールすると左右交互に大きく表示されます。押すと詳しく開きます</p>
 </div>
-</div>
-
-<!-- 拡大スライド（縦スワイプ） -->
-<div id="pl-zoom" class="pl-zoom" hidden role="dialog" aria-modal="true" aria-label="イベント拡大表示">
-<div class="pl-zoom-top">
-<span class="pl-zoom-count" id="pl-zoom-count"></span>
-<button type="button" class="pl-zoom-close" id="pl-zoom-close" aria-label="一覧に戻る">×</button>
-</div>
-<div class="pl-zoom-scroll" id="pl-zoom-scroll"></div>
-<p class="pl-zoom-hint">上下にスワイプで前後のイベントへ</p>
 </div>
 
  <!-- ライトボックス -->
@@ -870,7 +846,7 @@
   </script>
 
 <script>
-// 一覧プレビュー: 山陰版一覧の形（2列カード＋タップで拡大スライド）
+// 一覧プレビュー: 山陰版一覧の形（2列カード＋スクロールで左右交互に拡大）
 (function () {
 var TOWNS = [
 { k: '益田', label: '益田市', color: '#4a9e4d'},
@@ -882,9 +858,9 @@ var TOWNS = [
 ];
 var state = { mode: 'today', date: null, town: 'all', reserve: false, evs: []};
 var listEl = document.getElementById('pl-list');
-var zoomEl = document.getElementById('pl-zoom');
-var zoomScroll = document.getElementById('pl-zoom-scroll');
-if (!listEl ||!zoomEl) return;
+if (!listEl) return;
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+var emphasisFrame = 0;
 
 function fmt(d) {
 return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1028,7 +1004,7 @@ document.getElementById('pl-city-sub').textContent = sel? sel.label + 'だけ表
 }
 function cardHtml(ev, i) {
 var t = townLabel(ev), img = imgOf(ev), free = isFree(ev);
-return '<button type="button" class="pl-card" data-pl-idx="' + i + '" aria-label="' + escHtml(ev.title) + '">' +
+return '<button type="button" class="pl-card" data-pl-idx="' + i + '" data-pl-row="' + Math.floor(i / 2) + '" data-pl-side="' + (i % 2 === 0 ? 'left' : 'right') + '" aria-label="' + escHtml(ev.title) + '">' +
 '<span class="pl-ph">' +
 (img? '<img src="' + escHtml(img) + '" alt="" loading="lazy">': '<span class="pl-ph-none">写真なし</span>') +
 (free? '<span class="pl-free-badge">無料</span>': '') +
@@ -1060,59 +1036,62 @@ renderTabs();
 renderCityChips();
 var grid = document.getElementById('pl-grid');
 if (state.evs.length === 0) {
-grid.innerHTML = '<p class="pl-empty" style="grid-column:1/-1">この条件のイベントはありません。<br>市町村や予約の絞り込みを外してみてください。</p>';
+grid.innerHTML = '<p class="pl-empty">この条件のイベントはありません。<br>市町村や予約の絞り込みを外してみてください。</p>';
 } else {
-grid.innerHTML = state.evs.map(cardHtml).join('');
+var rowsHtml = '';
+for (var ri = 0; ri < state.evs.length; ri += 2) {
+rowsHtml += '<div class="pl-row" data-pl-row="' + (ri / 2) + '">' + cardHtml(state.evs[ri], ri) + (state.evs[ri + 1] ? cardHtml(state.evs[ri + 1], ri + 1) : '') + '</div>';
+}
+grid.innerHTML = rowsHtml;
 grid.querySelectorAll('.pl-card').forEach(function (el) {
-el.addEventListener('click', function () { openZoom(Number(el.dataset.plIdx));});
-});
-}
-document.getElementById('pl-hint').hidden = state.evs.length === 0;
-}
-
-function slideHtml(ev, i) {
-var t = townLabel(ev), img = imgOf(ev), free = isFree(ev);
-var desc = String(ev.comment || '').replace(/\s+/g, ' ').trim();
-return '<div class="pl-slide" data-pl-slide="' + i + '">' +
-'<article class="pl-slide-card" data-pl-detail="' + i + '">' +
-'<div class="pl-slide-ph">' +
-(img? '<img src="' + escHtml(img) + '" alt="">': '<span class="pl-ph-none">写真なし</span>') +
-(free? '<span class="pl-free-badge">無料</span>': '') +
-'</div>' +
-'<div class="pl-slide-body">' +
-'<span class="pl-chip" style="background:' + t.color + '">' + escHtml(t.label) + '</span>' +
-'<h3 class="pl-slide-title">' + escHtml(ev.title) + '</h3>' +
-(ev.place? '<p class="pl-slide-place">' + escHtml(ev.place) + '</p>': '') +
-'<p class="pl-slide-meta">' + escHtml(timeOf(ev)) +
-(free? '<span class="pl-free-pill">無料</span>': '') +
-(needsReserve(ev)? '<span class="pl-reserve-pill">要予約</span>': '') +
-'</p>' +
-(desc? '<p class="pl-slide-desc">' + escHtml(desc) + '</p>': '') +
-'<button type="button" class="pl-slide-btn" data-pl-detail-btn="' + i + '">詳しく見る</button>' +
-'</div>' +
-'</article></div>';
-}
-function updateZoomCount() {
-var h = zoomScroll.clientHeight || 1;
-var idx = Math.min(state.evs.length - 1, Math.max(0, Math.round(zoomScroll.scrollTop / h)));
-document.getElementById('pl-zoom-count').textContent = (idx + 1) + ' / ' + state.evs.length;
-}
-function openZoom(idx) {
-if (!state.evs.length) return;
-zoomScroll.innerHTML = state.evs.map(slideHtml).join('');
-zoomScroll.querySelectorAll('[data-pl-detail]').forEach(function (el) {
 el.addEventListener('click', function () {
-var ev = state.evs[Number(el.dataset.plDetail)];
+var ev = state.evs[Number(el.dataset.plIdx)];
 if (ev && typeof openDetailModal === 'function') openDetailModal(ev.id);
 });
 });
-zoomEl.hidden = false;
-requestAnimationFrame(function () {
-zoomScroll.scrollTop = idx * zoomScroll.clientHeight;
-updateZoomCount();
+}
+document.getElementById('pl-hint').hidden = state.evs.length === 0;
+scheduleScrollEmphasis();
+}
+
+function updateScrollEmphasis() {
+emphasisFrame = 0;
+var rows = listEl.querySelectorAll('.pl-row');
+if (!rows.length) return;
+if (reduceMotion && reduceMotion.matches) {
+rows.forEach(function (row) {
+row.querySelectorAll('.pl-card').forEach(function (card) {
+card.style.flexBasis = '';
+card.classList.remove('pl-card-focus', 'pl-card-small');
+});
+});
+return;
+}
+var viewportH = listEl.clientHeight || window.innerHeight || 1;
+rows.forEach(function (row) {
+var rect = row.getBoundingClientRect();
+// 下から入ってくる段階で拡大が進み、上へ抜ける段階で戻る。開いた直後の1行目も大きく見える
+var enter = Math.min(1, Math.max(0, (viewportH * 1.02 - rect.top) / (viewportH * 0.5)));
+var exit = Math.min(1, Math.max(0, (rect.bottom - viewportH * 0.16) / (viewportH * 0.5)));
+var raw = Math.min(enter, exit);
+var p = raw * raw * (3 - 2 * raw);
+var rowIdx = Number(row.dataset.plRow || 0);
+var focusSide = rowIdx % 2 === 0 ? 'left' : 'right';
+var big = 50 + 28 * p;   // 注目側は最大78%
+var small = 50 - 28 * p; // 反対側は最小22%
+row.querySelectorAll('.pl-card').forEach(function (card) {
+var isFocus = card.dataset.plSide === focusSide;
+var pct = row.children.length === 1 ? 78 : (isFocus ? big : small);
+card.style.flexBasis = 'calc(' + pct.toFixed(2) + '% - 6px)';
+card.classList.toggle('pl-card-focus', isFocus && p > 0.45);
+card.classList.toggle('pl-card-small', !isFocus && p > 0.45);
+});
 });
 }
-function closeZoom() { zoomEl.hidden = true; zoomScroll.innerHTML = '';}
+function scheduleScrollEmphasis() {
+if (emphasisFrame) return;
+emphasisFrame = requestAnimationFrame(updateScrollEmphasis);
+}
 
 function openList(mode, dateStr, town) {
 state.mode = mode || 'today';
@@ -1125,9 +1104,9 @@ render();
 listEl.hidden = false;
 listEl.scrollTop = 0;
 document.body.classList.add('modal-open');
+scheduleScrollEmphasis();
 }
 function closeList() {
-closeZoom();
 listEl.hidden = true;
 if (typeof syncModalOpen === 'function') syncModalOpen();
 else document.body.classList.remove('modal-open');
@@ -1147,14 +1126,13 @@ render();
 document.getElementById('pl-tab-today').addEventListener('click', function () { state.mode = 'today'; render();});
 document.getElementById('pl-tab-tomorrow').addEventListener('click', function () { state.mode = 'tomorrow'; render();});
 document.getElementById('pl-tab-weekend').addEventListener('click', function () { state.mode = 'weekend'; render();});
-document.getElementById('pl-zoom-close').addEventListener('click', closeZoom);
-zoomScroll.addEventListener('scroll', function () { requestAnimationFrame(updateZoomCount);}, { passive: true});
+listEl.addEventListener('scroll', scheduleScrollEmphasis, { passive: true });
+window.addEventListener('resize', scheduleScrollEmphasis);
 document.addEventListener('keydown', function (e) {
 if (e.key!== 'Escape') return;
 var detail = document.getElementById('detail-modal');
 if (detail &&!detail.hidden) return; // 詳細モーダル側の処理に任せる
-if (!zoomEl.hidden) closeZoom();
-else if (!listEl.hidden) closeList();
+if (!listEl.hidden) closeList();
 });
 
 // カレンダーの日付タップを新しい一覧へ差し替え
