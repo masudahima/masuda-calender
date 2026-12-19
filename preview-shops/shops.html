@@ -91,6 +91,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .shop-hours{font-size:11.5px;color:var(--sub);margin-top:7px;line-height:1.6}
 .shop-hours .unknown{color:var(--faint)}
 .day-note{font-size:11px;color:var(--faint);margin:6px 0 4px;line-height:1.6}
+
+/* あとひとおし: 町内メモ帳の人の気配 */
+.hero{position:relative}
+.hero-icon{transform:rotate(-2deg)}
+.hero h1{display:inline-block;position:relative}
+.hero h1::after{content:"お店\Aメモ";white-space:pre;position:absolute;left:calc(100% + 18px);top:-8px;width:50px;height:50px;display:grid;place-items:center;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.06em;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #cfc6e8;transform:rotate(8deg);opacity:.78}
+.hero-links a{border-bottom-style:dashed}
+.filter-label{display:flex;align-items:center;gap:9px}
+.filter-label::before{content:"";width:7px;height:7px;flex:none;background:var(--accent);transform:rotate(45deg);opacity:.75}
+.filter-label::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.chip{border-radius:4px;box-shadow:1px 1px 0 #efe9df}
+.chip.active{transform:rotate(-.6deg);box-shadow:1px 2px 0 #d9d2f0}
+.result-line{border-top:1px dashed var(--line);padding-top:14px}
+.shop-card{border-radius:3px;background:#fffefa}
+.shop-photo{margin:7px 7px 0;border-radius:2px}
+.shop-card:nth-child(odd) .shop-photo{transform:rotate(-.35deg)}
+.shop-card:nth-child(even) .shop-photo{transform:rotate(.35deg)}
+.shop-photo::before{content:"";position:absolute;z-index:2;top:0;left:50%;width:46px;height:13px;background:rgba(233,221,194,.78);border-left:1px dashed rgba(160,145,110,.45);border-right:1px dashed rgba(160,145,110,.45);transform:translate(-50%,-45%) rotate(-2deg)}
+.shop-area{border:1px solid var(--line);transform:rotate(-2deg)}
+.shop-name{width:fit-content;max-width:100%;padding:0 2px;box-shadow:inset 0 -7px 0 var(--accent-soft)}
+.like-btn{border-style:dashed;background:#fffdf8;transform:rotate(-1deg)}
+.like-btn.liked{transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--rose)}
+.fixed-bar{border-radius:6px;box-shadow:0 3px 10px rgba(51,48,44,.08)}
+.footer-note{border-top:1px dashed var(--line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.hero-icon,.chip.active,.shop-card .shop-photo,.like-btn,.like-btn.liked{transform:none}}
 </style>
 </head>
 <body>
