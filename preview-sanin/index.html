@@ -39,31 +39,37 @@ button{font-family:inherit;cursor:pointer}
 .hero-sub{margin-top:12px;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:700;color:#1e4257}
 @media (prefers-reduced-motion:reduce){.hero-sparkle{animation:none}}
 
-/* ===== カレンダー: 紺枠カード＋クリームピル見出し＋件数ピル ===== */
-.calendar-section{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;padding:4px 0 26px}
-.calendar-nav{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding-top:6px}
-.calendar-nav h2{position:relative;flex:1;text-align:center;font-weight:900;color:#1e4257;font-size:19px;background:#fffaf0;border:2px solid #1e4257;border-radius:999px;box-shadow:3px 3px 0 #b7e0c6;padding:5px 30px}
+/* ===== カレンダー: 本番 masuda-event.com と同じ見た目（2026-12-19 実測で合わせた） ===== */
+.calendar-section{font-family:'Zen Maru Gothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;padding:4px 0 26px}
+.calendar-nav{display:flex;align-items:center;gap:8px;margin:0 4px 2px;padding-top:4px}
+.calendar-nav h2{position:relative;flex:1;text-align:center;font-weight:900;color:#1e4257;font-size:19px;line-height:1.6;background:#fffaf0;border:2px solid #1e4257;border-radius:999px;box-shadow:3px 3px 0 #b7e0c6;padding:5px 30px}
 .calendar-nav h2::before,.calendar-nav h2::after{content:'';position:absolute;top:50%;width:13px;height:13px;transform:translateY(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9 Z' fill='%23ffcf3f'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat}
 .calendar-nav h2::before{left:11px}.calendar-nav h2::after{right:11px}
 .calendar-nav h2 .num{font-size:1.22em}.calendar-nav h2 .unit{font-size:.7em}
-.nav-btn{width:42px;height:42px;border-radius:50%;border:2px solid #1e4257;color:#1e4257;background:#fff;box-shadow:2px 2px 0 #b7e0c6;font-size:18px;font-weight:900;flex:0 0 auto}
-.calendar-hint{font-size:12px;color:#9ca3af;margin-bottom:8px;text-align:center;line-height:1.7}
-.calendar-wrapper{border:2px solid #1e4257;border-radius:16px;overflow:hidden;box-shadow:3px 3px 0 #b7e0c6}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:2px solid #1e4257;color:#1e4257;background:#fff;box-shadow:2px 2px 0 #b7e0c6;flex:0 0 auto;transition:transform 90ms ease,background-color 150ms ease,box-shadow 150ms ease}
+.nav-btn:active{transform:scale(.95)}
+.calendar-hint{font-size:12px;font-weight:400;color:#9ca3af;margin-bottom:6px;text-align:center;line-height:1.7}
+.calendar-wrapper{margin:0 4px;border:2px solid #1e4257;border-radius:20px;overflow:hidden;box-shadow:7px 7px 0 #b7e0c6;background:#fff}
 .calendar-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:#c6ebd4;border-bottom:2px solid #1e4257}
-.calendar-weekdays span{text-align:center;padding:7px 0;font-size:11.5px;font-weight:700;color:#3d5a4a;letter-spacing:.06em}
+.calendar-weekdays span{text-align:center;padding:8px 0;font-size:11px;font-weight:600;color:#6b7280;letter-spacing:.06em}
 .calendar-weekdays .sun{color:#ef4444}.calendar-weekdays .sat{color:#2563eb}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#f0f0f0}
-.calendar-cell{background:#fff;min-height:56px;padding:3px;border:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;-webkit-tap-highlight-color:transparent}
-.calendar-cell.empty{background:#f8f9fa;cursor:default;outline:none}
-.calendar-cell:not(.empty):active{background:#f5f1ff}
-.day-number{font-size:13.5px;font-weight:700;line-height:1;width:23px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#1a1a2e}
-.calendar-cell.today .day-number{background:#7c3aed;color:#fff;font-weight:900}
+.calendar-cell{background:#fff;min-height:54px;padding:3px;border:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;-webkit-tap-highlight-color:transparent;transition:transform 120ms ease,box-shadow 150ms ease,background-color 150ms ease}
+.calendar-cell:hover{background:#f0faf4}
+.calendar-cell:focus-visible{outline:2px solid #2d6a4f;outline-offset:-2px}
+.calendar-cell:not(.empty):active{transform:scale(.97);background:#f8f9fa}
+.calendar-cell.empty{background:#f8f9fa;cursor:default;outline:none;border:none;border-radius:0;padding:3px;min-height:54px}
+.calendar-cell.empty:hover{background:#f8f9fa}
+.day-number{font-size:13px;font-weight:500;line-height:1;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#1a1a2e;flex-shrink:0}
+.calendar-cell.today .day-number{background:#2d6a4f;color:#fff;font-weight:700}
 .calendar-cell.sun .day-number{color:#ef4444}
 .calendar-cell.sat .day-number{color:#2563eb}
-.calendar-cell.today.sun .day-number,.calendar-cell.today.sat .day-number{color:#fff}
-.day-count-wrap{display:flex;justify-content:center;margin-top:3px}
-.day-count-pill{display:inline-block;background:#a9e6c6;color:#1b4332;font-size:11px;font-weight:800;line-height:1.45;letter-spacing:.02em;padding:0 6px;border-radius:999px;white-space:nowrap}
-.day-count-pill .num{font-size:12.5px}.day-count-pill .unit{font-size:9.5px}
+.calendar-cell.holiday .day-number{color:#ef4444}
+.calendar-cell.today.sun .day-number,.calendar-cell.today.sat .day-number,.calendar-cell.today.holiday .day-number{color:#fff}
+.day-count-wrap{display:flex;justify-content:center;margin-top:3px;padding:0 2px}
+.day-count-pill{display:inline-block;background:#a9e6c6;color:#1b4332;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:.03em;padding:0 6px;border-radius:999px;white-space:nowrap}
+.day-count-pill .num{font-size:13px}.day-count-pill .unit{font-size:9.5px}
+@media (prefers-reduced-motion:reduce){.nav-btn,.calendar-cell{transition:none}}
 .note{font-size:11.5px;color:#7a6a9e;background:#faf7ff;border:1px solid #e3d8f7;border-radius:14px;padding:9px 12px;margin:16px 0 4px;line-height:1.65;font-family:'Noto Sans JP',sans-serif}
 
 /* ===== 一覧画面（日付タップ後） ===== */
@@ -127,15 +133,7 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .hero-logo small{font-size:11px;font-weight:700;letter-spacing:.24em;margin-top:3px}
 .hero-sub{font-size:15px;font-weight:900;letter-spacing:.03em}
 
-/* トップ: カレンダー */
-.calendar-nav h2{font-size:20px;letter-spacing:.02em;line-height:1.4}
-.calendar-hint{font-size:12px;font-weight:700;color:#6b7280;letter-spacing:.02em}
-.calendar-weekdays span{font-size:12px;font-weight:900;letter-spacing:.08em}
-.day-number{font-size:14px;font-weight:800}
-.calendar-cell.today .day-number{font-weight:900}
-.day-count-pill{font-size:11px;font-weight:900;letter-spacing:.01em}
-.day-count-pill .num{font-size:13px}
-.day-count-pill .unit{font-size:10px;font-weight:800}
+/* トップ: カレンダーの文字は本番に合わせたので上書きしない */
 .note{font-size:12px;font-weight:500;color:#5f4b8b;line-height:1.8;letter-spacing:0}
 
 /* 一覧: 戻る・検索・ボタン */
@@ -354,9 +352,9 @@ p,.note,.empty,.card h3{text-wrap:pretty}
   <main class="wrap">
     <section class="calendar-section" aria-label="月カレンダー">
       <div class="calendar-nav">
-        <button id="prev" class="nav-btn" aria-label="前の月">‹</button>
+        <button id="prev" class="nav-btn" aria-label="前の月"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h2 id="calTitle"></h2>
-        <button id="next" class="nav-btn" aria-label="次の月">›</button>
+        <button id="next" class="nav-btn" aria-label="次の月"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <p class="calendar-hint">日付をタップすると<br>その日のイベントが見られます</p>
       <div class="calendar-wrapper">
@@ -434,6 +432,39 @@ var sel=new Date(today), view=new Date(today.getFullYear(),today.getMonth(),1);
 var area='all', ticket=false, mode='day';
 function weekendDates(){var sat=new Date(today);sat.setDate(sat.getDate()-((today.getDay()+1)%7));var sun=new Date(sat);sun.setDate(sun.getDate()+1);return[sat,sun]}
 function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e}).length}
+/* 祝日の赤表示（本番と同じ判定） */
+var _holCache={};
+function jpHolidays(y){
+ if(_holCache[y])return _holCache[y];
+ var map={},pad=function(n){return String(n).padStart(2,'0')};
+ function add(m,d){map[y+'-'+pad(m)+'-'+pad(d)]=1}
+ function nthMon(m,n){var f=new Date(y,m-1,1).getDay();return 1+((8-f)%7)+(n-1)*7}
+ add(1,1);add(1,nthMon(1,2));add(2,11);add(2,23);
+ add(3,Math.floor(20.8431+0.242194*(y-1980))-Math.floor((y-1980)/4));
+ add(4,29);add(5,3);add(5,4);add(5,5);add(7,nthMon(7,3));add(8,11);
+ add(9,nthMon(9,3));
+ add(9,Math.floor(23.2488+0.242194*(y-1980))-Math.floor((y-1980)/4));
+ add(10,nthMon(10,2));add(11,3);add(11,23);
+ Object.keys(map).forEach(function(ds){
+  var p=ds.split('-').map(Number);
+  if(new Date(p[0],p[1]-1,p[2]).getDay()===0){
+   var t=new Date(p[0],p[1]-1,p[2]);
+   do{t.setDate(t.getDate()+1)}while(map[fmt(t)]);
+   map[fmt(t)]=1;
+  }
+ });
+ for(var m=1;m<=12;m++){
+  var last=new Date(y,m,0).getDate();
+  for(var d=2;d<last;d++){
+   var ds=y+'-'+pad(m)+'-'+pad(d);
+   if(map[ds])continue;
+   var dow=new Date(y,m-1,d).getDay();
+   if(dow===0||dow===6)continue;
+   if(map[y+'-'+pad(m)+'-'+pad(d-1)]&&map[y+'-'+pad(m)+'-'+pad(d+1)])map[ds]=1;
+  }
+ }
+ _holCache[y]=map;return map;
+}
 
 function drawCal(){
  document.getElementById('calTitle').innerHTML='<span class="num">'+view.getFullYear()+'</span><span class="unit">年</span><span class="num">'+(view.getMonth()+1)+'</span><span class="unit">月</span>';
@@ -443,7 +474,7 @@ function drawCal(){
   for(var i=0;i<7;i++,d++){
    if(d<1||d>last.getDate()){html+='<div class="calendar-cell empty"></div>';continue}
    var cur=new Date(view.getFullYear(),view.getMonth(),d), ds=fmt(cur), n=countOn(ds);
-   var cls='calendar-cell'+(i===0?' sun':i===6?' sat':'')+(ds===fmt(today)?' today':'');
+   var cls='calendar-cell'+(i===0?' sun':i===6?' sat':'')+(jpHolidays(cur.getFullYear())[ds]?' holiday':'')+(ds===fmt(today)?' today':'');
    html+='<button class="'+cls+'" data-d="'+ds+'" aria-label="'+(view.getMonth()+1)+'月'+d+'日 '+n+'件">'
      +'<span class="day-number">'+d+'</span>'
      +(n?'<span class="day-count-wrap"><span class="day-count-pill"><span class="num">'+n+'</span><span class="unit">件</span></span></span>':'')
