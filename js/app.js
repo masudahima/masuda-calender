@@ -1250,7 +1250,13 @@ async function openDetailModal(id) {
   const titleEl = document.createElement('h2');
   titleEl.className = 'detail-title';
   titleEl.textContent = ev.title;
-  body.appendChild(titleEl);
+
+  // タイトルの横にアイコン列（カレンダー追加・ブックマーク案内・ブックマーク保存）
+  const titleRow = document.createElement('div');
+  titleRow.className = 'detail-title-row';
+  titleRow.appendChild(titleEl);
+  titleRow.appendChild(buildDetailActions(ev));
+  body.appendChild(titleRow);
 
   // メタ
   const meta = document.createElement('div');
@@ -1359,6 +1365,188 @@ async function openDetailModal(id) {
 
   modal.hidden = false;
   document.body.classList.add('modal-open');
+}
+
+
+// ===================================================================
+//  詳細アイコン（カレンダー追加／ブックマーク）
+// ===================================================================
+const SAVED_KEY = 'masuda-saved-events';
+
+function getSavedEvents() {
+  try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch (e) { return []; }
+}
+function isSavedEvent(id) { return getSavedEvents().includes(id); }
+function setSavedEvent(id, on) {
+  const list = getSavedEvents().filter(x => x !== id);
+  if (on) list.push(id);
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+// 説明文から時刻（開始〜終了）を抜き出す。取れなければ null（終日扱い）
+function extractTimeRange(comment) {
+  if (!comment) return null;
+  const t = String(comment).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  const range = t.match(/(\d{1,2})[:：時](\d{2})?\s*(?:分)?\s*[〜~\-–—]\s*(\d{1,2})[:：時](\d{2})?/);
+  const single = t.match(/(?:開演|開始|スタート)?\s*(\d{1,2})[:：](\d{2})/) || t.match(/(\d{1,2})時(\d{2})?分?\s*(?:開演|開始|スタート|から)/);
+  const m = range || single;
+  if (!m) return null;
+  const sh = +m[1], sm = +(m[2] || 0);
+  if (sh > 23 || sm > 59) return null;
+  let eh = range ? +m[3] : sh + 2;
+  let em = range ? +(m[4] || 0) : sm;
+  if (eh > 24 || em > 59 || eh * 60 + em <= sh * 60 + sm) { eh = sh + 2; em = sm; }
+  if (eh >= 24) { eh = 23; em = 59; }
+  return { sh, sm, eh, em };
+}
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+// JSTの日時をUTC表記（YYYYMMDDTHHMMSSZ）に変換
+function toUtcStamp(dateStr, h, m) {
+  const [y, mo, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d, h - 9, m, 0));
+  return `${dt.getUTCFullYear()}${pad2(dt.getUTCMonth() + 1)}${pad2(dt.getUTCDate())}T${pad2(dt.getUTCHours())}${pad2(dt.getUTCMinutes())}00Z`;
+}
+function toDateStamp(dateStr, addDays = 0) {
+  const [y, mo, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d + addDays));
+  return `${dt.getUTCFullYear()}${pad2(dt.getUTCMonth() + 1)}${pad2(dt.getUTCDate())}`;
+}
+
+// カレンダー登録用の開始・終了（終日 or 時刻付き）を決める
+function calendarRange(ev) {
+  const end = ev.end_date && ev.end_date !== ev.date ? ev.end_date : null;
+  const time = end ? null : extractTimeRange(ev.comment);
+  if (time) {
+    return { allDay: false, start: toUtcStamp(ev.date, time.sh, time.sm), end: toUtcStamp(ev.date, time.eh, time.em) };
+  }
+  return { allDay: true, start: toDateStamp(ev.date), end: toDateStamp(end || ev.date, 1) };
+}
+
+function calendarDetails(ev) {
+  const url = `${location.origin}${location.pathname}?e=${ev.id}`;
+  return [ev.comment || '', ev.link ? `公式: ${ev.link}` : '', url].filter(Boolean).join('\n');
+}
+
+function openGoogleCalendar(ev) {
+  const r = calendarRange(ev);
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: ev.title,
+    dates: `${r.start}/${r.end}`,
+    details: calendarDetails(ev),
+    location: ev.place || '',
+  });
+  window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank', 'noopener');
+}
+
+function downloadIcs(ev) {
+  const r = calendarRange(ev);
+  const escIcs = v => String(v || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//masuda-event.com//event//JA',
+    'BEGIN:VEVENT',
+    `UID:${ev.id}@masuda-event.com`,
+    `DTSTAMP:${toUtcStamp(new Date().toISOString().slice(0, 10), new Date().getHours(), new Date().getMinutes())}`,
+    r.allDay ? `DTSTART;VALUE=DATE:${r.start}` : `DTSTART:${r.start}`,
+    r.allDay ? `DTEND;VALUE=DATE:${r.end}` : `DTEND:${r.end}`,
+    `SUMMARY:${escIcs(ev.title)}`,
+    ev.place ? `LOCATION:${escIcs(ev.place)}` : '',
+    `DESCRIPTION:${escIcs(calendarDetails(ev))}`,
+    'END:VEVENT', 'END:VCALENDAR',
+  ].filter(Boolean);
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${ev.date}-${ev.title.replace(/[\\/:*?"<>|]/g, '')}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="13" x2="12" y2="19"/><line x1="9" y1="16" x2="15" y2="16"/></svg>';
+const ICON_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+const ICON_BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+
+function buildDetailActions(ev) {
+  const wrap = document.createElement('div');
+  wrap.className = 'detail-actions';
+
+  const calBtn = document.createElement('button');
+  calBtn.type = 'button';
+  calBtn.className = 'detail-icon-btn';
+  calBtn.setAttribute('aria-label', 'カレンダーに追加');
+  calBtn.setAttribute('aria-expanded', 'false');
+  calBtn.innerHTML = ICON_CAL;
+
+  const menu = document.createElement('div');
+  menu.className = 'detail-cal-menu';
+  menu.hidden = true;
+  const gItem = document.createElement('button');
+  gItem.type = 'button'; gItem.className = 'detail-cal-item';
+  gItem.innerHTML = ICON_CAL + '<span>Google カレンダー</span>';
+  gItem.addEventListener('click', () => { menu.hidden = true; calBtn.setAttribute('aria-expanded', 'false'); openGoogleCalendar(ev); });
+  const iItem = document.createElement('button');
+  iItem.type = 'button'; iItem.className = 'detail-cal-item';
+  iItem.innerHTML = ICON_CAL + '<span>端末カレンダー（.ics）</span>';
+  iItem.addEventListener('click', () => { menu.hidden = true; calBtn.setAttribute('aria-expanded', 'false'); downloadIcs(ev); });
+  menu.appendChild(gItem);
+  menu.appendChild(iItem);
+
+  calBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+    calBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  });
+  menu.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', () => {
+    if (!menu.hidden && document.body.contains(menu)) {
+      menu.hidden = true;
+      calBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const bellBtn = document.createElement('button');
+  bellBtn.type = 'button';
+  bellBtn.className = 'detail-icon-btn';
+  bellBtn.setAttribute('aria-label', '開催前に思い出す');
+  bellBtn.innerHTML = ICON_BELL;
+
+  const bmBtn = document.createElement('button');
+  bmBtn.type = 'button';
+  bmBtn.className = 'detail-icon-btn';
+  bmBtn.setAttribute('aria-label', 'ブックマーク');
+  bmBtn.innerHTML = ICON_BOOKMARK;
+
+  function refreshSaved() {
+    const on = isSavedEvent(ev.id);
+    bmBtn.classList.toggle('on', on);
+    bmBtn.setAttribute('aria-pressed', String(on));
+    bellBtn.classList.toggle('on', on);
+  }
+  bmBtn.addEventListener('click', () => {
+    const on = !isSavedEvent(ev.id);
+    setSavedEvent(ev.id, on);
+    refreshSaved();
+    showToast(on ? 'ブックマークしました' : 'ブックマークを外しました');
+  });
+  bellBtn.addEventListener('click', () => {
+    if (!isSavedEvent(ev.id)) {
+      setSavedEvent(ev.id, true);
+      refreshSaved();
+      showToast('ブックマークしました。カレンダーに追加すると開催前に思い出せます');
+    } else {
+      showToast('ブックマーク済みです。通知はカレンダーに追加すると設定できます');
+    }
+  });
+  refreshSaved();
+
+  wrap.appendChild(calBtn);
+  wrap.appendChild(bellBtn);
+  wrap.appendChild(bmBtn);
+  wrap.appendChild(menu);
+  return wrap;
 }
 
 function shareEvent(ev) {

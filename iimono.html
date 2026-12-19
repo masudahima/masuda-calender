@@ -29,7 +29,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
 .header-sub{font-family:'Noto Sans JP',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.14em;color:#e0f2fe;margin-top:5px}
 .header-count{position:relative;z-index:1;background:#fff;color:var(--primary-dark);font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.04em;padding:9px 13px;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;white-space:nowrap;box-shadow:0 2px 0 rgba(91,33,182,.35)}
 .content{padding:18px var(--side) 44px;max-width:640px;margin:0 auto}
-.lead{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:15px;font-weight:600;line-height:1.85;letter-spacing:.04em;word-break:auto-phrase;text-wrap:balance;color:var(--primary-dark);text-align:center;padding:0 10px}
+.lead{font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:15px;font-weight:600;line-height:1.85;letter-spacing:.04em;text-wrap:balance;color:var(--primary-dark);text-align:center;padding:0 10px}
 .lead::before,.lead::after{content:"●";font-size:9px;vertical-align:3px;margin:0 8px}
 .lead::before{color:var(--pink)}
 .lead::after{color:var(--turq)}
@@ -52,13 +52,13 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
 .card-body{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-areas:'place place' 'name name' 'note note' 'price buy';column-gap:12px;padding:12px 14px 14px}
 .card-body .buy{grid-area:buy;margin-top:auto;align-self:end}
 .card-top{display:contents}
-.place{grid-area:place;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--fg-2);line-height:1.5;margin-bottom:3px;word-break:auto-phrase}
+.place{grid-area:place;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--fg-2);line-height:1.5;margin-bottom:3px}
 .place::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:6px;vertical-align:0}
 .card:nth-of-type(3n+2) .place::before{background:var(--turq)}
 .card:nth-of-type(3n) .place::before{background:var(--orange)}
 .price{grid-area:price;align-self:center;margin-top:auto;padding-bottom:2px;font-size:16px;font-weight:700;letter-spacing:.01em;font-family:'Inter','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-dark)}
-.name{grid-area:name;font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:16.5px;word-break:auto-phrase;text-wrap:pretty;font-weight:700;line-height:1.55;letter-spacing:.025em;color:var(--primary-dark);text-decoration:underline wavy var(--turq) 1.5px;text-underline-offset:6px}
-.note{grid-area:note;font-size:12.5px;color:var(--fg-2);line-height:1.75;letter-spacing:.02em;margin:6px 0 12px;word-break:auto-phrase;text-wrap:pretty}
+.name{grid-area:name;font-family:'Shippori Mincho B1','Hiragino Mincho ProN',serif;font-size:16.5px;text-wrap:pretty;font-weight:700;line-height:1.55;letter-spacing:.025em;color:var(--primary-dark);text-decoration:underline wavy var(--turq) 1.5px;text-underline-offset:6px}
+.note{grid-area:note;font-size:12.5px;color:var(--fg-2);line-height:1.75;letter-spacing:.02em;margin:6px 0 12px;text-wrap:pretty}
 .buy{display:block;text-align:center;background:var(--primary);color:#fff;border:none;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.06em;padding:10px 0;border-radius:999px;box-shadow:0 3px 0 var(--primary-dark);transition:transform .1s,box-shadow .1s}
 .buy:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-dark)}
 .card.recommended{border-color:#f9a8d4;box-shadow:0 3px 0 rgba(244,114,182,.28)}
@@ -72,6 +72,20 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
 .header-title{font-size:26px;white-space:nowrap}
 .site-footer{max-width:640px;margin:0 auto;padding:0 var(--side) 40px;text-align:center;font-size:13px;color:var(--fg-3);line-height:2}
 .site-footer a{color:var(--primary);text-decoration:none;margin:0 8px}
+.content{padding-bottom:120px}
+.site-footer{padding-bottom:120px}
+.im-fixedbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;width:min(528px,calc(100% - 24px));display:flex;gap:6px;background:rgba(255,255,255,.96);border:1.5px solid var(--border);border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(91,33,182,.22)}
+.im-fixed-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;border-radius:999px;padding:7px 2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--fg);font-family:'Zen Maru Gothic',sans-serif;text-decoration:none}
+.im-fixed-ico{font-size:17px;line-height:1;font-weight:900}
+.im-fixed-label{font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.im-fixed-btn:active{background:var(--primary-light)}
+.im-fixed-btn.on{background:var(--primary);color:#fff}
+.im-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:59;width:min(528px,calc(100% - 24px));background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(91,33,182,.24)}
+.im-sheet[hidden]{display:none}
+.im-sheet h3{margin:0 42px 12px 0;font-family:'Zen Maru Gothic',sans-serif;font-size:16px;font-weight:900;color:var(--primary-dark)}
+.im-sheet-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:999px;background:var(--primary-light);color:var(--primary-dark);font-size:20px;font-weight:900;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.im-sheet-chips{display:flex;flex-wrap:wrap;gap:8px}
+.im-sheet-chips .chip .cnt{font-size:12px;opacity:.75;margin-left:4px}
 </style>
 </head>
 <body>
@@ -367,18 +381,72 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
   <p>&copy; 益田市（萩市・浜田市・津和野町）イベントカレンダー</p>
   <p><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></p>
 </footer>
+<div class="im-sheet" id="im-sheet" hidden role="dialog" aria-label="地域で絞り込む">
+  <button type="button" class="im-sheet-close" id="im-sheet-close" aria-label="閉じる">×</button>
+  <h3>地域で絞り込む</h3>
+  <div class="im-sheet-chips" id="im-sheet-chips"></div>
+</div>
+<nav class="im-fixedbar" aria-label="固定メニュー">
+  <button type="button" class="im-fixed-btn" id="im-fixed-top"><span class="im-fixed-ico" aria-hidden="true">↑</span><span class="im-fixed-label">トップへ</span></button>
+  <button type="button" class="im-fixed-btn" id="im-fixed-filter" aria-expanded="false"><span class="im-fixed-ico" aria-hidden="true">◎</span><span class="im-fixed-label">絞り込む</span></button>
+  <a class="im-fixed-btn" href="index.html"><span class="im-fixed-ico" aria-hidden="true">‹</span><span class="im-fixed-label">カレンダー</span></a>
+</nav>
 <script>
-document.getElementById('filter').addEventListener('click',function(e){
-  var btn=e.target.closest('.chip');if(!btn)return;
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c===btn)});
-  var f=btn.dataset.f;
-  document.querySelectorAll('.card').forEach(function(card){
-    card.hidden = f!=='all' && card.dataset.region!==f;
+(function(){
+  var regions=[['all','すべて'],['masuda','益田市'],['hamada','浜田市'],['tsuwano','津和野・吉賀'],['other','その他']];
+  var sheet=document.getElementById('im-sheet');
+  var filterBtn=document.getElementById('im-fixed-filter');
+  var chipsBox=document.getElementById('im-sheet-chips');
+  var current='all';
+  regions.forEach(function(r){
+    var n=r[0]==='all'?document.querySelectorAll('.card').length:document.querySelectorAll('.card[data-region="'+r[0]+'"]').length;
+    var b=document.createElement('button');
+    b.type='button';b.className='chip'+(r[0]==='all'?' active':'');b.dataset.f=r[0];
+    b.innerHTML=r[1]+'<span class="cnt">'+n+'件</span>';
+    chipsBox.appendChild(b);
   });
-  document.querySelectorAll('.cat').forEach(function(sec){
-    sec.hidden = !sec.querySelector('.card:not([hidden])');
+  function closeSheet(){sheet.hidden=true;filterBtn.setAttribute('aria-expanded','false');}
+  function apply(f){
+    current=f;
+    document.querySelectorAll('#filter .chip, #im-sheet-chips .chip').forEach(function(c){
+      c.classList.toggle('active',c.dataset.f===f);
+    });
+    document.querySelectorAll('.card').forEach(function(card){
+      card.hidden = f!=='all' && card.dataset.region!==f;
+    });
+    document.querySelectorAll('.cat').forEach(function(sec){
+      sec.hidden = !sec.querySelector('.card:not([hidden])');
+    });
+    filterBtn.classList.toggle('on',f!=='all');
+  }
+  document.getElementById('filter').addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');if(!btn)return;
+    apply(btn.dataset.f);
   });
-});
+  chipsBox.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');if(!btn)return;
+    apply(btn.dataset.f);
+    closeSheet();
+  });
+  filterBtn.addEventListener('click',function(){
+    var open=sheet.hidden;
+    sheet.hidden=!open;
+    filterBtn.setAttribute('aria-expanded',String(open));
+  });
+  document.getElementById('im-sheet-close').addEventListener('click',closeSheet);
+  document.addEventListener('click',function(e){
+    if(sheet.hidden)return;
+    if(e.target.closest('#im-sheet')||e.target.closest('.im-fixedbar'))return;
+    closeSheet();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!sheet.hidden)closeSheet();
+  });
+  document.getElementById('im-fixed-top').addEventListener('click',function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
 </script>
 </body>
 </html>
