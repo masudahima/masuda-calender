@@ -86,7 +86,7 @@
 /* ===== 一覧プレビュー（1枚ずつ主役になる縦スナップ・左右交互の斜め入り） ===== */
 .pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#493126;scroll-snap-type:y proximity;scroll-padding-top:14px}
 .pl-list[hidden]{display:none}
-.pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.pl-inner{max-width:560px;margin:0 auto;padding:18px 16px 150px}
 .pl-back{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #493126;border-radius:999px;padding:10px 20px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126;box-shadow:3px 3px 0 #bfe3f5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pl-back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #bfe3f5}
 .pl-actions{display:flex;gap:10px;margin-top:18px}
@@ -149,6 +149,17 @@
 .pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:13px;font-weight:900;border-radius:999px;padding:2px 9px}
 .pl-empty{margin:36px 0;text-align:center;font-size:15px;font-weight:700;color:#8a6a58;line-height:1.8}
 .pl-hint{margin:18px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#a08b7a}
+.pl-fixedbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:470;width:min(528px,calc(100% - 24px));display:flex;gap:6px;background:rgba(255,255,255,.96);border:1.5px solid #f0d9c8;border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(151,62,45,.22)}
+.pl-fixed-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;border-radius:999px;padding:7px 2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#493126;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+.pl-fixed-btn .pl-fixed-ico{font-size:17px;line-height:1;font-weight:900}
+.pl-fixed-btn .pl-fixed-label{font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.pl-fixed-btn:active{background:#fff1e4}
+.pl-fixed-btn.on{background:#e85d4f;color:#fff}
+.pl-fixed-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:469;width:min(528px,calc(100% - 24px));background:#fff;border:1.5px solid #f0d9c8;border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(151,62,45,.24)}
+.pl-fixed-sheet[hidden]{display:none}
+.pl-fixed-sheet h3{margin:0 0 10px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;font-weight:900;color:#493126}
+.pl-fixed-sheet .pl-sheet-reserve{margin-top:12px;width:100%;border:1.5px solid #f0d9c8;background:#fff8ec;border-radius:999px;padding:11px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:15px;font-weight:900;color:#c74336;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-fixed-sheet .pl-sheet-reserve.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
 </style>
 </head>
 <body>
@@ -675,6 +686,16 @@
 <div class="pl-grid" id="pl-grid"></div>
 <p class="pl-hint" id="pl-hint">下へスクロールすると1枚ずつ大きく表示されます。押すと詳しく開きます</p>
 </div>
+<div class="pl-fixed-sheet" id="pl-fixed-sheet" hidden>
+<h3>市町村から探す</h3>
+<div class="pl-city-chips" id="pl-fixed-chips"></div>
+<button type="button" class="pl-sheet-reserve" id="pl-fixed-reserve" aria-pressed="false">予約イベントだけ表示</button>
+</div>
+<nav class="pl-fixedbar" aria-label="一覧の固定メニュー">
+<button type="button" class="pl-fixed-btn" id="pl-fixed-top"><span class="pl-fixed-ico" aria-hidden="true">↑</span><span class="pl-fixed-label">トップへ</span></button>
+<button type="button" class="pl-fixed-btn" id="pl-fixed-filter" aria-expanded="false"><span class="pl-fixed-ico" aria-hidden="true">◎</span><span class="pl-fixed-label">絞り込む</span></button>
+<button type="button" class="pl-fixed-btn" id="pl-fixed-back"><span class="pl-fixed-ico" aria-hidden="true">‹</span><span class="pl-fixed-label">カレンダー</span></button>
+</nav>
 </div>
 
  <!-- ライトボックス -->
@@ -982,17 +1003,21 @@ document.getElementById('pl-wave-path').setAttribute('fill', document.querySelec
 }
 function renderCityChips() {
 var base = baseEvs();
-var wrap = document.getElementById('pl-city-chips');
 var opts = [{ k: 'all', label: 'すべて'}].concat(TOWNS);
-wrap.innerHTML = opts.map(function (o) {
+var chipsHtml = opts.map(function (o) {
 var n = o.k === 'all'? base.length: base.filter(function (ev) { return townLabel(ev).k === o.k;}).length;
 return '<button type="button" class="pl-city-chip' + (state.town === o.k? ' on': '') + '" data-pl-town="' + o.k + '">' +
 escHtml(o.label) + '<span class="pl-chip-count">' + n + '件</span></button>';
 }).join('');
+['pl-city-chips', 'pl-fixed-chips'].forEach(function (id) {
+var wrap = document.getElementById(id);
+if (!wrap) return;
+wrap.innerHTML = chipsHtml;
 wrap.querySelectorAll('[data-pl-town]').forEach(function (el) {
 el.addEventListener('click', function () {
 state.town = el.dataset.plTown;
 render();
+});
 });
 });
 var sel = TOWNS.filter(function (x) { return x.k === state.town;})[0];
@@ -1029,6 +1054,10 @@ noteEl.textContent = notes.length? notes.join('・') + 'を表示中': '';
 var rb = document.getElementById('pl-reserve-btn');
 rb.classList.toggle('on', state.reserve);
 rb.setAttribute('aria-pressed', String(state.reserve));
+var frb = document.getElementById('pl-fixed-reserve');
+if (frb) { frb.classList.toggle('on', state.reserve); frb.setAttribute('aria-pressed', String(state.reserve)); }
+var ffb = document.getElementById('pl-fixed-filter');
+if (ffb) ffb.classList.toggle('on', state.town !== 'all' || state.reserve);
 renderTabs();
 renderCityChips();
 var grid = document.getElementById('pl-grid');
@@ -1097,6 +1126,8 @@ state.town = town || 'all';
 state.reserve = false;
 document.getElementById('pl-city-panel').hidden = true;
 document.getElementById('pl-city-btn').setAttribute('aria-expanded', 'false');
+document.getElementById('pl-fixed-sheet').hidden = true;
+document.getElementById('pl-fixed-filter').setAttribute('aria-expanded', 'false');
 render();
 listEl.hidden = false;
 listEl.scrollTop = 0;
@@ -1110,6 +1141,21 @@ else document.body.classList.remove('modal-open');
 }
 
 document.getElementById('pl-back').addEventListener('click', closeList);
+document.getElementById('pl-fixed-back').addEventListener('click', closeList);
+document.getElementById('pl-fixed-top').addEventListener('click', function () {
+var smooth = !(reduceMotion && reduceMotion.matches);
+listEl.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+});
+document.getElementById('pl-fixed-filter').addEventListener('click', function () {
+var sheet = document.getElementById('pl-fixed-sheet');
+var open = sheet.hidden;
+sheet.hidden = !open;
+this.setAttribute('aria-expanded', String(open));
+});
+document.getElementById('pl-fixed-reserve').addEventListener('click', function () {
+state.reserve = !state.reserve;
+render();
+});
 document.getElementById('pl-city-btn').addEventListener('click', function () {
 var panel = document.getElementById('pl-city-panel');
 var open = panel.hidden;
