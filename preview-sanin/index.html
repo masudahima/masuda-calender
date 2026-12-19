@@ -327,6 +327,119 @@ p,.note,.empty,.card h3{text-wrap:pretty}
   border:1px solid #d7e6ef;color:#135f91;display:flex;align-items:center;justify-content:center;
   font-size:15px;font-weight:800;transition:transform .2s ease}
 .detail-fold[open ] .fold-mark{transform:rotate(180deg)}
+
+/* ===== 山陰版配色（2026-12-19）: ロゴのオレンジ・ピンク・水色・黄緑・黄色 ===== */
+:root{--sanin-ink:#493126;--sanin-coral:#e85d4f;--sanin-coral-dark:#c74336;--sanin-orange:#f39c12;--sanin-pink:#f28bb4;--sanin-sky:#55aee0;--sanin-sky-dark:#17658f;--sanin-green:#79b94a;--sanin-green-dark:#477a2b;--sanin-yellow:#f6c945;--sanin-cream:#fff8ec;--sanin-peach:#f3d2bd}
+body{background:#fffdf8;color:var(--sanin-ink)}
+.site-header{background:#fffdf8;border-bottom-color:#f6dfc9;box-shadow:0 1px 8px rgba(232,93,79,.08)}
+.hamburger span{background:var(--sanin-ink)}
+.site-title{color:var(--sanin-ink)}
+.site-title-sub{color:var(--sanin-coral-dark)}
+.reload{border-color:#f3d2bd;color:var(--sanin-coral-dark);background:#fff}
+.hero-band{padding:18px 12px 14px;background:linear-gradient(180deg,#bfe8f7 0%,#e8f7ff 34%,#fff3cf 68%,#ffe1e8 88%,#fffdf8 100%)}
+.hero-sparkle{background:var(--sanin-yellow)}
+.sp3,.sp4{background:#ffd864}.sp5,.sp6{background:#fff0a8}
+.hero-logo-img{width:min(96%,392px);background:transparent;border-radius:0;box-shadow:none;padding:0;filter:drop-shadow(0 5px 8px rgba(73,49,38,.14))}
+.hero-sub{margin-top:8px;color:var(--sanin-ink)}
+.calendar-nav h2{color:var(--sanin-ink);background:#fff3cf;border-color:var(--sanin-ink);box-shadow:3px 3px 0 #9fd3ef}
+.nav-btn{border-color:var(--sanin-ink);color:var(--sanin-coral-dark);box-shadow:2px 2px 0 #f7b6c8;background:#fff}
+.calendar-hint{color:#8a7466}
+.calendar-wrapper{border-color:var(--sanin-ink);box-shadow:7px 7px 0 var(--sanin-yellow)}
+.calendar-weekdays{background:#dff3d7;border-bottom-color:var(--sanin-ink)}
+.calendar-weekdays span{color:#6d5a4e}
+.calendar-weekdays .sun{color:#d94f43}.calendar-weekdays .sat{color:#1976a8}
+.calendar-grid{background:#f4e7dc}
+.calendar-cell:hover{background:#fff4d6}
+.calendar-cell:focus-visible{outline-color:var(--sanin-coral)}
+.calendar-cell.empty,.calendar-cell.empty:hover{background:#fffaf2}
+.day-number{color:var(--sanin-ink)}
+.calendar-cell.today .day-number{background:var(--sanin-coral);color:#fff}
+.calendar-cell.sun .day-number,.calendar-cell.holiday .day-number{color:#d94f43}
+.calendar-cell.sat .day-number{color:#1976a8}
+.day-count-pill{background:#ffe28a;color:#684a00}
+.note{color:#65483a;background:#eaf7fd;border-color:#bfe3f5}
+
+/* 一覧 */
+#listScreen{background:#fff7e8}
+.back-btn{border-color:var(--sanin-ink);color:var(--sanin-ink);box-shadow:2px 2px 0 #9fd3ef}
+.search{border-color:#f0b9a4;box-shadow:0 2px 8px rgba(232,93,79,.08)}
+.search input{color:var(--sanin-ink)}
+.search input::placeholder{color:#a07a68}
+.btns button{border-color:#f3d2bd;color:var(--sanin-sky-dark);box-shadow:0 1px 5px rgba(243,156,18,.10)}
+.btns button:nth-child(2){color:#c74336}
+.btns button.on{background:var(--sanin-coral);border-color:var(--sanin-coral);color:#fff}
+.areas button{border-color:#f3d2bd;color:#8a563f}
+.areas button.on{background:var(--sanin-sky-dark);border-color:var(--sanin-sky-dark);color:#fff}
+.head h2{color:var(--sanin-ink)}
+.head h2 .wd{color:var(--sanin-coral-dark)}
+.head p{color:#8a6a58}
+.crit{border-color:#f3d2bd}
+.crit small{color:#a07a68}
+.crit b{color:var(--sanin-sky-dark)}
+.card{border-color:#f3d2bd;box-shadow:0 1px 6px rgba(232,93,79,.08)}
+.ph{background:#e8f6fd}
+.ph .noimg{color:#7aa9bf}
+.free{background:#69ad3f;box-shadow:0 2px 6px rgba(71,122,43,.32)}
+.place{background:var(--sanin-sky-dark)}
+.card h3{color:var(--sanin-ink)}
+.meta{color:#8a6a58}
+.meta .f{color:var(--sanin-green-dark);background:#eaf6df}
+.empty{border-color:#efb49d;color:#8a6a58}
+.day-tabs button{border-color:#f0b9a4;color:#9a563f;box-shadow:0 -1px 5px rgba(232,93,79,.06)}
+.day-tabs button.on{background:var(--sanin-coral);border-color:var(--sanin-coral);color:#fff}
+
+/* 詳細（構成は維持し、色だけロゴ軸へ） */
+#detailScreen{background:#fff8ec;color:var(--sanin-ink)}
+.detail-header{background:#fff0d6;border-bottom-color:#f6c945}
+.dh-home,.dh-title{color:var(--sanin-ink)}
+.dh-title .dh-cal{border-color:#f2b04e;background:#fff8ec;color:#d97706}
+.dh-globe{color:#8a563f}
+#detailScreen .back-btn{color:#8a6a58;box-shadow:none}
+.detail-crumb,.detail-crumb .crumb-link,.detail-crumb .crumb-cur{color:#765849}
+.detail-crumb .crumb-sep{color:#c49a82}
+.detail-main{border-color:#f3d2bd;border-top-color:var(--sanin-orange);box-shadow:0 2px 10px rgba(232,93,79,.07)}
+.detail-cat .cat{background:#dff2fc;color:var(--sanin-sky-dark)}
+.detail-cat .cat svg{color:var(--sanin-sky-dark)}
+.detail-icons button{border-color:#efc4ad;color:#765849}
+.detail-icons button.on{border-color:var(--sanin-orange);color:#b45309;background:#fff3cf}
+.detail-icons button.saved{border-color:var(--sanin-sky-dark);color:var(--sanin-sky-dark);background:#e8f6fd}
+.detail-icons button.saved svg{fill:var(--sanin-sky-dark)}
+.cal-menu{border-color:#f3d2bd;box-shadow:0 14px 36px rgba(73,49,38,.18)}
+.cal-menu a,.cal-menu button{color:var(--sanin-ink)}
+.cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:#fff3cf}
+.cal-menu .cal-menu-ico,.cal-menu .cal-menu-ext{color:#8a563f}
+.save-toast{background:#eaf6df;border-color:#9ccc65;color:#38601f;box-shadow:0 14px 36px rgba(73,49,38,.16)}
+.save-toast .toast-check{background:#69ad3f}
+.save-toast strong,.save-toast p{color:#38601f}
+.save-toast .toast-close{border-color:#9ccc65;background:#eaf6df;color:#38601f}
+.detail-status{background:#e4f3d5;color:#477a2b}
+.detail-status.soon{background:#fff0d6;color:#b45309}
+.detail-title,.detail-date-main,.detail-price-label,.detail-price-label svg,.detail-price,.detail-sec>h2,.rel-head h3,.rel-body h4,.rel-when,.detail-fold>summary{color:var(--sanin-ink)}
+.detail-datebox{background:#fff0c9}
+.detail-date-time{color:var(--sanin-coral-dark)}
+.detail-date-sub,.detail-price-note,.detail-note{color:#8a6a58}
+.detail-venue{color:var(--sanin-sky-dark)}
+.detail-area,.detail-desc,.rel-where{color:#65483a}
+.detail-pills button{border-color:#ef9b8f;color:var(--sanin-coral-dark);background:#fff}
+.detail-pills button:nth-child(2){border-color:#8ec9e8;color:var(--sanin-sky-dark)}
+.detail-ph{background:#e8f6fd;border-color:#f3d2bd}
+.detail-ph .noimg,.rel-thumb .noimg{color:#7aa9bf}
+.detail-card,.detail-foot{border-color:#f3d2bd;box-shadow:0 2px 10px rgba(232,93,79,.05)}
+.detail-official{background:var(--sanin-coral-dark)}
+.rel-head button{color:var(--sanin-sky-dark)}
+.rel-card{border-color:#f3d2bd;box-shadow:0 2px 8px rgba(232,93,79,.06)}
+.rel-thumb{background:#e8f6fd}
+.rel-thumb .rel-ico{border-color:#f3d2bd;color:#765849;box-shadow:0 1px 5px rgba(73,49,38,.12)}
+.rel-when .tm{color:var(--sanin-green-dark)}
+.rel-when .tom{background:#fff0d6;color:#b45309}
+.rel-where .f{color:var(--sanin-green-dark);background:#e4f3d5}
+.keywords span{background:#ffe9f1;border-color:#f28bb4;color:#a63d68}
+.detail-foot div{border-bottom-color:#f7e3d4}
+.detail-foot dt{color:#8a6a58}
+.detail-foot dd{color:var(--sanin-ink)}
+.map-btn{background:var(--sanin-sky-dark)}
+.zoom-hint{background:rgba(73,49,38,.78)}
+.detail-fold .fold-mark{background:#fff0c9;border-color:#f2c66d;color:#b45309}
 </style>
 </head>
 <body>
@@ -346,7 +459,7 @@ p,.note,.empty,.card h3{text-wrap:pretty}
     <span class="hero-sparkle sp1"></span><span class="hero-sparkle sp2"></span>
     <span class="hero-sparkle sp3"></span><span class="hero-sparkle sp4"></span>
     <span class="hero-sparkle sp5"></span><span class="hero-sparkle sp6"></span>
-    <img class="hero-logo-img" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.jpg" alt="山陰イベントカレンダー" width="1088" height="473">
+    <img class="hero-logo-img" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png" alt="山陰イベントカレンダー" width="1048" height="436">
     <p class="hero-sub">島根・鳥取の地域情報</p>
   </div>
 
@@ -372,9 +485,9 @@ p,.note,.empty,.card h3{text-wrap:pretty}
   <div class="wrap list-top">
     <button id="backBtn" class="back-btn">‹ カレンダーに戻る</button>
     <div class="search">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e85d4f" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="検索・絞り込み" aria-label="検索・絞り込み">
-      <span style="color:#b7a3dd;font-weight:900">›</span>
+      <span style="color:#f0a08f;font-weight:900">›</span>
     </div>
     <div class="btns">
       <button id="areaBtn"><small>◎</small>市町村から探す</button>
@@ -391,7 +504,7 @@ p,.note,.empty,.card h3{text-wrap:pretty}
         <button id="tomBtn" role="tab"></button>
         <button id="weekendBtn" role="tab"></button>
       </div>
-      <div class="day-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#7c3aed"/></svg></div>
+      <div class="day-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#e85d4f"/></svg></div>
     </div>
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty" style="display:none">この日のイベントは<br>まだ登録されていません</div>
