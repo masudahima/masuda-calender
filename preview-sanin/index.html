@@ -1,48 +1,91 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>山陰ひまじゃない（仮）試作プレビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;background:#f4f0fb;color:#3b2a5d;font-size:14px;padding-bottom:96px}
-.wrap{max-width:560px;margin:0 auto;padding:0 10px}
-header{text-align:center;padding:16px 10px 8px}
-.kicker{font-size:10.5px;letter-spacing:.16em;color:#8b6fc7;font-weight:700}
-h1{font-size:23px;font-weight:900;color:#5b21b6}
-.badge{display:inline-block;background:#ede9fe;color:#7c3aed;font-size:10.5px;border-radius:999px;padding:2px 9px;margin-left:7px;vertical-align:3px}
-.sub{font-size:12px;color:#7a6a9e;margin-top:2px}
-.note{font-size:11.5px;color:#7a6a9e;background:#fff;border:1px solid #e3d8f7;border-radius:14px;padding:8px 11px;margin:8px 0 12px;line-height:1.6}
-.cal{background:#fff;border:1px solid #e3d8f7;border-radius:20px;padding:14px 12px 10px;box-shadow:0 2px 10px rgba(91,33,182,.07)}
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cal-head b{font-size:17px;color:#5b21b6}
-.cal-head button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd0f5;background:#faf7ff;color:#7c3aed;font-size:16px;cursor:pointer}
-.cal table{width:100%;border-collapse:collapse;text-align:center}
-.cal th{font-size:11px;color:#9a86c4;padding:4px 0;font-weight:700}
-.cal th:first-child{color:#e11d63}.cal th:last-child{color:#2563eb}
-.cal td{padding:2px 0}
-.day{position:relative;width:40px;height:40px;border:none;background:none;border-radius:50%;font:inherit;font-size:14px;color:#3b2a5d;cursor:pointer}
-.day.sun{color:#e11d63}.day.sat{color:#2563eb}
-.day.today{box-shadow:inset 0 0 0 2px #c4b5fd;font-weight:900}
-.day.on{background:#7c3aed;color:#fff;font-weight:900}
-.day .dot{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#f59e0b}
-.day.on .dot{background:#fde68a}
-.search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #ddd0f5;border-radius:999px;padding:11px 16px;margin:16px 0 10px;box-shadow:0 2px 8px rgba(91,33,182,.06)}
-.search svg{flex:0 0 auto}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#1a1a2e;font-size:14px;line-height:1.6}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* ===== トップ: 今の益田サイト風ヘッダー ===== */
+.site-header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #e5e7eb;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.header-inner{display:flex;align-items:center;gap:10px;padding:12px 0}
+.hamburger{width:36px;height:36px;border:none;background:none;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px;flex:0 0 auto}
+.hamburger span{display:block;height:2.5px;border-radius:2px;background:#1e4257}
+.site-icon{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.site-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:#1e4257;font-size:16px;line-height:1.3;white-space:nowrap}
+.site-title-sub{display:block;font-size:11px;font-weight:700;color:#6b7280}
+.reload{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #e5e7eb;background:#fff;font-size:17px;color:#1e4257;flex:0 0 auto}
+
+/* ===== ヒーロー帯: 紫グラデ＋キラキラ ===== */
+.hero-band{position:relative;overflow:hidden;text-align:center;padding:22px 16px 18px;background:linear-gradient(180deg,#cc99fe 0%,#debeff 48%,#f0e8ff 80%,#fff 100%)}
+.hero-sparkle{position:absolute;background:#ffc740;clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%);animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.82)}}
+.sp1{left:9%;top:18%;width:16px;height:16px}.sp2{right:9%;top:18%;width:16px;height:16px;animation-delay:.7s}
+.sp3{left:15%;top:56%;width:12px;height:12px;animation-delay:1.3s;background:#ffd864}
+.sp4{right:15%;top:56%;width:12px;height:12px;animation-delay:.4s;background:#ffd864}
+.sp5{left:4%;top:38%;width:10px;height:10px;animation-delay:1.9s;background:#ffe08a}
+.sp6{right:4%;top:38%;width:10px;height:10px;animation-delay:1s;background:#ffe08a}
+.hero-logo{display:inline-block;background:#fff;border:3px solid #1e4257;border-radius:26px;box-shadow:4px 4px 0 rgba(30,66,87,.25);padding:12px 26px 10px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:#5b21b6;font-size:27px;letter-spacing:.04em;line-height:1.25}
+.hero-logo small{display:block;font-size:11px;color:#7c3aed;letter-spacing:.18em;margin-top:2px}
+.hero-sub{margin-top:12px;font-family:'Zen Maru Gothic',sans-serif;font-size:14.5px;font-weight:700;color:#1e4257}
+@media (prefers-reduced-motion:reduce){.hero-sparkle{animation:none}}
+
+/* ===== カレンダー: 紺枠カード＋クリームピル見出し＋件数ピル ===== */
+.calendar-section{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;padding:4px 0 26px}
+.calendar-nav{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding-top:6px}
+.calendar-nav h2{position:relative;flex:1;text-align:center;font-weight:900;color:#1e4257;font-size:19px;background:#fffaf0;border:2px solid #1e4257;border-radius:999px;box-shadow:3px 3px 0 #b7e0c6;padding:5px 30px}
+.calendar-nav h2::before,.calendar-nav h2::after{content:'';position:absolute;top:50%;width:13px;height:13px;transform:translateY(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9 Z' fill='%23ffcf3f'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat}
+.calendar-nav h2::before{left:11px}.calendar-nav h2::after{right:11px}
+.calendar-nav h2 .num{font-size:1.22em}.calendar-nav h2 .unit{font-size:.7em}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:2px solid #1e4257;color:#1e4257;background:#fff;box-shadow:2px 2px 0 #b7e0c6;font-size:18px;font-weight:900;flex:0 0 auto}
+.calendar-hint{font-size:12px;color:#9ca3af;margin-bottom:8px;text-align:center;line-height:1.7}
+.calendar-wrapper{border:2px solid #1e4257;border-radius:16px;overflow:hidden;box-shadow:3px 3px 0 #b7e0c6}
+.calendar-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:#c6ebd4;border-bottom:2px solid #1e4257}
+.calendar-weekdays span{text-align:center;padding:7px 0;font-size:11.5px;font-weight:700;color:#3d5a4a;letter-spacing:.06em}
+.calendar-weekdays .sun{color:#ef4444}.calendar-weekdays .sat{color:#2563eb}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#f0f0f0}
+.calendar-cell{background:#fff;min-height:56px;padding:3px;border:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;-webkit-tap-highlight-color:transparent}
+.calendar-cell.empty{background:#f8f9fa;cursor:default;outline:none}
+.calendar-cell:not(.empty):active{background:#f5f1ff}
+.day-number{font-size:13.5px;font-weight:700;line-height:1;width:23px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#1a1a2e}
+.calendar-cell.today .day-number{background:#7c3aed;color:#fff;font-weight:900}
+.calendar-cell.sun .day-number{color:#ef4444}
+.calendar-cell.sat .day-number{color:#2563eb}
+.calendar-cell.today.sun .day-number,.calendar-cell.today.sat .day-number{color:#fff}
+.day-count-wrap{display:flex;justify-content:center;margin-top:3px}
+.day-count-pill{display:inline-block;background:#a9e6c6;color:#1b4332;font-size:11px;font-weight:800;line-height:1.45;letter-spacing:.02em;padding:0 6px;border-radius:999px;white-space:nowrap}
+.day-count-pill .num{font-size:12.5px}.day-count-pill .unit{font-size:9.5px}
+.note{font-size:11.5px;color:#7a6a9e;background:#faf7ff;border:1px solid #e3d8f7;border-radius:14px;padding:9px 12px;margin:16px 0 4px;line-height:1.65;font-family:'Noto Sans JP',sans-serif}
+
+/* ===== 一覧画面（日付タップ後） ===== */
+#listScreen{background:#f7f3fd;min-height:100dvh;padding-bottom:104px}
+.list-top{padding-top:14px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #1e4257;color:#1e4257;border-radius:999px;padding:7px 16px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;box-shadow:2px 2px 0 #b7e0c6;margin-bottom:14px}
+.search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #ddd0f5;border-radius:999px;padding:11px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(91,33,182,.06)}
 .search input{flex:1;border:none;outline:none;font:inherit;font-size:15px;font-weight:700;color:#3b2a5d;background:none;min-width:0}
 .search input::placeholder{color:#5b21b6}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.btns button{background:#fff;border:1px solid #e3d8f7;border-radius:16px;padding:10px 6px;font:inherit;font-size:13px;font-weight:800;color:#6d28d9;cursor:pointer;box-shadow:0 1px 5px rgba(91,33,182,.06)}
+.btns button{background:#fff;border:1px solid #e3d8f7;border-radius:16px;padding:10px 6px;font-size:13px;font-weight:800;color:#6d28d9;box-shadow:0 1px 5px rgba(91,33,182,.06)}
 .btns button.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
 .btns small{display:block;font-size:16px;margin-bottom:2px}
 .areas{display:none;flex-wrap:wrap;gap:7px;margin-top:10px}
 .areas.show{display:flex}
-.areas button{border:1px solid #ddd0f5;background:#fff;color:#6d28d9;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.areas button{border:1px solid #ddd0f5;background:#fff;color:#6d28d9;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
 .areas button.on{background:#7c3aed;color:#fff}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:20px 2px 10px}
-.head h2{font-size:19px;font-weight:900;color:#3b2a5d;line-height:1.35}
+.head h2{font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;color:#3b2a5d;line-height:1.35}
 .head h2 .wd{color:#e11d63}
 .head p{font-size:12.5px;color:#7a6a9e;margin-top:1px}
-.crit{flex:0 0 auto;background:#fff;border:1px solid #e3d8f7;border-radius:14px;padding:6px 12px;text-align:left;font:inherit;cursor:pointer}
+.crit{flex:0 0 auto;background:#fff;border:1px solid #e3d8f7;border-radius:14px;padding:6px 12px;text-align:left}
 .crit small{display:block;font-size:10px;color:#9a86c4}
 .crit b{font-size:13px;color:#5b21b6}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -58,69 +101,110 @@ h1{font-size:23px;font-weight:900;color:#5b21b6}
 .meta{white-space:nowrap;padding:4px 8px 9px;font-size:11.5px;color:#7a6a9e;font-variant-numeric:tabular-nums;margin-top:auto}
 .meta .f{color:#059669;font-weight:900;background:#ecfdf5;border-radius:999px;padding:0 7px;margin-left:4px}
 .empty{background:#fff;border:1px dashed #cbbcf0;border-radius:16px;padding:26px 14px;text-align:center;color:#7a6a9e;font-size:13px}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(540px,calc(100% - 20px));background:#fff;border:1px solid #e3d8f7;border-radius:22px;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:0 6px 22px rgba(59,42,93,.18);z-index:10}
-.bar button{border:none;background:none;border-radius:17px;padding:8px 4px;font:inherit;cursor:pointer;color:#6d28d9}
-.bar button b{display:block;font-size:16px;font-weight:900}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(528px,calc(100% - 20px));background:#fff;border:1px solid #e3d8f7;border-radius:22px;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:0 6px 22px rgba(59,42,93,.18);z-index:10}
+.bar button{border:none;background:none;border-radius:17px;padding:8px 4px;color:#6d28d9}
+.bar button b{display:block;font-family:'Zen Maru Gothic',sans-serif;font-size:16px;font-weight:900}
 .bar button span{font-size:12px}
 .bar button.on{background:#7c3aed;color:#fff}
-footer{text-align:center;color:#b7a3dd;font-size:11.5px;margin:26px 0 6px}
-</style></head><body><div class="wrap">
-<header><p class="kicker">SHIMANE × TOTTORI EVENT</p>
-<h1>山陰ひまじゃない<span class="badge">仮タイトル・試作</span></h1>
-<p class="sub">島根・鳥取のイベントカレンダー</p></header>
-<p class="note">試作プレビューです。本番には影響しません。データは現在の益田・浜田・津和野・萩分を表示しています（他エリアは準備中）。カレンダーの日付を押すと、その日のイベントに切り替わります。</p>
+</style>
+</head>
+<body>
 
-<section class="cal" aria-label="カレンダー">
-<div class="cal-head"><button id="prev" aria-label="前の月">‹</button><b id="calTitle"></b><button id="next" aria-label="次の月">›</button></div>
-<table><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody id="calBody"></tbody></table>
-</section>
+<!-- ===== トップ画面: 今の益田サイト風 ===== -->
+<div id="topScreen">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+      <img class="site-icon" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/icon-full.png" alt="">
+      <h1 class="site-title">山陰ひまじゃない（仮）<span class="site-title-sub">島根・鳥取イベントカレンダー</span></h1>
+      <button class="reload" aria-label="更新">↻</button>
+    </div>
+  </header>
 
-<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-<input id="q" type="search" placeholder="検索・絞り込み" aria-label="検索・絞り込み"></label>
+  <div class="hero-band">
+    <span class="hero-sparkle sp1"></span><span class="hero-sparkle sp2"></span>
+    <span class="hero-sparkle sp3"></span><span class="hero-sparkle sp4"></span>
+    <span class="hero-sparkle sp5"></span><span class="hero-sparkle sp6"></span>
+    <div class="hero-logo">山陰ひまじゃない<small>SANIN EVENT CALENDAR</small></div>
+    <p class="hero-sub">島根・鳥取の地域情報</p>
+  </div>
 
-<div class="btns">
-<button id="areaBtn"><small>⌖</small>市町村から探す</button>
-<button id="tkBtn"><small>🎫</small>チケット発売・締切</button>
+  <main class="wrap">
+    <section class="calendar-section" aria-label="月カレンダー">
+      <div class="calendar-nav">
+        <button id="prev" class="nav-btn" aria-label="前の月">‹</button>
+        <h2 id="calTitle"></h2>
+        <button id="next" class="nav-btn" aria-label="次の月">›</button>
+      </div>
+      <p class="calendar-hint">日付をタップすると<br>その日のイベントが見られます</p>
+      <div class="calendar-wrapper">
+        <div class="calendar-weekdays"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div>
+        <div id="calGrid" class="calendar-grid"></div>
+      </div>
+      <p class="note">試作プレビューです。トップは今の益田サイト風、カレンダーの日付に件数が出て、押すと一覧画面に切り替わります。データは現在の益田・浜田・津和野・萩分です。</p>
+    </section>
+  </main>
 </div>
-<div class="areas" id="areas"></div>
 
-<div class="head"><div><h2 id="dayTitle"></h2><p id="dayCount"></p></div>
-<button class="crit" id="crit"><small>⌖ 探す基準</small><b id="critName">山陰全域</b></button></div>
-
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty" style="display:none">この条件のイベントは見つかりませんでした。</div>
-<footer>山陰ひまじゃない（仮）試作プレビュー</footer>
+<!-- ===== 一覧画面: 日付タップ後 ===== -->
+<div id="listScreen" hidden>
+  <div class="wrap list-top">
+    <button id="backBtn" class="back-btn">‹ カレンダーに戻る</button>
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="検索・絞り込み" aria-label="検索・絞り込み">
+      <span style="color:#b7a3dd;font-weight:900">›</span>
+    </div>
+    <div class="btns">
+      <button id="areaBtn"><small>◎</small>市町村から探す</button>
+      <button id="tkBtn"><small>🎫</small>チケット発売・締切</button>
+    </div>
+    <div id="areas" class="areas"></div>
+    <div class="head">
+      <div><h2 id="dayTitle"></h2><p id="dayCount"></p></div>
+      <button id="crit" class="crit"><small>◎ 探す基準</small><b id="critName">山陰全域</b></button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none">この日のイベントは<br>まだ登録されていません</div>
+  </div>
+  <nav class="bar">
+    <button id="todayBtn"></button>
+    <button id="tomBtn"></button>
+  </nav>
 </div>
 
-<nav class="bar"><button id="todayBtn"></button><button id="tomBtn"></button></nav>
 <script>
 var EV=[{"t": "益田市日本遺産デジタルスタンプラリー", "d": "2026-11-15", "e": "2027-02-14", "p": "益田市内各所（萬福寺、医光寺、雪舟の郷記念館・大喜庵、グラントワ、高津柿本神社など約15か所）", "a": "市街地", "chip": "島根 益田市", "img": "https://prcdn.freetls.fastly.net/release_image/92249/190/92249-190-1c56e2e4201ac5818e37ce43b6cf4fd4-1800x1080.png?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff", "time": "", "free": true, "tk": true, "c": "益田市の日本遺産「中世日本の傑作 益田を味わう」をテーマにしたデジタルスタンプラリー。市内の約15か所のパワースポットを巡り、各スポット設置の二次元コードを読み取ってLINEでスタンプを取得する。専用アプリは不要。取得したスタンプの数に応じて、萩・石見空港〜羽田空港往復ペアチケット、柴犬グッズ、日本遺産グッズの抽選に応募できる。参加費は無料（通信料は自己負担、一部スポットは入館料が別途必要な場合あり）。実施：益田市歴史文化活用推進協議会、運営：日本郵便。"}, {"t": "津和野イルミネーション 殿町通り 銀杏並木＆津和野駅駅舎回廊", "d": "2026-11-21", "e": "2027-02-28", "p": "殿町通り銀杏並木・津和野駅舎回廊（津和野町後田）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/tuwanoillumination2026.jpg", "time": "18:00〜", "free": false, "tk": false, "c": "津和野を代表する殿町通りの銀杏並木（約150m区間）に淡くやさしい光が灯る。白壁と掘割の鯉を淡く照らす幻想的な空間。津和野駅舎回廊のイルミネーションは12月19日（土）からで、同日は点灯式あり。12月31日（木）のみ18:00〜翌6:00。問合せ：津和野町観光協会 0856-72-1771。"}, {"t": "浜田駅周辺イルミネーション", "d": "2026-11-23", "e": "2027-02-28", "p": "JR浜田駅〜万灯山公園の歩道（浜田市浅井町〜琵琶町）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2025/12/illumination_mantouyama2025_2.png", "time": "", "free": false, "tk": false, "c": "JR浜田駅から万灯山公園までの歩道を彩るイルミネーション。シンボルツリーは高さ約10mのヒマラヤ杉です。万灯山公園に駐車場はありません。問合せ：浜田市建設企画課 0855-25-9601。"}, {"t": "グラナリエ 2026 in グラントワ", "d": "2026-11-26", "e": "2026-12-25", "p": "島根県芸術文化センター「グラントワ」中庭広場（益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "グラントワの冬の風物詩。中庭広場に色とりどりのイルミネーションで装飾されたツリーが出現し、中庭の水盤や回廊のガラスに反射して幻想的な空間になる。12月8日（火）と12月22日（火）は全館休館日のため点灯しない。点灯式の有無は未確認。"}, {"t": "萩イルミネフェスタ", "d": "2026-11-28", "e": "2027-01-05", "p": "JR萩駅前ロータリー（萩市椿）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2026/10/萩イルミネフェスタ2026.jpg", "time": "17:30〜", "free": false, "tk": false, "c": "萩市での開催。国登録有形文化財の萩駅舎周辺をイルミネーションが彩る。点灯式は11月28日（土）17:30〜で、ステージイベントやキッチンカーの出店、パトカー・消防車・自衛隊の展示、17:00〜の菓子まきがある。点灯時間は17:30〜22:00。終了日は2027年1月5日（山口カレンダーによる）。観覧料は未確認。"}, {"t": "しまね海洋館アクアス「アクアス スペシャル クリスマス」", "d": "2026-12-02", "e": "2026-12-25", "p": "島根県立しまね海洋館アクアス（浜田市久代町1117-2）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/akuasu_kurisumasu2026-900x1262.jpg", "time": "", "free": false, "tk": false, "c": "今年もアクアスがクリスマス仕様に大変身。期間中はクリスマス水槽やフォトスポット水槽、さまざまなイベントを開催。12/2〜12/25は「サンタなみちゃんをさがせ！」、12/19〜12/25はひれあしfunfunタイム＆アザラシほのぼのタイム クリスマスVer.、12/19・20はアクアススペシャルクリスマス（ハイブリッドウインドオーケストラ コンサート、ペンギン館ホワイトクリスマス、サンタダイバーとトークタイム、クリスマス工作ほか）。問合せ：島根県立しまね海洋館アクアス 0855-28-3900。"}, {"t": "ちびっこ集まれ！クリスマス限定イベント（匹見峡温泉 やすらぎの湯）", "d": "2026-12-02", "e": "2026-12-30", "p": "匹見峡温泉 やすらぎの湯（益田市匹見町）", "a": "匹見", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-02-yasuragi-christmas.jpg", "time": "", "free": false, "tk": false, "c": "開催期間：2026年12月2日（水）〜12月30日（水）。平日も開催します。期間中に当館で入浴したお子さまへ、「お菓子の詰め合わせ」をプレゼントします。対象は入浴を利用した幼児・小学生・中学生で、お帰りの際にフロントでお渡しします。お1人様につき1個、期間中は入浴の都度プレゼントします。保護者の方と一緒にご来館ください。"}, {"t": "道の駅シルクウェイにちはら イルミネーション", "d": "2026-12-06", "e": "2027-01-11", "p": "道の駅シルクウェイにちはら（津和野町池村1997-4）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/wp-content/uploads/2023/12/silkway_illumi2023.jpg", "time": "", "free": false, "tk": false, "c": "清流日本一に選ばれた高津川すぐそばの道の駅が、あたたかい光に包まれるイルミネーション。本館南側の芝生に高津川をイメージしたイルミネーションのほか、ツリーや星型のイルミネーションもある。12月6日初日はステージイベント「らっせによさこい2026」も開催される。問合せ：道の駅シルクウェイにちはら 0856-74-2045。"}, {"t": "いわみの冬至祭 光の回廊2026", "d": "2026-12-08", "e": "2026-12-25", "p": "浜田市立石正美術館 ギャラリー、回廊・中庭・前庭（浜田市三隅町古市場589）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "17:00〜", "free": false, "tk": false, "c": "一年で一番日の短い冬至の季節に、手作りの作品の優しい光を楽しむ催し。期間中の土曜日（12月12日・19日）は20時まで夜間開館し、建物のライトアップを行う。12月12日17:00〜ウクレレの生演奏、12月19日18:00〜光の回廊コンサートがある。休館日は月曜日。問合せ：浜田市立石正美術館 0855-32-4388。"}, {"t": "浜田市立石正美術館 開館25周年企画展「石本正の視点vol.3 久遠の女性美」", "d": "2026-12-08", "e": "2027-03-07", "p": "浜田市立石正美術館 石本正記念展示室（浜田市三隅町古市場589）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": true, "tk": false, "c": "開館25周年企画展の第3弾。石本正の描く女性美をテーマにした展示。休館日は月曜日（祝日の場合は開館、翌平日休館）と年末年始（12月26日〜2027年1月4日）。「しまね家庭の日」毎月第3日曜日にご家族で来館された高校生以下は観覧無料。問合せ：浜田市立石正美術館 0855-32-4388。"}, {"t": "コレクション展「そこには誰もいません」", "d": "2026-12-09", "e": "2027-02-01", "p": "島根県立石見美術館 展示室A（グラントワ、益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "ひとけのない空間や風景を捉えた作品を紹介するコレクション展。主な展示作品は和田英作《風景》。毎週火曜日と年末年始は休館。12月13日のMUSEUM×THEATER本公演の入場料には本展観覧料を含む。観覧料は未確認。"}, {"t": "正直屋本店 ガラポン抽選会（お買い上げ3,300円ごとに1回）", "d": "2026-12-12", "e": "2026-12-27", "p": "正直屋駅前本店（益田市駅前町30-28）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-12-syozikiya-garapon.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "正直屋本店で、期間中のお買い上げ3,300円ごとにガラポン抽選のチャンスがあります。\n\n日時：12月12日（土）〜12月27日（日）\n営業時間：10:00〜18:00\n\n賞品\n・特賞：商品券10,000円\n・1等：商品券5,000円\n・2等：商品券3,000円\n・3等：商品券2,000円\n・4等：商品券1,000円\n・5等：商品券500円\n・6等：商品券300円\n・参加賞：おかし（白玉5個で300円の商品券と交換）\n\n問い合わせ：正直屋駅前本店 0856-22-1362"}, {"t": "益田市立歴史文化交流館 れきしーな 企画展「むかしのくらし」", "d": "2026-12-12", "e": "2027-03-22", "p": "益田市立歴史文化交流館「れきしーな」（益田市本町6-8）", "a": "市街地", "chip": "島根 益田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/rekishieena_kikakuten202612-900x1273.jpg", "time": "", "free": false, "tk": false, "c": "懐かしい道具や写真を通して、昔の暮らしや人々の知恵、時代の移り変わりを感じる企画展。休館日：毎週火曜日（2/23は開館）、年末年始12月29日〜1月3日、2月24日。問合せ：益田市立歴史文化交流館 0856-23-2635。"}, {"t": "ピュアラインドライブスタンプラリー", "d": "2026-12-14", "e": "2027-02-28", "p": "益田市・津和野町・吉賀町〜山口県岩国市の立ち寄りポイント各所（グラントワ、持石海陽王国、多田温泉 白龍館、にちはら賑わい創出拠点 かわべ、道の駅シルクウェイにちはら、産直物産館やくろ、錦帯橋ほか）", "a": "その他", "chip": "その他", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/2026purelinedrivestamplally-.jpg", "time": "9:00〜", "free": false, "tk": false, "c": "益田市、津和野町、吉賀町と山口県岩国市を結ぶ国道（通称：ピュアライン）沿いの施設やグルメ、温泉を巡るドライブスタンプラリー。立ち寄りポイントでスタンプを3個以上取得すると、取得したスタンプ数に応じたプレゼント（益田松永牛やよつぼし紅ほっぺなどの特産品）に応募できる（抽選）。参加費は公式ページに記載がなく未確認。問合せ：JAF総合案内サービスセンター 0570-00-2811（9:00〜17:30、年末年始休業）。"}, {"t": "12月限定 キッチンカーがやってくる（太陽フィットネスクラブ石見）", "d": "2026-12-15", "e": "2026-12-26", "p": "太陽フィットネスクラブ石見（益田市駅前町37-13）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-15-taiyo-kitchencar.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "12月限定で、太陽フィットネスクラブ石見に日替わりでキッチンカーがやってきます。\n\n12月15日（火）・19日（土）・23日（水）\nRoman's cafe（クレープ）10:00〜未定\n\n12月16日（水）\nAgepanTRUST（揚げパン・ドリンク）10:00〜16:00\n\n12月17日（木）\n焼き鳥 紘（焼き鳥）10:00〜15:00\n\n12月22日（火）\nすなぎつねのきまぐれロールケーキッ茶（ロールケーキ）15:00〜17:00\n\n12月24日（木）\nNAF竹田屋欽ちゃん焼き（大判焼き）10:00〜未定\n\n12月25日（金）\nLibero（りんご飴・たこ焼き etc）10:00〜未定\n\n"}, {"t": "特別公開 重要文化財 木造阿弥陀如来立像（心覚院蔵）", "d": "2026-12-16", "e": "2027-02-01", "p": "島根県立石見美術館 展示室D（グラントワ、益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "9:30〜", "free": false, "tk": false, "c": "浜田市松原町の心覚院蔵・重要文化財「木造阿弥陀如来立像」の特別公開が、島根県立石見美術館展示室Dで12月16日から2027年2月1日まで行われる。開館時間は9:30〜18:00（入場は17:30まで）。観覧料・休館日は未確認。"}, {"t": "第17回 ハマグリ貝アート展（グラントワ多目的ギャラリー）", "d": "2026-12-16", "e": "2026-12-20", "p": "グラントワ多目的ギャラリー（島根県芸術文化センター）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-16-hamaguri-art.jpg", "time": "9:30〜", "free": true, "tk": false, "c": "益田産ハマグリの中はアートな世界が詰まってる。第17回ハマグリ貝アート展です。\n\n日時：12月16日（水）〜20日（日）9:30〜18:00（最終日のみ15:00まで）\n入場無料（一部体験コーナーでは材料費が必要になります）\n\n応募作品は全品展示しています。受賞作品の表彰式は12月20日（日）午前11時から展示会場で行われます。\n\n見る・学ぶ「世界の貝、大集合」\n今年は「万国博覧貝！」を会場にて開催。びっくりするほど大きな貝、切手になっている美しい貝、猛毒の毒を持っている貝、不思議な形の貝、なかなか見つからない珍しい貝など、世界中の貝をじっくりご覧いただけます。地元で集めた貝もいっぱい。米粒大"}, {"t": "コレクション展「銀幕の森英恵」", "d": "2026-12-17", "e": "2027-03-08", "p": "島根県立石見美術館 展示室C（益田市有明町5-15、グラントワ内）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "吉賀町出身の世界的ファッションデザイナー森英恵の作品を紹介するコレクション展。映画『狂った果実』の衣装「赤い花柄の男性用アロハシャツ」などを展示。会期は2026年12月17日〜2027年3月8日。休館日は未確認。観覧料は未確認。"}, {"t": "はぎマルシェ", "d": "2026-12-19", "e": "2026-12-19", "p": "中央公園（山縣有朋像周辺、萩市江向552-2）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "", "free": false, "tk": false, "c": "萩市での開催。中央公園（山縣有朋像周辺）ではぎマルシェが開かれ、農家さんおすすめの萩の季節野菜や加工品などを直売する。少雨決行で、天候により中止する場合があり、詳しくはFacebook確認と案内されている。出典は萩市ホームページ掲載の「ナナシマチ（山口県央連携都市圏域）イベント情報2026年12月号」PDF。"}, {"t": "イルミネーション×クリスマス×お化け屋敷（安田公民館）", "d": "2026-12-19", "e": "2027-01-03", "p": "安田公民館", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-yasuda-illumination.jpg", "time": "17:30〜", "free": true, "tk": false, "c": "安田公民館でイルミネーションが点灯中です。12月19日（土）にはクリスマスイベントとお化け屋敷も開催されます。\n\nイルミネーション点灯期間：11月28日〜1月3日\n点灯時間：17:30〜20:30（期間中毎日点灯予定）\n安田小学校5・6年生、遠田保育園の子どもたちがペットボトル灯ろうを作りました。\n\nクリスマスイベント\n日時：12月19日（土）17:00〜19:30（出店は20:30まで）\nステージは室内開催。サンタさんがプレゼントを持ってやってきます。\n・東陽中吹奏楽部 17:00〜17:30\n・Happy Sunshine（ダンス＆ドラム）17:40〜17:55\n\nお化け屋敷〜ようこそ、恐"}, {"t": "津和野夜神楽公演（12月・長福千原座神楽社中）", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野町（会場は未確認）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "毎月第3土曜日に開催される津和野の夜神楽公演。12月は長福千原座神楽社中が出演する。会場と料金は未確認。"}, {"t": "津和野駅 X'mas Night2026 ～津和野の小さなクリスマス～", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野駅周辺（津和野町後田）", "a": "津和野", "chip": "島根 津和野町", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/11/2026tsuwanoXsmasnightNEW.jpg", "time": "18:00〜", "free": false, "tk": false, "c": "津和野駅イルミネーション点灯式にあわせたクリスマスイベント。毎年恒例の駅探検クイズや屋台縁日ブースもある。18:00〜津和野駅イルミネーション点灯式・駅前D51194ミニライトアップ。主催：（一社）津和野町観光協会、共催：津和野町商工会。問合せ：津和野町観光協会 0856-72-1771。"}, {"t": "美又温泉 夜神楽定期公演（追原神楽社中）", "d": "2026-12-19", "e": "2027-03-20", "p": "美又温泉会館2階（浜田市金城町追原）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-19-mimata-yokagura.jpg", "time": "20:00〜", "free": false, "tk": false, "c": "美又温泉で開かれる夜神楽の定期公演。出演は追原神楽社中です。\n\n日時：2026年12月19日（土）〜2027年3月20日（土）20:00開演\n上演日は下記の日程のみです。\n2026年12月19日（土）・20日（日）\n2027年1月15日（金）・16日（土）・22日（金）・29日（金）・30日（土）\n2027年2月5日（金）・12日（金）・19日（金）・20日（土）・26日（金）・27日（土）\n2027年3月20日（土）\n\n会場：美又温泉会館（浜田市金城町追原）\n入場料：1,000円（小学生以下無料）\n予約制ではなく、先着順でご案内となります。\n演目：大蛇＋1〜2演目\n写真・動画の撮影は可能です"}, {"t": "自然のリース（ホリデー創作活動）", "d": "2026-12-19", "e": "2026-12-20", "p": "浜田市世界こども美術館 1F創作室（浜田市野原町859-1）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "企画展「たんけん！生きもの展」の関連ホリデー創作活動。土・日・祝日に事前予約なしで参加できる。自然のリースを作る。参加申込は15:30まで。美術館の観覧料が別途必要かどうかは未確認。"}, {"t": "萩・明倫学舎ライトアップ", "d": "2026-12-19", "e": "2027-01-06", "p": "萩・明倫学舎 本館正面玄関周辺（山口県萩市）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "18:00〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式の年末年始案内によると、萩・明倫学舎正面玄関周辺で2026年12月19日から2027年1月6日まで18:00〜21:00にライトアップが行われる。料金は公式ページに記載がなく未確認。"}, {"t": "養老館ナイト～藩校養老館で過ごす土曜の夜", "d": "2026-12-19", "e": "2026-12-19", "p": "津和野藩校養老館（津和野町後田ロ66）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "12月と2027年1月16日までの毎週土曜の夜に開催される「養老館ナイト」。12月19日・26日、1月2日・9日・16日も開催予定で、地酒や石見神楽など津和野の暮らしや文化を見て・聞いて・体験できる時間と案内されている。各回事前申し込み不要。12月19日の具体的なプログラム内容は未確認。"}, {"t": "冬のスペシャル おはなし会（益田市立図書館）", "d": "2026-12-20", "e": "2026-12-20", "p": "益田市立図書館 2F 視聴覚室", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-20-ohanashikai.jpg", "time": "10:30〜", "free": false, "tk": false, "c": "益田市立図書館で、冬のスペシャルおはなし会が開かれます。申込不要・無料です。\n\n日時：12月20日（日）10:30〜11:30\n対象：親子（幼児〜小学校低学年）\n出演：たぁびいちいろの会・宮崎真理子先生\n\n人形劇・絵本の読み語り他\nたぁびいちいろの会は、市内の保育所・小学校・福祉施設に「おはなし」を届けているボランティアグループです。\n\n楽しい歌と楽器の演奏\n宮崎真理子先生は、市内の保育所・福祉施設等あらゆる場所で活動されている音楽療法士さんです。\n\n問い合わせ：益田市立図書館 TEL 22-4222"}, {"t": "松永さんのハーブ教室〈薬研や乳鉢を使ってつくるお香とハーブボール〉", "d": "2026-12-20", "e": "2026-12-20", "p": "旧畑迫病院（津和野町邑輝829-1）", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "旧畑迫病院で開催中の企画「薬を作る道具たち」の関連イベント（要申込）。夏の間にドライにしたヨモギやミントなどを薬研や乳鉢で細かくし、冬のお供になるお香やハーブボールを作る。講師はセラピストの松永明子さん。問合せ：旧畑迫病院 0856-72-0338。"}, {"t": "歳末 美都温泉神楽公演", "d": "2026-12-20", "e": "2026-12-20", "p": "美都温泉 湯元館大広間（益田市美都町宇津川ロ630-3）", "a": "美都", "chip": "島根 益田市", "img": "https://www.kankou-shimane.com/jp/wp-content/uploads/2026/12/20261220saimatsumitoonsenkagurakouenomote.jpg", "time": "10:30〜", "free": false, "tk": false, "c": "美都温泉湯元館大広間で「歳末 美都温泉神楽公演」が開かれる。丸茂神楽社中（ゲスト：種神楽保存会）による演目は神祇太鼓・塵輪・鍾馗・八岐大蛇。同日10:30〜12:00には小学生対象の子ども神楽体験教室もあり、事前申し込みはチラシ参照。問合せ：美都温泉 湯元館 0856-52-2100。"}, {"t": "浜田市民合唱団演奏会～明日を見つめて～", "d": "2026-12-20", "e": "2026-12-20", "p": "島根県立大学浜田キャンパス 講堂ホール（浜田市野原町）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "浜田市民合唱団の演奏会。閉校した浜田市立雲雀丘小学校卒業生のLilyさんが作詞作曲した『ハジマリノ丘』などを合同で演奏する。ゲストは浜田高校合唱部と弥栄中学校音楽部。問合せ：浜田市民合唱団 050-6867-4637。"}, {"t": "第45回年忘れ益田市民余芸大会", "d": "2026-12-20", "e": "2026-12-20", "p": "島根県芸術文化センター「グラントワ」（益田市有明町5-15）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "", "free": false, "tk": false, "c": "益田市の市民による年末恒例の余芸大会。開演時刻・入場料は未確認。"}, {"t": "ホリデー創作活動「ダンボールの写真たて」", "d": "2026-12-26", "e": "2026-12-27", "p": "浜田市世界こども美術館 1F創作室（浜田市野原町859-1）", "a": "浜田市", "chip": "島根 浜田市", "img": null, "time": "", "free": false, "tk": false, "c": "土・日・祝日に事前予約なしで参加できる浜田市世界こども美術館の「ホリデー創作活動」の一つ。12月26日・27日は「ダンボールの写真たて」を作る回で、参加費は300円。時間・会場・事前予約なしは公式ページのホリデー創作活動の案内で確認した。なお12月分の日程・参加費は公式ページの検索掲載で確認したもので、現在の公式ページ表示は次の企画展（2027年1月分）に切り替わっているため、掲載前に公式へ再確認が必要。"}, {"t": "歳末大売り出し（道の駅 ハピネスふくえ）", "d": "2026-12-26", "e": "2026-12-28", "p": "道の駅 ハピネスふくえ（山口県萩市大字福井下4014-2）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "8:30〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式の年末年始案内で、道の駅ハピネスふくえの歳末大売り出しが12月26日から28日まで8:30〜17:00と案内されている。内容の詳細は公式ページに記載がなく未確認。"}, {"t": "石見の夜神楽益田公演 夜神楽舞い納め公演", "d": "2026-12-26", "e": "2026-12-26", "p": "益田駅前ビル EAGA3階 大ホール（益田市）", "a": "市街地", "chip": "島根 益田市", "img": null, "time": "19:00〜", "free": false, "tk": false, "c": "石見の夜神楽益田公演の2026年の舞い納め公演。石見神楽上吉田保存会×真砂神楽保存会による豪華2社中のコラボ公演で、演目は黒塚・日本武尊・大江山。会場は益田駅前ビルEAGA3階大ホール。舞い納め公演の開演時刻は未確認（定期公演の案内では開場19:00・開演19:30・終演21:00予定）。問合せ：益田市石見神楽公演事業実行委員会（事務局：益田市観光協会内）0856-22-7120。"}, {"t": "「大忘年会」RIP SLYMEのSUさんがスペシャルゲストDJ出演", "d": "2026-12-27", "e": "2026-12-27", "p": "MaJo Reef（マジョリーフ、益田市あけぼの東町9-2）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-27-daibonenkai.jpg", "time": "15:00〜", "free": false, "tk": true, "c": "ASOBU GROUP主催、ニュートネ4th & MaJo Reef 3rd ANNIVERSARYの「大忘年会」です。日時：2026年12月27日（日）15:00〜18:00。スペシャルゲストDJは、RIP SLYMEのSUさんです。ゲストDJはiD-GNZLS（from Kyoto）、ローカルDJはASOBU Groove、AALTO & Tatsu。フードはニュートネ（おでん・なむる）と、すし善（にぎり・巻物）。料金は当日3,500円、前売り3,500円（1ドリンク付き）で、50枚限定です。問い合わせ：ニュートネ 0856-23-3339、マジョリーフ 0856-22-6207。"}, {"t": "萩・年末お魚市（道の駅 萩しーまーと）", "d": "2026-12-27", "e": "2026-12-31", "p": "道の駅 萩しーまーと（山口県萩市椿東4160-61）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2022/12/900008.jpg", "time": "", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、真鯛・ブリ・アワビ・サザエ・フグなどの生鮮魚介や焼抜き蒲鉾、田作り、数の子、干しふぐ、地物野菜など年末年始食材の特売を行う。27・28日はいりこすくいどり、29〜31日は新鮮朝市年末スペシャルもある。"}, {"t": "萩市×TVアニメ『銀魂』コラボ【銀魂暦】閉幕前イベント「感謝のおもちをGETせよ！」", "d": "2026-12-27", "e": "2026-12-27", "p": "萩・明倫学舎 南門付近（山口県萩市、雨天時は萩市民館予定）", "a": "その他", "chip": "山口 萩市", "img": "https://www.hagishi.com/wp/wp-content/uploads/2026/12/もちまき2-1024x573.png", "time": "", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、銀魂コラボ閉幕前イベントとして12月27日15:00から萩・明倫学舎南門付近でもちまきを行う。おもちは3,000個。13:30からは本館周辺で先着300人分のフグ鍋お振る舞いもある。料金は公式ページに記載がなく未確認。"}, {"t": "暮れの市・お魚の市（道の駅 ゆとりパークたまがわ）", "d": "2026-12-29", "e": "2026-12-31", "p": "道の駅 ゆとりパークたまがわ（山口県萩市下田万2849-1）", "a": "その他", "chip": "山口 萩市", "img": null, "time": "8:30〜", "free": false, "tk": false, "c": "萩市での開催。萩市観光協会公式によると、12月29・30日に暮れの市、31日にお魚の市が8:30〜18:00に開かれる。"}, {"t": "山口線「津和野稲成号」運転（2027年1月1日〜3日）", "d": "2027-01-01", "e": "2027-01-03", "p": "山口線 新山口駅〜津和野駅", "a": "津和野", "chip": "島根 津和野町", "img": null, "time": "", "free": false, "tk": false, "c": "太皷谷稲成神社への初詣に向けた臨時列車「津和野稲成号」が2027年1月1日〜3日に山口線・新山口駅〜津和野駅間で1日1往復運転される。オリジナルヘッドマークを付けて運行。当初予定のC57 1号機から、全運転日ともけん引車がD51 200号機に変更された（12月11日追記）。「SLやまぐち号」と同時刻で運転。運賃・料金は公式プレスリリースに記載がなく未確認。"}, {"t": "追原神楽社中 新春神楽", "d": "2027-01-01", "e": "2027-01-01", "p": "美又まちづくりセンター（浜田市金城町追原176）", "a": "浜田市", "chip": "島根 浜田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2027-01-01-oihara-shinshun-kagura.jpg", "time": "13:00〜", "free": false, "tk": false, "c": "追原神楽社中による新春神楽です。\n\n日時：2027年1月1日（金）13:00開演（12:00開場）〜17:00終了予定\n会場：美又まちづくりセンター（浜田市金城町追原176）\n※例年とは会場が異なりますのでご注意ください。\n料金：大人1,000円（小学生以下無料）\n\n出店（美食工房みまた）：豚汁・おにぎり・焼きそば\n会場内飲食可能です。\n写真撮影・投稿可能、動画撮影は禁止です。\n\n問い合わせ：080-6327-1722（高原）"}, {"t": "来ぶらりマルシェ", "d": "2027-01-09", "e": "2027-01-09", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "1月9日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}, {"t": "ブルージードーナツ 益田市出張販売（島根銀行益田支店）", "d": "2027-01-22", "e": "2027-01-22", "p": "島根銀行益田支店 店内", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/2026-12-18-blueg-masuda.jpg", "time": "11:00〜", "free": false, "tk": false, "c": "江津市のBLUE-G DONUT&CAFE（ブルージードーナツ）の、益田市出張販売です。日時：2027年1月22日（金）11:00〜。場所は島根銀行益田支店の店内です。問い合わせ：BLUE-G DONUT&CAFE 0855-52-7007（江津市江津町1258-3）。"}, {"t": "来ぶらりマルシェ", "d": "2027-02-06", "e": "2027-02-06", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "2月6日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}, {"t": "来ぶらりマルシェ", "d": "2027-03-06", "e": "2027-03-06", "p": "益田市立図書館前庭（雨天時は図書館2階視聴覚室）", "a": "市街地", "chip": "島根 益田市", "img": "https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/library-marche.jpg", "time": "10:00〜", "free": false, "tk": false, "c": "3月6日（土）10:00〜14:00。図書館からはじまる小さな出会い。ハンドメイド雑貨やフードの販売、ワークショップなど楽しいお店が並びます。日によって出店内容は変わります。主催：来ぶらりマルシェ実行委員会。"}];
 var WD=['日','月','火','水','木','金','土'];
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var sel=new Date(today), view=new Date(today.getFullYear(),today.getMonth(),1);
 var area='all', ticket=false;
-function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function hasEvent(ds){return EV.some(function(e){return e.d<=ds&&ds<=e.e})}
+function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e}).length}
+
 function drawCal(){
- document.getElementById('calTitle').textContent=view.getFullYear()+'年'+(view.getMonth()+1)+'月';
+ document.getElementById('calTitle').innerHTML='<span class="num">'+view.getFullYear()+'</span><span class="unit">年</span><span class="num">'+(view.getMonth()+1)+'</span><span class="unit">月</span>';
  var first=new Date(view.getFullYear(),view.getMonth(),1), last=new Date(view.getFullYear(),view.getMonth()+1,0);
- var html='',d=1-first.getDay();
+ var html='', d=1-first.getDay();
  while(d<=last.getDate()){
-  html+='<tr>';
   for(var i=0;i<7;i++,d++){
-   if(d<1||d>last.getDate()){html+='<td></td>';continue}
-   var cur=new Date(view.getFullYear(),view.getMonth(),d), ds=fmt(cur);
-   var cls='day'+(i===0?' sun':i===6?' sat':'')+(ds===fmt(today)?' today':'')+(ds===fmt(sel)?' on':'');
-   html+='<td><button class="'+cls+'" data-d="'+ds+'">'+d+(hasEvent(ds)?'<span class="dot"></span>':'')+'</button></td>';
+   if(d<1||d>last.getDate()){html+='<div class="calendar-cell empty"></div>';continue}
+   var cur=new Date(view.getFullYear(),view.getMonth(),d), ds=fmt(cur), n=countOn(ds);
+   var cls='calendar-cell'+(i===0?' sun':i===6?' sat':'')+(ds===fmt(today)?' today':'');
+   html+='<button class="'+cls+'" data-d="'+ds+'" aria-label="'+(view.getMonth()+1)+'月'+d+'日 '+n+'件">'
+     +'<span class="day-number">'+d+'</span>'
+     +(n?'<span class="day-count-wrap"><span class="day-count-pill"><span class="num">'+n+'</span><span class="unit">件</span></span></span>':'')
+     +'</button>';
   }
-  html+='</tr>';
  }
- document.getElementById('calBody').innerHTML=html;
- document.querySelectorAll('.day').forEach(function(b){b.onclick=function(){var p=b.dataset.d.split('-');sel=new Date(+p[0],+p[1]-1,+p[2]);draw()}});
+ document.getElementById('calGrid').innerHTML=html;
+ document.querySelectorAll('.calendar-cell[data-d]').forEach(function(b){
+  b.onclick=function(){var p=b.dataset.d.split('-');sel=new Date(+p[0],+p[1]-1,+p[2]);showList()};
+ });
 }
-function draw(){
- drawCal();
+
+function drawList(){
  var ds=fmt(sel), q=document.getElementById('q').value.trim();
  var list=EV.filter(function(e){return e.d<=ds&&ds<=e.e});
  if(area!=='all')list=list.filter(function(e){return e.chip===area});
@@ -139,17 +223,32 @@ function draw(){
   var b=document.getElementById(x[0]);
   b.innerHTML='<b>'+x[1]+'</b><span>'+x[2].getDate()+'('+WD[x[2].getDay()]+')</span>';
   b.className=fmt(sel)===fmt(x[2])?'on':'';
-  b.onclick=function(){sel=new Date(x[2]);view=new Date(sel.getFullYear(),sel.getMonth(),1);draw();document.querySelector('.head').scrollIntoView({behavior:'smooth'})};
+  b.onclick=function(){sel=new Date(x[2]);drawList();window.scrollTo(0,0)};
  });
 }
+function showList(){
+ document.getElementById('topScreen').hidden=true;
+ document.getElementById('listScreen').hidden=false;
+ drawList(); window.scrollTo(0,0);
+}
+function showTop(){
+ document.getElementById('listScreen').hidden=true;
+ document.getElementById('topScreen').hidden=false;
+ view=new Date(sel.getFullYear(),sel.getMonth(),1);
+ drawCal(); window.scrollTo(0,0);
+}
+document.getElementById('backBtn').onclick=showTop;
 document.getElementById('prev').onclick=function(){view.setMonth(view.getMonth()-1);drawCal()};
 document.getElementById('next').onclick=function(){view.setMonth(view.getMonth()+1);drawCal()};
-document.getElementById('q').addEventListener('input',draw);
+document.getElementById('q').addEventListener('input',drawList);
 var chips=['all'].concat(Array.from(new Set(EV.map(function(e){return e.chip}))));
 document.getElementById('areas').innerHTML=chips.map(function(a){return '<button data-a="'+esc(a)+'" class="'+(a==='all'?'on':'')+'">'+(a==='all'?'すべて':esc(a))+'</button>'}).join('');
-document.querySelectorAll('#areas button').forEach(function(b){b.onclick=function(){area=b.dataset.a;document.querySelectorAll('#areas button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('critName').textContent=area==='all'?'山陰全域':area;draw()}});
+document.querySelectorAll('#areas button').forEach(function(b){b.onclick=function(){area=b.dataset.a;document.querySelectorAll('#areas button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('critName').textContent=area==='all'?'山陰全域':area;drawList()}});
 document.getElementById('areaBtn').onclick=function(){document.getElementById('areas').classList.toggle('show')};
-document.getElementById('crit').onclick=function(){document.getElementById('areas').classList.add('show');document.getElementById('areas').scrollIntoView({behavior:'smooth',block:'center'})};
-document.getElementById('tkBtn').onclick=function(){ticket=!ticket;this.classList.toggle('on',ticket);draw()};
-draw();
-</script></body></html>
+document.getElementById('crit').onclick=function(){document.getElementById('areas').classList.add('show')};
+document.getElementById('tkBtn').onclick=function(){ticket=!ticket;this.classList.toggle('on',ticket);drawList()};
+drawCal();
+if(location.hash==='#list'){sel=new Date(today);showList()}
+</script>
+</body>
+</html>
