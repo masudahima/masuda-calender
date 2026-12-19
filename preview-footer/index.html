@@ -57,8 +57,9 @@
 .guide-card-title{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:22px;font-weight:900;color:#5b21b6;line-height:1.35;margin:2px 0 4px}
 .guide-card-text{font-size:13px;line-height:1.65;color:#554e70}
 .guide-card-more{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:13.5px;font-weight:900;color:#7c3aed;margin-top:10px}
-.guide-card-art{flex:0 0 118px;display:flex}
-.guide-card-art svg{display:block;width:100%;height:100%}
+.guide-card-art{flex:0 0 132px;display:flex;position:relative}
+.guide-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.guide-card-credit{position:absolute;right:4px;bottom:4px;font-size:8px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:2px 4px}
 @media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-list{scroll-snap-type:none}.pl-slot{height:auto;min-height:0}.pl-card{width:100%;transform:none!important;opacity:1!important;filter:none!important}.pl-ph{min-height:300px}}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -334,7 +335,7 @@
             <span class="guide-card-text">名所・温泉・まち歩き。益田・津和野・浜田・萩・吉賀・江津の見どころを写真付きで。</span>
             <span class="guide-card-more">ガイドを見る →</span>
           </span>
-          <span class="guide-card-art" aria-hidden="true"><svg viewBox="0 0 118 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="118" height="150" fill="#dff2fc"/><circle cx="88" cy="30" r="14" fill="#f6c945"/><path d="M0 96 L34 52 L58 82 L78 58 L118 100 L118 150 L0 150 Z" fill="#79b94a"/><path d="M0 116 Q20 106 40 116 T80 116 T118 116 L118 150 L0 150 Z" fill="#55aee0"/><path d="M0 132 Q20 124 40 132 T80 132 T118 132 L118 150 L0 150 Z" fill="#7c3aed" opacity=".55"/></svg></span>
+          <span class="guide-card-art"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/guide-taikodani-20261219-s.jpg" alt="津和野・太皷谷稲成神社の拝殿" loading="lazy"><span class="guide-card-credit">写真 Fg2 / PD</span></span>
         </a>
       </section>
       <!-- ===== 観光ガイドここまで ===== -->
