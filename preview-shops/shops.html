@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>益田のお店｜個室あり・子供連れ向けで探せる飲食店・カフェ｜益田お店プレビュー</title>
+<meta name="description" content="益田市内の飲食店・カフェ27件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2440;--purple:#7c3aed;--purple-dark:#5b21b6;--cream:#fff8ec;--peach:#f3d2bd;--line:#ddd3f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fffdf8;color:var(--ink);font-size:14.5px;line-height:1.7;padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.shops-header{background:linear-gradient(180deg,#efe7ff,#faf6ff);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.shops-header-inner{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.shops-back{font-size:20px;font-weight:900;color:var(--purple-dark);text-decoration:none;line-height:1;padding:8px 6px}
+.shops-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;color:var(--purple-dark)}
+.shops-header-spacer{width:32px}
+.breadcrumb{font-size:13px;color:#8a84a3;margin:16px 2px 10px}
+.breadcrumb a{color:var(--purple);font-weight:700}
+.hero{background:var(--cream);border:1.5px solid var(--peach);border-radius:22px;padding:20px 18px}
+.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:25px;font-weight:900;line-height:1.4;color:var(--purple-dark)}
+.hero p{margin-top:8px;color:#554e70}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-links a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px;color:var(--purple);text-decoration:none}
+.filter-box{background:#fff;border:1.5px solid var(--peach);border-radius:20px;padding:14px 14px 10px;margin:16px 0 6px}
+.filter-label{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:14px;color:var(--purple-dark);margin:4px 2px 8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13.5px;color:#554e70;background:#faf6ff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.chip span{font-size:11px;color:#a39bb8;margin-left:5px}
+.chip.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.chip.active span{color:#e9e2ff}
+.result-line{font-size:13px;color:#8a84a3;margin:12px 2px 2px}
+.result-line b{color:var(--purple-dark);font-size:16px}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}
+.shop-card{border:1.5px solid #f0e2d4;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 3px 0 rgba(124,58,237,.08)}
+.shop-card[hidden]{display:none}
+.shop-photo{display:block;position:relative;aspect-ratio:4/3;background:#efe7ff}
+.shop-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.shop-area{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:var(--purple-dark);font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;box-shadow:0 1px 4px rgba(42,36,64,.2)}
+.shop-body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.shop-genre{font-size:11px;font-weight:900;color:#e75480}
+.shop-name{font-family:'Zen Maru Gothic',sans-serif;font-size:15.5px;font-weight:900;line-height:1.4;margin:2px 0 4px}
+.shop-desc{font-size:12.5px;line-height:1.65;color:#554e70;flex:1}
+.shop-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;font-weight:900;color:var(--purple-dark);background:#efe7ff;border-radius:999px;padding:3px 9px}
+.shop-src{font-size:10px;color:#a39bb8;margin-top:8px;line-height:1.5}
+.shop-link{margin-top:6px;font-size:12.5px;font-weight:900;color:var(--purple);text-decoration:none}
+.empty-note{grid-column:1/-1;text-align:center;color:#8a84a3;padding:36px 10px;font-weight:700}
+.footer-note{font-size:11.5px;color:#8a84a3;margin-top:26px;line-height:1.8}
+.footer-back{display:inline-block;margin-top:18px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:var(--purple);text-decoration:none}
+.fixed-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:4px;background:rgba(255,255,255,.96);border:1.5px solid var(--peach);border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(42,36,64,.18);max-width:calc(100vw - 24px)}
+.fixed-bar button,.fixed-bar a{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13.5px;color:#554e70;background:none;border:none;border-radius:999px;padding:10px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fixed-bar .fb-filter{background:#efe7ff;color:var(--purple-dark)}
+.fixed-bar .fb-filter.on{background:var(--purple);color:#fff}
+.filter-sheet{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + env(safe-area-inset-bottom));z-index:61;width:min(430px,calc(100vw - 24px));background:#fff;border:1.5px solid var(--peach);border-radius:22px;padding:16px 16px 8px;box-shadow:0 14px 36px rgba(42,36,64,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.filter-sheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sheet-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:16px;color:var(--purple-dark)}
+.sheet-close{background:#faf6ff;border:1.5px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:900;color:#554e70;cursor:pointer}
+@media(max-width:420px){.shop-grid{gap:9px}.shop-desc{font-size:12px}.fixed-bar button,.fixed-bar a{padding:10px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="shops-header"><div class="shops-header-inner">
+<a class="shops-back" href="../preview-footer/index.html" aria-label="トップに戻る">←</a>
+<p class="shops-header-title">◎ 益田のお店</p><span class="shops-header-spacer"></span>
+</div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../preview-footer/index.html">ホーム</a> ／ 益田のお店</p>
+<section class="hero">
+<h1>益田のお店</h1>
+<p>益田市内の飲食店・カフェ27件を写真付きで紹介します。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。タグは公式サイト・観光協会ページで確認できたものだけ付けています。</p>
+<div class="hero-links"><a href="../guide.html">観光ガイド</a><a href="../onsen.html">温泉まとめ</a><a href="../iimono.html">石見のいいもの</a></div>
+</section>
+<section class="filter-box" aria-label="絞り込み">
+<p class="filter-label">条件で探す</p>
+<div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>27件</span></button><button class="chip" data-tag="個室あり">個室あり<span>3件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>5件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>4件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>18件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>11件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>6件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>3件</span></button></div>
+<p class="filter-label">ジャンルで探す</p>
+<div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて</button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>6件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>4件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>4件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>4件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>2件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>6件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>1件</span></button></div>
+</section>
+<p class="result-line"><b id="result-count">27</b> 件のお店</p>
+<div class="shop-grid" id="shop-grid">
+<article class="shop-card" data-tags="駐車場あり" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://yasuragi-onsen.jp/" target="_blank" rel="noopener"><img src="https://yasuragi-onsen.jp/files/site_config/capture.jpg?1797682932" alt="匹見峡温泉やすらぎの湯（お食事処）" loading="lazy"><span class="shop-area">匹見</span></a>
+<div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">匹見峡温泉やすらぎの湯（お食事処）</h3>
+<p class="shop-desc">匹見峡温泉やすらぎの湯の中にある食事処です。自家製出汁のうどんやそば、数量限定の定食セットが案内されており、入浴とあわせて利用できます。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://yasuragi-onsen.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="テイクアウト ランチあり 駐車場あり" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://www.kaisen-enishi.com/" target="_blank" rel="noopener"><img src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/shops-kaisen-ensai-20261219.jpg" alt="廻鮮 鮨彩" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">寿司</p><h3 class="shop-name">廻鮮 鮨彩</h3>
+<p class="shop-desc">高津にある回転寿司店で、旬のネタの握りから海鮮丼などのランチ、持ち帰り用の盛り合わせまで幅広く揃っています。</p>
+<p class="shop-tags"><span class="tag">テイクアウト</span><span class="tag">ランチあり</span><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：廻鮮 鮨彩 公式サイト掲載画像（直リンク不可のため自サイト保存）</p>
+<a class="shop-link" href="https://www.kaisen-enishi.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="座敷あり 子供連れ向け 駐車場あり ランチあり バリアフリー" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://www.kaiyououkoku.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/mochiishikaiyououkoku_004.jpg" alt="持石海陽王国レストラン" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">海鮮</p><h3 class="shop-name">持石海陽王国レストラン</h3>
+<p class="shop-desc">持石海岸沿い、船をモデルにした建物の2階で日本海を眺めながら地産食材の料理が味わえるレストラン。海を見ながらの食事にぴったりです。</p>
+<p class="shop-tags"><span class="tag">座敷あり</span><span class="tag">子供連れ向け</span><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">バリアフリー</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kaiyououkoku.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="ランチあり" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://www.kankou-shimane.com/mag/11522.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/themes/navi_jp/static_data/mag/11522/images/day1_2.jpg" alt="田吾作" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">田吾作</h3>
+<p class="shop-desc">赤城町で石見の魚を使った「えびす丼」が味わえるお店。日本海の活魚に山間部のワサビを合わせた、ご当地色の濃い一杯が看板です。</p>
+<p class="shop-tags"><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/mag/11522.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="座敷あり 子供連れ向け 駐車場あり" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://www.kankou-shimane.com/destination/47006" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1118_1.jpg" alt="竹の家" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">竹の家</h3>
+<p class="shop-desc">益田駅前で奥出雲産の石臼挽き粉を使った手打ち出雲そばが味わえる老舗。三色割子が人気で、そば寿司などの変わりメニューもあります。</p>
+<p class="shop-tags"><span class="tag">座敷あり</span><span class="tag">子供連れ向け</span><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/destination/47006" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり テイクアウト" data-genre="和食・海鮮">
+<a class="shop-photo" href="http://mito-onsen.com/publics/index/24/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/2181_1.jpg" alt="美都温泉 お食事処ゆずのき" loading="lazy"><span class="shop-area">美都</span></a>
+<div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">美都温泉 お食事処ゆずのき</h3>
+<p class="shop-desc">美都温泉湯元館に隣接する食事処です。柚子の風味を生かしたゆずのきうどんや定食があり、温泉のあとの食事にも立ち寄りやすい場所です。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="http://mito-onsen.com/publics/index/24/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="個室あり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="https://www.minoya-masuda.com/" target="_blank" rel="noopener"><img src="https://www.minoya-masuda.com/wp-content/uploads/2021/08/sec1_1.jpg" alt="MINOYA" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">居酒屋</p><h3 class="shop-name">MINOYA</h3>
+<p class="shop-desc">益田駅から徒歩3分、野菜を豚バラで巻いて炭火で焼く「まきまき串」が自慢の居酒屋。鮮魚の刺身や一品メニューも揃っています。</p>
+<p class="shop-tags"><span class="tag">個室あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.minoya-masuda.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="https://search.yakiniku.jp/shop/store/store-432/" target="_blank" rel="noopener"><img src="https://www.yakiniku.jp/sakai/wp-content/uploads/2024/10/59faa5ac2376345e2a047824907eac1b-848x582.jpg" alt="炭火焼肉屋さかい 益田店" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">焼肉</p><h3 class="shop-name">炭火焼肉屋さかい 益田店</h3>
+<p class="shop-desc">乙吉町にある炭火焼肉のチェーン店。公式店舗ページでは焼き肉・しゃぶしゃぶの店として案内されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://search.yakiniku.jp/shop/store/store-432/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="座敷あり 子供連れ向け 駐車場あり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="http://iikagen-ya.com/free/shop-masuda" target="_blank" rel="noopener"><img src="https://goope.jp/goope/6446/1106091740463tgp.jpg" alt="炭火焼鳥いいかげんや益田店" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">居酒屋</p><h3 class="shop-name">炭火焼鳥いいかげんや益田店</h3>
+<p class="shop-desc">益田駅から徒歩1分の鶏専門の焼き鳥店。串焼きを中心に鶏料理が揃い、家族連れや大人数の集まりにも使いやすいお店です。</p>
+<p class="shop-tags"><span class="tag">座敷あり</span><span class="tag">子供連れ向け</span><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="http://iikagen-ya.com/free/shop-masuda" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="個室あり 駐車場あり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="https://www.masuda-bikkuriya.com/" target="_blank" rel="noopener"><img src="https://www.masuda-bikkuriya.com/shared/img/index/s4_img_1.jpg" alt="鶏ダイニング びっくりや" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">居酒屋</p><h3 class="shop-name">鶏ダイニング びっくりや</h3>
+<p class="shop-desc">益田駅近くで、名物の骨付焼き鳥「びっくり焼き」と市場で目利きした鮮魚の料理が楽しめる鶏ダイニング。地酒や地ビールと合わせたい一軒です。</p>
+<p class="shop-tags"><span class="tag">個室あり</span><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.masuda-bikkuriya.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://mascoshotel.com/bar-dining/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/2157_3.jpg" alt="MASCOS BAR&amp;DINING" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">MASCOS BAR&amp;DINING</h3>
+<p class="shop-desc">益田駅近くのマスコスホテル1階にある食事スポットです。地元の魚介や野菜、肉を使った料理や、さまざまなお酒が紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://mascoshotel.com/bar-dining/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり 子供連れ向け バリアフリー" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://www.kankou-shimane.com/destination/47236" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1117_2.jpg" alt="キッチンそらら" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">キッチンそらら</h3>
+<p class="shop-desc">萩・石見空港内にあるレストランで、滑走路を眺めながら食事ができます。空港はちみつを使ったピザやホットケーキなどのメニューが紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">子供連れ向け</span><span class="tag">バリアフリー</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/destination/47236" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://cafe-kakinoki.com/index.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1673_1.jpg" alt="ダイニングカフェ柿の木" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">ダイニングカフェ柿の木</h3>
+<p class="shop-desc">益田市高津町の海岸近くにあるダイニングカフェです。テラス席から波音を聞きながら食事ができ、ランチのセットメニューが紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://cafe-kakinoki.com/index.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="http://www.kurikuricoffee.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1347_1.jpg" alt="栗栗珈琲" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">栗栗珈琲</h3>
+<p class="shop-desc">益田市あけぼの西町にある、スペシャルティコーヒーを扱う喫茶店です。コーヒー豆のオンラインストアも案内されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="http://www.kurikuricoffee.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="洋食">
+<a class="shop-photo" href="http://www.bonne-maman-nobu.com/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1284_5.jpg" alt="BONNE-MAMAN NOBU（ボンヌママン ノブ）" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">洋食</p><h3 class="shop-name">BONNE-MAMAN NOBU（ボンヌママン ノブ）</h3>
+<p class="shop-desc">益田市高津町の海岸近くで、日本海を眺めながらフレンチのコース料理を楽しめるレストランです。魚と肉のコースが選べると紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="http://www.bonne-maman-nobu.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="洋食">
+<a class="shop-photo" href="https://www.kankou-shimane.com/destination/46860" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1346_1.jpg" alt="ふらんす風 ひきのや" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">洋食</p><h3 class="shop-name">ふらんす風 ひきのや</h3>
+<p class="shop-desc">益田市あけぼの西町にある、お箸で気軽に楽しめるフランス料理の店です。選べるメイン料理や食用花のサラダ、ケーキ付きのランチが紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/destination/46860" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり" data-genre="洋食">
+<a class="shop-photo" href="https://www.kankou-shimane.com/destination/46853" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1120_1.jpg" alt="森の洋食屋さん ねむの木" loading="lazy"><span class="shop-area">匹見</span></a>
+<div class="shop-body"><p class="shop-genre">洋食</p><h3 class="shop-name">森の洋食屋さん ねむの木</h3>
+<p class="shop-desc">益田市匹見町で、旧校舎を生かした建物の中で食事ができる洋食店です。匹見の木を使った器や、地元食材を使ったパスタなどが紹介されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/destination/46853" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="ランチあり" data-genre="洋食">
+<a class="shop-photo" href="https://www.noramare.jp/" target="_blank" rel="noopener"><img src="https://noramare.jp/image/ap01.png" alt="海のごはん家 ノラ・マーレ" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">洋食</p><h3 class="shop-name">海のごはん家 ノラ・マーレ</h3>
+<p class="shop-desc">益田市木部町の海を望む高台にあるホテル併設のレストランです。地元食材を使った石窯料理が公式サイトで紹介されています。</p>
+<p class="shop-tags"><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.noramare.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="テイクアウト" data-genre="パン・スイーツ">
+<a class="shop-photo" href="https://www.moritani-fruits.com/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/moritani_spot.jpg" alt="Fruits moritani（フルーツ モリタニ）" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">スイーツ</p><h3 class="shop-name">Fruits moritani（フルーツ モリタニ）</h3>
+<p class="shop-desc">益田駅前にあるフルーツギフトの店で、店内カフェでは旬の果物を使ったパフェやフルーツサンドが紹介されています。贈答用の果物も取り揃えています。</p>
+<p class="shop-tags"><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="https://www.moritani-fruits.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり" data-genre="パン・スイーツ">
+<a class="shop-photo" href="http://www.monukka.ecweb.jp" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1286_1.jpg" alt="パン＆コンフィチュール Monukka（モヌッカ）" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">パン</p><h3 class="shop-name">パン＆コンフィチュール Monukka（モヌッカ）</h3>
+<p class="shop-desc">益田市高津にあるパンとコンフィチュールの店です。自家製ぶどうを使ったコンフィチュールがあり、イートインスペースも案内されています。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<a class="shop-link" href="http://www.monukka.ecweb.jp" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="テイクアウト" data-genre="麺類">
+<a class="shop-photo" href="https://www.s-dondon.co.jp/shoplist/%e3%81%a9%e3%82%93%e3%81%a9%e3%82%93-%e7%9b%8a%e7%94%b0%e3%81%82%e3%81%91%e3%81%bc%e3%81%ae%e5%ba%97/" target="_blank" rel="noopener"><img src="https://www.s-dondon.co.jp/wp-content/uploads/2026/06/46ee0c003894febcb977032f8eb6f1f1-1024x768.png" alt="どんどん 益田あけぼの店" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">うどん</p><h3 class="shop-name">どんどん 益田あけぼの店</h3>
+<p class="shop-desc">あけぼの本町にあるうどん店で、自家製の打ち立て麺が案内されています。店内は広めに作られているとのことで、家族での利用も想定されています。</p>
+<p class="shop-tags"><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：どんどん公式サイトの益田あけぼの店ページ掲載画像</p>
+<a class="shop-link" href="https://www.s-dondon.co.jp/shoplist/%e3%81%a9%e3%82%93%e3%81%a9%e3%82%93-%e7%9b%8a%e7%94%b0%e3%81%82%e3%81%91%e3%81%bc%e3%81%ae%e5%ba%97/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="座敷あり 駐車場あり" data-genre="麺類">
+<a class="shop-photo" href="https://dskgroup.co.jp/shop/8191-2/" target="_blank" rel="noopener"><img src="https://dskgroup.co.jp/dsk/wp-content/uploads/2024/05/baa55508c28ec1871707e59c7073716e.jpg" alt="らーめんみそ達" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">ラーメン</p><h3 class="shop-name">らーめんみそ達</h3>
+<p class="shop-desc">東町にあるラーメン店です。公式店舗ページでは座敷席と駐車場の有無が案内されており、車で訪れる場合も確認しやすくなっています。</p>
+<p class="shop-tags"><span class="tag">座敷あり</span><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：どさん子公式サイトのらーめんみそ達店舗ページ掲載画像</p>
+<a class="shop-link" href="https://dskgroup.co.jp/shop/8191-2/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="テイクアウト" data-genre="麺類">
+<a class="shop-photo" href="https://stores.marugame.com/111539" target="_blank" rel="noopener"><img src="https://dynl.mktgcdn.com/p/xtwuidCCwae8xYQ18r6XfJFdsMihK6JrreKxPooHBgQ/500x500.png" alt="丸亀製麺益田" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">うどん</p><h3 class="shop-name">丸亀製麺益田</h3>
+<p class="shop-desc">乙吉町にある讃岐釜揚げうどんの店です。公式店舗ページでは店内飲食に加えて、うどん弁当などのお持ち帰りメニューも案内されています。</p>
+<p class="shop-tags"><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：丸亀製麺公式の益田店舗ページ掲載画像</p>
+<a class="shop-link" href="https://stores.marugame.com/111539" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="" data-genre="麺類">
+<a class="shop-photo" href="https://www.kankou-shimane.com/pickup/31096.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2021/12/13_masuda_ramen.jpg" alt="後藤商店 自販機コーナー" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">うどん・そば・ラーメン（自販機）</p><h3 class="shop-name">後藤商店 自販機コーナー</h3>
+<p class="shop-desc">うどんやそば、ラーメンを自動調理する昭和レトロな麺類自販機があるスポットです。チャーシュー入りのラーメンなど、懐かしい味わいを求めて訪れる人も多いと紹介されています。</p>
+
+<p class="shop-src">写真：しまね観光ナビ（島根県公式観光情報サイト）の後藤商店紹介掲載画像（alt「自販機コーナー」）</p>
+<a class="shop-link" href="https://www.kankou-shimane.com/pickup/31096.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="テイクアウト" data-genre="麺類">
+<a class="shop-photo" href="https://iikagen-ya.com/free/kikkoya" target="_blank" rel="noopener"><img src="https://goope.jp/goope/6446/121214233152cmxb.jpg" alt="手打ちうどん 亀甲屋" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">うどん</p><h3 class="shop-name">手打ちうどん 亀甲屋</h3>
+<p class="shop-desc">乙吉町で、注文を受けてから製麺してゆでる手打ちうどんを出す店です。名物のとり天を使ったうどんや丼もあり、持ち帰り用のとり天も用意されています。</p>
+<p class="shop-tags"><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：亀甲屋公式ページ掲載の店内画像（alt「店内」）</p>
+<a class="shop-link" href="https://iikagen-ya.com/free/kikkoya" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="駐車場あり バリアフリー" data-genre="麺類">
+<a class="shop-photo" href="https://mitoshin.net/groumet" target="_blank" rel="noopener"><img src="https://mitoshin.net/img/groumet/groumet_img1.jpg" alt="道の駅サンエイト美都 驛そば" loading="lazy"><span class="shop-area">美都</span></a>
+<div class="shop-body"><p class="shop-genre">そば</p><h3 class="shop-name">道の駅サンエイト美都 驛そば</h3>
+<p class="shop-desc">道の駅サンエイト美都の中にある食堂で、つなぎを使わない十割そばを店内で製麺しています。うどんやわさび飯もあり、美都方面へのドライブ途中の食事に使えます。</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">バリアフリー</span></p>
+<p class="shop-src">写真：道の駅サンエイト美都公式サイトの「食べる」ページ掲載画像</p>
+<a class="shop-link" href="https://mitoshin.net/groumet" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-tags="個室あり 子供連れ向け ランチあり" data-genre="中華・食堂">
+<a class="shop-photo" href="http://senkyuu.jp/" target="_blank" rel="noopener"><img src="https://localplace.jp/assets/tmp200199499/pc/img/photo/photo_image1.jpg" alt="千休" loading="lazy"><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">中華</p><h3 class="shop-name">千休</h3>
+<p class="shop-desc">遠田町にある中華料理店で、長く親しまれてきた若鶏の唐揚げが看板です。麺類や定食もそろい、家族での食事にも使いやすい一軒です。</p>
+<p class="shop-tags"><span class="tag">個室あり</span><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：千休公式サイトの写真ギャラリー掲載画像</p>
+<a class="shop-link" href="http://senkyuu.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<p class="empty-note" id="empty-note" hidden>この条件のお店はまだありません。<br>条件を変えてみてください。</p>
+</div>
+<p class="footer-note">写真は各店の公式サイト・自治体・観光協会等の掲載画像を使用しています。タグは2026年12月19日時点で公式ページで確認できた内容です。営業時間・定休日・メニューは変わることがあるため、おでかけ前に公式・紹介ページでご確認ください。</p>
+<a class="footer-back" href="../preview-footer/index.html">← トップに戻る</a>
+</main>
+<div class="filter-sheet" id="filter-sheet" aria-hidden="true">
+<div class="sheet-head"><p class="sheet-title">絞り込む</p><button class="sheet-close" id="sheet-close" aria-label="閉じる">×</button></div>
+<p class="filter-label">条件で探す</p>
+<div class="chip-row" id="sheet-tag-row"></div>
+<p class="filter-label">ジャンルで探す</p>
+<div class="chip-row" id="sheet-genre-row"></div>
+</div>
+<nav class="fixed-bar" aria-label="固定バー">
+<button type="button" id="fb-top">↑ トップへ</button>
+<button type="button" class="fb-filter" id="fb-filter" aria-expanded="false">◎ 絞り込む</button>
+<a href="../preview-footer/index.html">‹ カレンダー</a>
+</nav>
+<script>
+(function(){
+  var state={tag:'',genre:''};
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.shop-card'));
+  var countEl=document.getElementById('result-count');
+  var emptyEl=document.getElementById('empty-note');
+  var fb=document.getElementById('fb-filter');
+  function apply(){
+    var n=0;
+    cards.forEach(function(c){
+      var okTag=!state.tag||(' '+c.dataset.tags+' ').indexOf(' '+state.tag+' ')>=0;
+      var okGenre=!state.genre||c.dataset.genre===state.genre;
+      var show=okTag&&okGenre;
+      c.hidden=!show;
+      if(show)n++;
+    });
+    countEl.textContent=n;
+    emptyEl.hidden=n!==0;
+    fb.classList.toggle('on',!!(state.tag||state.genre));
+    document.querySelectorAll('[data-tag]').forEach(function(b){b.classList.toggle('active',b.dataset.tag===state.tag);});
+    document.querySelectorAll('[data-genre]').forEach(function(b){b.classList.toggle('active',b.dataset.genre===state.genre);});
+  }
+  function bind(rowId,attr,key,closeAfter){
+    document.getElementById(rowId).addEventListener('click',function(ev){
+      var b=ev.target.closest('['+attr+']');
+      if(!b)return;
+      state[key]=b.dataset[key];
+      apply();
+      if(closeAfter)closeSheet();
+    });
+  }
+  // シート内チップは上部と同じものを複製して連動
+  document.getElementById('sheet-tag-row').innerHTML=document.getElementById('tag-row').innerHTML;
+  document.getElementById('sheet-genre-row').innerHTML=document.getElementById('genre-row').innerHTML;
+  bind('tag-row','data-tag','tag',false);
+  bind('genre-row','data-genre','genre',false);
+  bind('sheet-tag-row','data-tag','tag',true);
+  bind('sheet-genre-row','data-genre','genre',true);
+  var sheet=document.getElementById('filter-sheet');
+  function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');fb.setAttribute('aria-expanded','false');}
+  fb.addEventListener('click',function(){
+    var open=sheet.classList.toggle('open');
+    sheet.setAttribute('aria-hidden',open?'false':'true');
+    fb.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.getElementById('sheet-close').addEventListener('click',closeSheet);
+  document.addEventListener('click',function(ev){
+    if(!sheet.classList.contains('open'))return;
+    if(sheet.contains(ev.target)||fb.contains(ev.target))return;
+    closeSheet();
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeSheet();});
+  document.getElementById('fb-top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  apply();
+})();
+</script>
+</body>
+</html>
