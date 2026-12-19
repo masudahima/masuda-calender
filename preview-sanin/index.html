@@ -67,7 +67,7 @@ button{font-family:inherit;cursor:pointer}
 .note{font-size:11.5px;color:#7a6a9e;background:#faf7ff;border:1px solid #e3d8f7;border-radius:14px;padding:9px 12px;margin:16px 0 4px;line-height:1.65;font-family:'Noto Sans JP',sans-serif}
 
 /* ===== 一覧画面（日付タップ後） ===== */
-#listScreen{background:#f7f3fd;min-height:100dvh;padding-bottom:104px}
+#listScreen{background:#f7f3fd;min-height:100dvh;padding-bottom:40px}
 .list-top{padding-top:14px}
 .back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #1e4257;color:#1e4257;border-radius:999px;padding:7px 16px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;box-shadow:2px 2px 0 #b7e0c6;margin-bottom:14px}
 .search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #ddd0f5;border-radius:999px;padding:11px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(91,33,182,.06)}
@@ -101,11 +101,15 @@ button{font-family:inherit;cursor:pointer}
 .meta{white-space:nowrap;padding:4px 8px 9px;font-size:11.5px;color:#7a6a9e;font-variant-numeric:tabular-nums;margin-top:auto}
 .meta .f{color:#059669;font-weight:900;background:#ecfdf5;border-radius:999px;padding:0 7px;margin-left:4px}
 .empty{background:#fff;border:1px dashed #cbbcf0;border-radius:16px;padding:26px 14px;text-align:center;color:#7a6a9e;font-size:13px}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(528px,calc(100% - 20px));background:#fff;border:1px solid #e3d8f7;border-radius:22px;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:0 6px 22px rgba(59,42,93,.18);z-index:10}
-.bar button{border:none;background:none;border-radius:17px;padding:8px 4px;color:#6d28d9}
-.bar button b{display:block;font-family:'Zen Maru Gothic',sans-serif;font-size:16px;font-weight:900}
-.bar button span{font-size:12px}
-.bar button.on{background:#7c3aed;color:#fff}
+/* 波形タブ: タブ下辺に沿う均一な半円スカラップ */
+.day-tabs{margin:2px 0 16px}
+.day-tabs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day-tabs button{background:#fff;border:1.5px solid #ddd0f5;border-bottom:none;border-radius:16px 16px 0 0;padding:9px 4px 7px;color:#6d28d9;box-shadow:0 -1px 5px rgba(91,33,182,.05)}
+.day-tabs button b{display:block;font-family:'Zen Maru Gothic',sans-serif;font-size:16px;font-weight:900;line-height:1.3}
+.day-tabs button span{font-size:12px;font-weight:700}
+.day-tabs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.day-tabs-wave{height:9px;line-height:0}
+.day-tabs-wave svg{display:block;width:100%;height:9px}
 </style>
 </head>
 <body>
@@ -164,13 +168,17 @@ button{font-family:inherit;cursor:pointer}
       <div><h2 id="dayTitle"></h2><p id="dayCount"></p></div>
       <button id="crit" class="crit"><small>◎ 探す基準</small><b id="critName">山陰全域</b></button>
     </div>
+    <div class="day-tabs" role="tablist" aria-label="日付の切り替え">
+      <div class="day-tabs-row">
+        <button id="todayBtn" role="tab"></button>
+        <button id="tomBtn" role="tab"></button>
+        <button id="weekendBtn" role="tab"></button>
+      </div>
+      <div class="day-tabs-wave" aria-hidden="true"><svg viewBox="0 0 360 9" preserveAspectRatio="none"><path d="M0 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 a9 9 0 0 0 18 0 L360 0 Z" fill="#7c3aed"/></svg></div>
+    </div>
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty" style="display:none">この日のイベントは<br>まだ登録されていません</div>
   </div>
-  <nav class="bar">
-    <button id="todayBtn"></button>
-    <button id="tomBtn"></button>
-  </nav>
 </div>
 
 <script>
@@ -180,7 +188,8 @@ function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var sel=new Date(today), view=new Date(today.getFullYear(),today.getMonth(),1);
-var area='all', ticket=false;
+var area='all', ticket=false, mode='day';
+function weekendDates(){var sat=new Date(today);sat.setDate(sat.getDate()-((today.getDay()+1)%7));var sun=new Date(sat);sun.setDate(sun.getDate()+1);return[sat,sun]}
 function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e}).length}
 
 function drawCal(){
@@ -200,17 +209,21 @@ function drawCal(){
  }
  document.getElementById('calGrid').innerHTML=html;
  document.querySelectorAll('.calendar-cell[data-d]').forEach(function(b){
-  b.onclick=function(){var p=b.dataset.d.split('-');sel=new Date(+p[0],+p[1]-1,+p[2]);showList()};
+  b.onclick=function(){var p=b.dataset.d.split('-');mode='day';sel=new Date(+p[0],+p[1]-1,+p[2]);showList()};
  });
 }
 
 function drawList(){
- var ds=fmt(sel), q=document.getElementById('q').value.trim();
- var list=EV.filter(function(e){return e.d<=ds&&ds<=e.e});
+ var ds=fmt(sel), q=document.getElementById('q').value.trim(), wk=weekendDates();
+ var list=mode==='weekend'
+  ?EV.filter(function(e){return e.d<=fmt(wk[1])&&fmt(wk[0])<=e.e})
+  :EV.filter(function(e){return e.d<=ds&&ds<=e.e});
  if(area!=='all')list=list.filter(function(e){return e.chip===area});
  if(ticket)list=list.filter(function(e){return e.tk});
  if(q)list=list.filter(function(e){return (e.t+e.p+e.chip).indexOf(q)>=0});
- document.getElementById('dayTitle').innerHTML=(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント';
+ document.getElementById('dayTitle').innerHTML=mode==='weekend'
+  ?'今週末('+(wk[0].getMonth()+1)+'/'+wk[0].getDate()+'・'+wk[1].getDate()+')のイベント'
+  :(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント';
  document.getElementById('dayCount').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.map(function(e){
   return '<article class="card"><div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
@@ -221,10 +234,16 @@ function drawList(){
  var tom=new Date(today);tom.setDate(tom.getDate()+1);
  [['todayBtn','今日',today],['tomBtn','明日',tom]].forEach(function(x){
   var b=document.getElementById(x[0]);
-  b.innerHTML='<b>'+x[1]+'</b><span>'+x[2].getDate()+'('+WD[x[2].getDay()]+')</span>';
-  b.className=fmt(sel)===fmt(x[2])?'on':'';
-  b.onclick=function(){sel=new Date(x[2]);drawList();window.scrollTo(0,0)};
+  b.innerHTML='<b>'+x[1]+'</b><span>'+x[2].getDate()+'日('+WD[x[2].getDay()]+')</span>';
+  b.className=(mode==='day'&&fmt(sel)===fmt(x[2]))?'on':'';
+  b.setAttribute('aria-selected',b.className==='on'?'true':'false');
+  b.onclick=function(){mode='day';sel=new Date(x[2]);drawList()};
  });
+ var wb=document.getElementById('weekendBtn');
+ wb.innerHTML='<b>今週末</b><span>'+wk[0].getDate()+'・'+wk[1].getDate()+'日</span>';
+ wb.className=mode==='weekend'?'on':'';
+ wb.setAttribute('aria-selected',mode==='weekend'?'true':'false');
+ wb.onclick=function(){mode='weekend';drawList()};
 }
 function showList(){
  document.getElementById('topScreen').hidden=true;
