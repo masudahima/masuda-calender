@@ -86,6 +86,10 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .like-btn:disabled{opacity:.65}
 .like-count{font-size:13px;font-weight:900}
 .sort-note{font-size:11px;color:#a39bb8;margin:-6px 2px 10px}
+
+.shop-hours{font-size:11.5px;color:#554e70;margin-top:7px;line-height:1.55}
+.shop-hours .unknown{color:#a39bb8}
+.day-note{font-size:11px;color:#a39bb8;margin:-6px 2px 10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -104,310 +108,373 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 </section>
 <section class="filter-box" aria-label="絞り込み">
 <p class="filter-label">条件で探す</p>
-<div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>43件</span></button><button class="chip" data-tag="個室あり">個室あり<span>1件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>1件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>2件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>1件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>23件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>14件</span></button><button class="chip" data-tag="モーニング">モーニング<span>2件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>5件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>5件</span></button><button class="chip" data-tag="ペット可">ペット可<span>2件</span></button></div>
+<div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>43件</span></button><button class="chip" data-tag="個室あり">個室あり<span>1件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>1件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>2件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>1件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>23件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>14件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>5件</span></button><button class="chip" data-tag="お弁当注文可">お弁当注文可<span>1件</span></button><button class="chip" data-tag="モーニングあり">モーニングあり<span>2件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>5件</span></button><button class="chip" data-tag="ペット可">ペット可<span>2件</span></button></div>
 <p class="filter-label">ジャンルで探す</p>
 <div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて</button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>8件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>5件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>12件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>4件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>7件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>4件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>3件</span></button></div>
+<p class="filter-label">営業日で探す</p>
+<div class="chip-row" id="day-row"><button class="chip chip-d active" data-day="">すべて</button><button class="chip chip-d" data-day="today" id="today-chip">今日営業</button><button class="chip chip-d" data-day="1">月曜営業</button><button class="chip chip-d" data-day="2">火曜営業</button><button class="chip chip-d" data-day="3">水曜営業</button><button class="chip chip-d" data-day="4">木曜営業</button><button class="chip chip-d" data-day="5">金曜営業</button><button class="chip chip-d" data-day="6">土曜営業</button><button class="chip chip-d" data-day="0">日曜営業</button><button class="chip chip-u active" data-unknown-toggle="1" aria-pressed="true">定休日未確認も表示</button></div>
+<p class="day-note">曜日で判定できるのは公式・公的情報で定休日を確認できた25件（全43件中）です。不定休・未確認のお店は「定休日未確認も表示」で出し入れできます。祝日・臨時休業で変わることがあります。</p>
+<p class="filter-label">エリアで探す</p>
+<div class="chip-row" id="area-row"><button class="chip chip-a active" data-area-filter="">すべて<span>43件</span></button><button class="chip chip-a" data-area-filter="城下町">城下町<span>14件</span></button><button class="chip chip-a" data-area-filter="駅前">駅前<span>7件</span></button><button class="chip chip-a" data-area-filter="日原">日原<span>5件</span></button><button class="chip chip-a" data-area-filter="後田">後田<span>4件</span></button><button class="chip chip-a" data-area-filter="その他">その他<span>13件</span></button></div>
 <p class="filter-label">並び替え</p>
-<div class="chip-row" id="sort-row"><button class="chip chip-s active" data-sort="default">おすすめ順</button><button class="chip chip-s" data-sort="popular">人気順（いいね多い順）</button></div>
-<p class="sort-note">気に入ったお店のハートを押してね。1つのお店につき1回だけ押せます。</p>
+<div class="chip-row" id="sort-row"><button class="chip chip-s active" data-sort="popular">いいね順</button><button class="chip chip-s" data-sort="name">五十音順</button></div>
+<p class="sort-note">いいねが多い順に並んでいます。気に入ったお店のハートを押してね。1つのお店につき1回だけ押せます。</p>
 </section>
 <p class="result-line"><b id="result-count">43</b> 件のお店</p>
 <div class="shop-grid" id="shop-grid">
-<article class="shop-card" data-tags="駐車場あり" data-genre="麺類">
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="3,4" data-tags="駐車場あり" data-genre="麺類">
 <a class="shop-photo" href="https://minoyatsuwano.com/" target="_blank" rel="noopener"><img src="https://minoyatsuwano.com/wp-content/themes/jp-minoya-tsuwano/images/hero-800.jpg" alt="お食事処みのや" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">うどん・甘味</p><h3 class="shop-name">お食事処みのや</h3>
 <p class="shop-desc">津和野駅すぐで、うどんや栗ぜんざい、よもぎ団子など甘味も楽しめる茶屋風のお店です。</p>
+<p class="shop-hours">定休日：水曜日・木曜日（臨時休みはInstagramの営業カレンダーで告知）<br>営業時間：10:00–15:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://minoyatsuwano.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="洋食">
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="4" data-tags="駐車場あり ランチあり" data-genre="洋食">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/47056" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1140_1.jpg" alt="PinoRosso（ピノロッソ）" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">イタリアン</p><h3 class="shop-name">PinoRosso（ピノロッソ）</h3>
 <p class="shop-desc">地元食材を使ったパスタやピッツァ、自家製パンやケーキもあるイタリアンです。</p>
+<p class="shop-hours">定休日：木曜日</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/47056" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり バリアフリー" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="1,2,3" data-tags="駐車場あり バリアフリー" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/79510" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2026/02/cafesarajya_001.jpg" alt="Cafe Sarajya" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">Cafe Sarajya</h3>
 <p class="shop-desc">裏路地の古民家で、旬のフルーツのパフェや季節のスイーツプレートが楽しめるカフェです。</p>
+<p class="shop-hours">定休日：月曜日〜水曜日（変更あり）<br>営業時間：12:00～16:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">バリアフリー</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/79510" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり バリアフリー" data-genre="麺類">
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="2,3" data-tags="駐車場あり バリアフリー" data-genre="麺類">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/21155" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1376_1.jpg" alt="ちいさな農家レストラン ちしゃの木" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">そば</p><h3 class="shop-name">ちいさな農家レストラン ちしゃの木</h3>
 <p class="shop-desc">自園の栗などを使い、十割そばや栗ごはん、栗スイーツを出す農家レストランです。</p>
+<p class="shop-hours">定休日：火・水曜日<br>営業時間：11:00～18:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">バリアフリー</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/21155" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり バリアフリー ペット可 テイクアウト" data-genre="和食・海鮮">
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="駐車場あり ランチあり バリアフリー ペット可 テイクアウト" data-genre="和食・海鮮">
 <a class="shop-photo" href="http://www.saranoki.co.jp" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1264_1.jpg" alt="沙羅の木 松韻亭・文芸茶房" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">沙羅の木 松韻亭・文芸茶房</h3>
 <p class="shop-desc">殿町通りで日本庭園を眺める松韻亭の季節料理や、文芸茶房のコーヒーが楽しめます。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">バリアフリー</span><span class="tag">ペット可</span><span class="tag">テイクアウト</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="http://www.saranoki.co.jp" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="" data-tags="駐車場あり" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://sanshodo.net/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1778_1.jpg" alt="和菓子処 三松堂 津和野本店" loading="lazy"><span class="shop-area">森村</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">和菓子処 三松堂 津和野本店</h3>
 <p class="shop-desc">源氏巻を一口サイズにした笑小巻や大福、ジェラート、日曜喫茶が楽しめる老舗和菓子店です。</p>
+<p class="shop-hours">定休日：なし<br>営業時間：午前９時〜午後６時</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://sanshodo.net/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/012/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/hagiiwami-magazine/wp-content/uploads/2024/03/DSC01913.jpg" alt="倉益開正堂" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">倉益開正堂</h3>
 <p class="shop-desc">手作りの源氏巻はつぶあん・こしあん・抹茶あんの3種があり、こいこい最中も人気の和菓子店です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：不定休<br>営業時間：10:00～17:30</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/012/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="" data-tags="" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://tikufu-ken.com/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/hagiiwami-magazine/wp-content/uploads/2024/03/DSC02009.jpg" alt="山田竹風軒 本町店" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">山田竹風軒 本町店</h3>
 <p class="shop-desc">自社で小豆から作るこだわりの源氏巻や、季節の源氏巻アイスが楽しめる老舗です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：年中無休<br>営業時間：7:30～18:00</p>
 <a class="shop-link" href="https://tikufu-ken.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="0,1" data-tags="" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="https://www.tsuwano-zaracha.com" target="_blank" rel="noopener"><img src="https://base-ec2.akamaized.net/images/user/template/tearoom-buyshop-jp/image-Slide1_5c358523b1aee.jpg" alt="香味園 上領茶舗" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">お茶・カフェ</p><h3 class="shop-name">香味園 上領茶舗</h3>
 <p class="shop-desc">津和野名物ざら茶を中心に、ブレンド茶やカヌレなどを楽しめる老舗茶舗です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：日・月（臨時営業・休業あり）<br>営業時間：10:00～17:00</p>
 <a class="shop-link" href="https://www.tsuwano-zaracha.com" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://www.kankou-shimane.com/jp/wp-content/uploads/2024/09/tsuwano_anko_tabi2024.pdf" target="_blank" rel="noopener" aria-label="SALON HORN 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">駅前</span></a>
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="1,2" data-tags="" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://www.kankou-shimane.com/jp/wp-content/uploads/2024/09/tsuwano_anko_tabi2024.pdf" target="_blank" rel="noopener" aria-label="SALON HORN 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/salonhorn4-860x573.jpg" alt="SALON HORN" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">SALON HORN</h3>
 <p class="shop-desc">駅前のカフェで、自家製あんこ入りの2層チーズケーキなどが紹介されています。</p>
 
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
+<p class="shop-hours">定休日：月・火<br>営業時間：11:00～16:00（金・土は夜の営業も有）</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/jp/wp-content/uploads/2024/09/tsuwano_anko_tabi2024.pdf" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="居酒屋・焼肉">
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="0" data-tags="" data-genre="居酒屋・焼肉">
 <a class="shop-photo" href="https://tsuwano-kanko.net/info/kura/" target="_blank" rel="noopener"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E5%B1%85%E9%85%92%E5%B1%8B%E8%94%B5-860x573.jpg" alt="居酒屋 蔵" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">居酒屋</p><h3 class="shop-name">居酒屋 蔵</h3>
 <p class="shop-desc">焼き鳥やおでん、もつ鍋がおすすめと紹介される夜の居酒屋です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：日(3連休の場合日曜も営業)<br>営業時間：18:00~23:00</p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/kura/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="和食・海鮮">
+<article class="shop-card" data-area="駅前" data-day-status="known" data-closed="3" data-tags="駐車場あり ランチあり" data-genre="和食・海鮮">
 <a class="shop-photo" href="https://tsuwano-kanko.net/info/tokumaasa/" target="_blank" rel="noopener"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/08/w72f85up.jpg" alt="季節料理 とくまさ" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">季節料理 とくまさ</h3>
 <p class="shop-desc">四季折々の郷土料理やてんぷらを、お酒と一緒にゆっくり味わえる店です。</p>
+<p class="shop-hours">定休日：水<br>営業時間：12:00~21:30</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/tokumaasa/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり 座敷あり" data-genre="居酒屋・焼肉">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="4" data-tags="駐車場あり ランチあり 座敷あり" data-genre="居酒屋・焼肉">
 <a class="shop-photo" href="https://www.ne.jp/asahi/yakiniku/herotown/index.html" target="_blank" rel="noopener"><img src="https://www.ne.jp/asahi/yakiniku/herotown/img/imag001.jpg" alt="ヒーロータウン" loading="lazy"><span class="shop-area">町田</span></a>
 <div class="shop-body"><p class="shop-genre">焼肉</p><h3 class="shop-name">ヒーロータウン</h3>
 <p class="shop-desc">カルビやホルモンの定食から団体利用まで対応する、津和野の焼肉ファミリーレストランです。</p>
+<p class="shop-hours">定休日：木曜日（平日は昼営業を休む場合あり）<br>営業時間：12：00～22：00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">座敷あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.ne.jp/asahi/yakiniku/herotown/index.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり テイクアウト" data-genre="麺類">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="3" data-tags="駐車場あり テイクアウト" data-genre="麺類">
 <a class="shop-photo" href="https://tsuwano-kanko.net/info/mimatsu/" target="_blank" rel="noopener"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E7%BE%8E%E6%9D%BE%E9%A3%9F%E5%A0%822-860x573.jpg" alt="美松食堂" loading="lazy"><span class="shop-area">稲成神社近く</span></a>
 <div class="shop-body"><p class="shop-genre">食堂</p><h3 class="shop-name">美松食堂</h3>
 <p class="shop-desc">津和野名物の黒いいなりとそば・うどんが楽しめる、稲成神社参拝の休憩にも便利な食堂です。</p>
+<p class="shop-hours">定休日：水（祝日と毎月1日が重なる場合は営業）<br>営業時間：11:00~15:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/mimatsu/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="居酒屋・焼肉">
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="3" data-tags="駐車場あり" data-genre="居酒屋・焼肉">
 <a class="shop-photo" href="https://tsuwano-kanko.net/info/nomidokoroharadaya/" target="_blank" rel="noopener"><img src="https://tsuwano-kanko.net/wp-content/uploads/2025/09/%E3%83%A1%E3%82%A4%E3%83%B3-scaled-e1758785180855-860x786.jpg" alt="呑み処 HARADAYA" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">居酒屋</p><h3 class="shop-name">呑み処 HARADAYA</h3>
 <p class="shop-desc">定番の居酒屋メニューや日替わり、食事のみの松花堂もある民宿併設の呑み処です。</p>
+<p class="shop-hours">定休日：水<br>営業時間：17:00-23:30</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/nomidokoroharadaya/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり テイクアウト バリアフリー 赤ちゃん連れ向け" data-genre="中華・食堂">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="" data-tags="駐車場あり テイクアウト お弁当注文可 バリアフリー 赤ちゃん連れ向け" data-genre="中華・食堂">
 <a class="shop-photo" href="https://www.nagomi-nosato.com/food" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/c11ccd_282db913c6f34f358cdbb653de5d7215~mv2.jpg/v1/fill/w_480%2Ch_320%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/c11ccd_282db913c6f34f358cdbb653de5d7215~mv2.jpg" alt="道の駅 津和野温泉 なごみの里 レストラン" loading="lazy"><span class="shop-area">鷲原</span></a>
 <div class="shop-body"><p class="shop-genre">食堂</p><h3 class="shop-name">道の駅 津和野温泉 なごみの里 レストラン</h3>
 <p class="shop-desc">石見ポークとんかつ定食や天ぷら割子そば、なごみいなりなど地元の旬を味わえる道の駅レストランです。</p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">バリアフリー</span><span class="tag">赤ちゃん連れ向け</span></p>
+<p class="shop-hours">定休日：なし（天候・館事情により営業時間変更の場合あり）</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">お弁当注文可</span><span class="tag">バリアフリー</span><span class="tag">赤ちゃん連れ向け</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.nagomi-nosato.com/food" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="" data-tags="駐車場あり" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="https://www.nagomi-nosato.com/food" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/c11ccd_5e0e6cf8b9ce4c74949b85dc1fe23afc~mv2.jpg/v1/fill/w_480%2Ch_320%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/c11ccd_5e0e6cf8b9ce4c74949b85dc1fe23afc~mv2.jpg" alt="津和野茶房（なごみの里内）" loading="lazy"><span class="shop-area">鷲原</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">津和野茶房（なごみの里内）</h3>
 <p class="shop-desc">道の駅の中にある、ゆったり過ごせるカフェです。</p>
+<p class="shop-hours">定休日：なし（年中無休）</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.nagomi-nosato.com/food" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり バリアフリー 赤ちゃん連れ向け" data-genre="中華・食堂">
+<article class="shop-card" data-area="日原" data-day-status="known" data-closed="" data-tags="駐車場あり ランチあり バリアフリー 赤ちゃん連れ向け" data-genre="中華・食堂">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/21760" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/3382-silkwaynichihara-003.jpg" alt="道の駅シルクウェイにちはら フードコート" loading="lazy"><span class="shop-area">日原</span></a>
 <div class="shop-body"><p class="shop-genre">食堂</p><h3 class="shop-name">道の駅シルクウェイにちはら フードコート</h3>
 <p class="shop-desc">定食や丼物、ラーメン、うどん、そばなどが選べる道の駅のフードコートです。</p>
+<p class="shop-hours">定休日：年中無休<br>営業時間：平日：11:00～15:00 土日・祝：11:00～18:00（LO 17:45）</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">バリアフリー</span><span class="tag">赤ちゃん連れ向け</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/21760" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="和食・海鮮">
+<article class="shop-card" data-area="日原" data-day-status="known" data-closed="4" data-tags="駐車場あり" data-genre="和食・海鮮">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/20593" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1138_1.jpg" alt="レストハウスげんごろう" loading="lazy"><span class="shop-area">日原</span></a>
 <div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">レストハウスげんごろう</h3>
 <p class="shop-desc">天然いのしし料理とあゆ料理を提供する、しまね故郷料理店認証の店です。</p>
+<p class="shop-hours">定休日：木曜定休 盆・正月休み<br>営業時間：11:00～17:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/20593" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり" data-genre="洋食">
+<article class="shop-card" data-area="その他" data-day-status="unknown" data-closed="" data-tags="駐車場あり ランチあり" data-genre="洋食">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/21832" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1662_7.jpg" alt="オーベルジュ四季の詩" loading="lazy"><span class="shop-area">鷲原</span></a>
 <div class="shop-body"><p class="shop-genre">フレンチ</p><h3 class="shop-name">オーベルジュ四季の詩</h3>
 <p class="shop-desc">イングリッシュガーデンを眺めながらフランス料理コースが楽しめる泊まれるレストランです。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/21832" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="洋食">
-<a class="shop-photo shop-photo-none" href="https://tsuwano-kanko.net/info/inakamon/" target="_blank" rel="noopener" aria-label="洋めしや 田舎もん 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">中座</span></a>
+<article class="shop-card" data-area="その他" data-day-status="unknown" data-closed="" data-tags="" data-genre="洋食">
+<a class="shop-photo" href="https://tsuwano-kanko.net/info/inakamon/" target="_blank" rel="noopener" aria-label="洋めしや 田舎もん 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E7%94%B0%E8%88%8E%E3%82%82%E3%82%93-860x573.jpg" alt="洋めしや 田舎もん" loading="lazy"><span class="shop-area">中座</span></a>
 <div class="shop-body"><p class="shop-genre">洋食</p><h3 class="shop-name">洋めしや 田舎もん</h3>
 <p class="shop-desc">津和野町観光協会に紹介されている洋食店です。</p>
 
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/inakamon/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="和食・海鮮">
-<a class="shop-photo shop-photo-none" href="https://tsuwano-kanko.net/info/fukuzushi/" target="_blank" rel="noopener" aria-label="福寿し 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://tsuwano-kanko.net/info/fukuzushi/" target="_blank" rel="noopener" aria-label="福寿し 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E7%A6%8F%E5%AF%BF%E3%81%973-860x573.jpg" alt="福寿し" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">寿司</p><h3 class="shop-name">福寿し</h3>
 <p class="shop-desc">津和野町観光協会に紹介されている寿司店です。</p>
 
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/fukuzushi/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ランチあり" data-genre="居酒屋・焼肉">
-<a class="shop-photo shop-photo-none" href="https://tsuwano-kanko.net/info/kosuke/" target="_blank" rel="noopener" aria-label="お食事処 こすけ 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="ランチあり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="https://tsuwano-kanko.net/info/kosuke/" target="_blank" rel="noopener" aria-label="お食事処 こすけ 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E3%81%93%E3%81%99%E3%81%91-860x573.jpg" alt="お食事処 こすけ" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">食事処</p><h3 class="shop-name">お食事処 こすけ</h3>
 <p class="shop-desc">昼と夜の営業が観光協会紹介で確認できるお食事処です。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">ランチあり</span></p>
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="https://tsuwano-kanko.net/info/kosuke/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="子供連れ向け ランチあり" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://nichiharakawabe.jp/diningcafeito/" target="_blank" rel="noopener" aria-label="diningcafe いと 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">日原</span></a>
+<article class="shop-card" data-area="日原" data-day-status="known" data-closed="2,3,4" data-tags="子供連れ向け ランチあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://nichiharakawabe.jp/diningcafeito/" target="_blank" rel="noopener" aria-label="diningcafe いと 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/diningcafe%E3%81%84%E3%81%A82-860x573.jpg" alt="diningcafe いと" loading="lazy"><span class="shop-area">日原</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">diningcafe いと</h3>
 <p class="shop-desc">高津川と芝生広場を眺めながら、地元食材の料理やスイーツを楽しめるカフェです。</p>
+<p class="shop-hours">定休日：金〜月営業（12月1日より営業日を一時変更）<br>営業時間：11:00～18:00</p>
 <p class="shop-tags"><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span></p>
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="https://nichiharakawabe.jp/diningcafeito/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/013/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/hagiiwami-magazine/wp-content/uploads/2024/03/DSC01928-1.jpg" alt="峰月堂" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">峰月堂</h3>
 <p class="shop-desc">自家製餡と手作りにこだわる、源氏巻の老舗和菓子店です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：不定休<br>営業時間：8:30～18:00</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/013/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり モーニング" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="後田" data-day-status="unknown" data-closed="" data-tags="駐車場あり モーニングあり" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/78371" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2025/12/nomado_001.jpg" alt="野窓［Nomad］カフェラウンジ" loading="lazy"><span class="shop-area">後田</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">野窓［Nomad］カフェラウンジ</h3>
 <p class="shop-desc">古民家ゲストハウスに併設された、庭と山並みを眺めるカフェラウンジです。</p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">モーニング</span></p>
+<p class="shop-hours">定休日：不定休<br>営業時間：8:00～10:00／16:00～21:00</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">モーニングあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/78371" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="1,2,3,4,5" data-tags="駐車場あり" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://www.kankou-shimane.com/destination/46648" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1765_1.jpg" alt="CHIRU CHIRU MICHIRU" loading="lazy"><span class="shop-area">池村</span></a>
 <div class="shop-body"><p class="shop-genre">パン・ケーキ</p><h3 class="shop-name">CHIRU CHIRU MICHIRU</h3>
 <p class="shop-desc">東京の洋菓子店の2号店で、津和野食材を使ったパンやケーキが並ぶ店です。</p>
+<p class="shop-hours">定休日：月～金（2026年10月より営業日変更、特別営業あり）<br>営業時間：土日 11:00～17:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/destination/46648" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ペット可" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://inucalife.com/dodrunandcafe/" target="_blank" rel="noopener" aria-label="津和野ドッグラン＆カフェ inu ca life 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">後田</span></a>
+<article class="shop-card" data-area="後田" data-day-status="unknown" data-closed="" data-tags="ペット可" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://inucalife.com/dodrunandcafe/" target="_blank" rel="noopener" aria-label="津和野ドッグラン＆カフェ inu ca life 公式ページ"><img src="https://inucalife.com/wp-content/uploads/2025/02/dogrun_01-1024x538.jpg" alt="津和野ドッグラン＆カフェ inu ca life" loading="lazy"><span class="shop-area">後田</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">津和野ドッグラン＆カフェ inu ca life</h3>
 <p class="shop-desc">天然芝ドッグランに併設され、愛犬と一緒に食事や休憩ができるカフェです。</p>
+<p class="shop-hours">定休日：営業日は月ごとのカレンダーで公開<br>営業時間：11:30～17:00（12月より）</p>
 <p class="shop-tags"><span class="tag">ペット可</span></p>
 
+<p class="shop-src">写真：公式サイト掲載画像</p>
 <a class="shop-link" href="https://inucalife.com/dodrunandcafe/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="1" data-tags="駐車場あり" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="http://mamecha.jp/" target="_blank" rel="noopener"><img src="http://mamecha.jp/img/img_about_03.jpg" alt="まめ茶の秀翠園" loading="lazy"><span class="shop-area">直地</span></a>
 <div class="shop-body"><p class="shop-genre">お茶・カフェ</p><h3 class="shop-name">まめ茶の秀翠園</h3>
 <p class="shop-desc">茶畑の近くで、まめ茶や緑茶、和紅茶を楽しめるお茶農家の店です。カフェ営業は曜日限定の案内が多いので、公式で確認してからどうぞ。</p>
+<p class="shop-hours">定休日：月曜／カフェ営業は土・日（平日はお茶の販売のみ、営業日は月ごとのカレンダーで告知）<br>営業時間：土曜 12:00～16:00／日曜 10:00～16:00</p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="http://mamecha.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="個室あり 駐車場あり ランチあり" data-genre="和食・海鮮">
-<a class="shop-photo shop-photo-none" href="http://yuuki-tsuwano.com/" target="_blank" rel="noopener" aria-label="遊亀 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="4" data-tags="個室あり 駐車場あり ランチあり" data-genre="和食・海鮮">
+<a class="shop-photo" href="http://yuuki-tsuwano.com/" target="_blank" rel="noopener" aria-label="遊亀 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/09/%E9%81%8A%E4%BA%80-860x573.jpg" alt="遊亀" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">郷土料理</p><h3 class="shop-name">遊亀</h3>
 <p class="shop-desc">うずめ飯やふき飯、鮎料理など、津和野の郷土料理を味わえる店です。</p>
+<p class="shop-hours">定休日：木曜日</p>
 <p class="shop-tags"><span class="tag">個室あり</span><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="http://yuuki-tsuwano.com/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="和食・海鮮">
-<a class="shop-photo shop-photo-none" href="https://restaurant.ikyu.com/155258/" target="_blank" rel="noopener" aria-label="美加登家 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">日原</span></a>
+<article class="shop-card" data-area="日原" data-day-status="known" data-closed="1" data-tags="" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://restaurant.ikyu.com/155258/" target="_blank" rel="noopener" aria-label="美加登家 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2024/08/%E7%BE%8E%E5%8A%A0%E7%99%BB%E5%AE%B6-860x573.jpg" alt="美加登家" loading="lazy"><span class="shop-area">日原</span></a>
 <div class="shop-body"><p class="shop-genre">日本料理</p><h3 class="shop-name">美加登家</h3>
 <p class="shop-desc">高津川の鮎やすっぽんなどを、予約制のコースで味わう日本料理店です。</p>
 
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
+<p class="shop-hours">定休日：毎週月曜日<br>営業時間：12:00～13:00（入店時間）/ 17:00～19:00（入店時間）</p>
 <a class="shop-link" href="https://restaurant.ikyu.com/155258/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ランチあり 駐車場あり" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="城下町" data-day-status="known" data-closed="3,4" data-tags="ランチあり 駐車場あり" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="https://www.tmc-tha.com/the-cafe" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/11062b_54b0313b65a44b479c9f065e126f7c06~mv2.jpg/v1/fill/w_336%2Ch_223%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_54b0313b65a44b479c9f065e126f7c06~mv2.jpg" alt="cafe&amp;hostel TMC" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">cafe&amp;hostel TMC</h3>
 <p class="shop-desc">地域の米・野菜・お茶の生産者とつながるカフェ。昼はランチ、午後はコーヒーやスイーツが楽しめます。</p>
+<p class="shop-hours">定休日：水、木曜日を定休日としていますが、都合により臨時休業、および年に数回、休業期間があります<br>営業時間：AM11:00 - PM5:00</p>
 <p class="shop-tags"><span class="tag">ランチあり</span><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.tmc-tha.com/the-cafe" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="テイクアウト" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="その他" data-day-status="unknown" data-closed="" data-tags="テイクアウト" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://r.goope.jp/souke/" target="_blank" rel="noopener"><img src="https://cdn.goope.jp/221564/260212104124-698d2fc4d64cc.jpg" alt="源氏巻 総本家 宗家" loading="lazy"><span class="shop-area">稲成神社参道</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">源氏巻 総本家 宗家</h3>
 <p class="shop-desc">注文を受けてから店頭で焼く手焼き生源氏巻が名物の、神社参道の和菓子店です。</p>
+<p class="shop-hours">定休日：不定休<br>営業時間：9:00～17:00</p>
 <p class="shop-tags"><span class="tag">テイクアウト</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://r.goope.jp/souke/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="パン・スイーツ">
+<article class="shop-card" data-area="その他" data-day-status="unknown" data-closed="" data-tags="" data-genre="パン・スイーツ">
 <a class="shop-photo" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/012/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/hagiiwami-magazine/wp-content/uploads/2024/03/DSC01896-1.jpg" alt="沙羅の木 ことぶきや" loading="lazy"><span class="shop-area">殿町通り</span></a>
 <div class="shop-body"><p class="shop-genre">和菓子</p><h3 class="shop-name">沙羅の木 ことぶきや</h3>
 <p class="shop-desc">ガラス張りの工場で源氏巻作りを見学でき、飲食スペースもある菓子店です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours">定休日：不定休<br>営業時間：9:00～17:00</p>
 <a class="shop-link" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/012/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="麺類">
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="" data-genre="麺類">
 <a class="shop-photo" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/013/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/hagiiwami-magazine/wp-content/uploads/2024/03/DSC02840.jpg" alt="手打ちうどん つるべ" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">うどん</p><h3 class="shop-name">手打ちうどん つるべ</h3>
 <p class="shop-desc">地元産柚子の皮が香る出汁で食べる手打ちうどんの店です。</p>
 
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://www.kankou-shimane.com/hagiiwami-magazine/editorspicks/013/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="和食・海鮮">
-<a class="shop-photo shop-photo-none" href="https://www.instagram.com/wakamatsuya.tsuwano/" target="_blank" rel="noopener" aria-label="若松屋 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">日原</span></a>
+<article class="shop-card" data-area="日原" data-day-status="unknown" data-closed="" data-tags="" data-genre="和食・海鮮">
+<a class="shop-photo" href="https://www.instagram.com/wakamatsuya.tsuwano/" target="_blank" rel="noopener" aria-label="若松屋 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2026/05/42%E8%8B%A5%E6%9D%BE%E5%B1%8B%E3%83%A1%E3%82%A4%E3%83%B3-860x645.jpg" alt="若松屋" loading="lazy"><span class="shop-area">日原</span></a>
 <div class="shop-body"><p class="shop-genre">和食</p><h3 class="shop-name">若松屋</h3>
 <p class="shop-desc">しまね故郷料理店に認証されている、日原の料理店です。</p>
 
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://www.instagram.com/wakamatsuya.tsuwano/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="モーニング 駐車場あり" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://tsuwano.shoko-shimane.or.jp/wp-content/uploads/sites/18/2026/06/1e2fe1f38d5ad4cc912ac70ca9d0e521.pdf" target="_blank" rel="noopener" aria-label="セボン 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">寺田</span></a>
+<article class="shop-card" data-area="その他" data-day-status="known" data-closed="1,2" data-tags="モーニングあり 駐車場あり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://tsuwano.shoko-shimane.or.jp/wp-content/uploads/sites/18/2026/06/1e2fe1f38d5ad4cc912ac70ca9d0e521.pdf" target="_blank" rel="noopener" aria-label="セボン 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2026/05/%E3%82%BB%E3%83%9C%E3%83%B3%E3%82%B5%E3%83%A0%E3%83%8D-860x542.jpg" alt="セボン" loading="lazy"><span class="shop-area">寺田</span></a>
 <div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">セボン</h3>
 <p class="shop-desc">津和野町商工会の紹介に載っている喫茶店で、モーニングサービスがあります。</p>
-<p class="shop-tags"><span class="tag">モーニング</span><span class="tag">駐車場あり</span></p>
+<p class="shop-hours">定休日：休み：月・火 曜日<br>営業時間：6：00～15：00</p>
+<p class="shop-tags"><span class="tag">モーニングあり</span><span class="tag">駐車場あり</span></p>
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="https://tsuwano.shoko-shimane.or.jp/wp-content/uploads/sites/18/2026/06/1e2fe1f38d5ad4cc912ac70ca9d0e521.pdf" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ランチあり" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://www.instagram.com/pharrell_cafe.tsuwano/" target="_blank" rel="noopener" aria-label="Pharrell 祇園丁カフェ 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">後田</span></a>
+<article class="shop-card" data-area="後田" data-day-status="known" data-closed="" data-tags="ランチあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://www.instagram.com/pharrell_cafe.tsuwano/" target="_blank" rel="noopener" aria-label="Pharrell 祇園丁カフェ 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2026/05/5-pharrell%E3%83%A1%E3%82%A4%E3%83%B3-860x615.jpg" alt="Pharrell 祇園丁カフェ" loading="lazy"><span class="shop-area">後田</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">Pharrell 祇園丁カフェ</h3>
 <p class="shop-desc">土日祝にランチ営業があると紹介されているカフェです。</p>
+<p class="shop-hours">定休日：なし<br>営業時間：平日 17:30～23:00 土日祝 12:00～23:00（ランチ営業有）</p>
 <p class="shop-tags"><span class="tag">ランチあり</span></p>
 
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="https://www.instagram.com/pharrell_cafe.tsuwano/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり ランチあり テイクアウト" data-genre="洋食">
-<a class="shop-photo shop-photo-none" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/20251214artigiano" target="_blank" rel="noopener" aria-label="artigiano（アルチジャーノ） 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="駐車場あり ランチあり テイクアウト" data-genre="洋食">
+<a class="shop-photo" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/20251214artigiano" target="_blank" rel="noopener" aria-label="artigiano（アルチジャーノ） 公式ページ"><img src="https://ww4.sanin-chuo.co.jp/images/original/20251209200645841016afdcc.png" alt="artigiano（アルチジャーノ）" loading="lazy"><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">イタリアン</p><h3 class="shop-name">artigiano（アルチジャーノ）</h3>
 <p class="shop-desc">薪窯で焼くナポリピッツァや手打ちパスタが楽しめるイタリアンです。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">テイクアウト</span></p>
+<p class="shop-src">写真：山陰中央新報りびえーる掲載画像</p>
 <a class="shop-link" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/20251214artigiano" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ランチあり" data-genre="居酒屋・焼肉">
-<a class="shop-photo shop-photo-none" href="https://ww4.sanin-chuo.co.jp/shop/shop_509?p=3270&page=4&post_type=shop" target="_blank" rel="noopener" aria-label="かめりあ 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">駅前</span></a>
+<article class="shop-card" data-area="駅前" data-day-status="unknown" data-closed="" data-tags="ランチあり" data-genre="居酒屋・焼肉">
+<a class="shop-photo" href="https://ww4.sanin-chuo.co.jp/shop/shop_509?p=3270&page=4&post_type=shop" target="_blank" rel="noopener" aria-label="かめりあ 公式ページ"><img src="https://ww4.sanin-chuo.co.jp/images/original/202307111428418447ab83ee7.jpg" alt="かめりあ" loading="lazy"><span class="shop-area">駅前</span></a>
 <div class="shop-body"><p class="shop-genre">焼肉・無国籍料理</p><h3 class="shop-name">かめりあ</h3>
 <p class="shop-desc">焼肉を中心に中華や洋食など幅広いメニューがある、駅近くの食堂です。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">ランチあり</span></p>
+<p class="shop-src">写真：山陰中央新報掲載画像</p>
 <a class="shop-link" href="https://ww4.sanin-chuo.co.jp/shop/shop_509?p=3270&page=4&post_type=shop" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="" data-genre="中華・食堂">
-<a class="shop-photo shop-photo-none" href="https://www.pref.shimane.lg.jp/life/syoku/anzen/eisei/eigyoukyokashisetu.data/R6_05all_06masuda.pdf" target="_blank" rel="noopener" aria-label="お好み焼 なにわ 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">後田</span></a>
+<article class="shop-card" data-area="後田" data-day-status="unknown" data-closed="" data-tags="" data-genre="中華・食堂">
+<a class="shop-photo" href="https://www.pref.shimane.lg.jp/life/syoku/anzen/eisei/eigyoukyokashisetu.data/R6_05all_06masuda.pdf" target="_blank" rel="noopener" aria-label="お好み焼 なにわ 公式ページ"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/7167-naniwa-001-e1585036052108.jpg" alt="お好み焼 なにわ" loading="lazy"><span class="shop-area">後田</span></a>
 <div class="shop-body"><p class="shop-genre">お好み焼き</p><h3 class="shop-name">お好み焼 なにわ</h3>
 <p class="shop-desc">津和野で長く続くお好み焼きの店です。</p>
 
+<p class="shop-src">写真：しまね観光ナビ掲載画像</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <a class="shop-link" href="https://www.pref.shimane.lg.jp/life/syoku/anzen/eisei/eigyoukyokashisetu.data/R6_05all_06masuda.pdf" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="ランチあり" data-genre="和食・海鮮">
+<article class="shop-card" data-area="城下町" data-day-status="unknown" data-closed="" data-tags="ランチあり" data-genre="和食・海鮮">
 <a class="shop-photo shop-photo-none" href="https://tsuwano.ai/p/campaign" target="_blank" rel="noopener" aria-label="食堂 わた屋 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">城下町</span></a>
 <div class="shop-body"><p class="shop-genre">食堂</p><h3 class="shop-name">食堂 わた屋</h3>
 <p class="shop-desc">城下町の一角で昼食が楽しめる小さな食堂です。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">ランチあり</span></p>
 <a class="shop-link" href="https://tsuwano.ai/p/campaign" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-tags="駐車場あり" data-genre="カフェ・喫茶">
-<a class="shop-photo shop-photo-none" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/archive-gourmet-538" target="_blank" rel="noopener" aria-label="ブルーボウル BLUE BOWL 公式ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">直地</span></a>
+<article class="shop-card" data-area="その他" data-day-status="unknown" data-closed="" data-tags="駐車場あり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/archive-gourmet-538" target="_blank" rel="noopener" aria-label="ブルーボウル BLUE BOWL 公式ページ"><img src="https://tsuwano-kanko.net/wp-content/uploads/2026/08/DSC_2165-860x645.jpg" alt="ブルーボウル BLUE BOWL" loading="lazy"><span class="shop-area">直地</span></a>
 <div class="shop-body"><p class="shop-genre">カフェ・商店</p><h3 class="shop-name">ブルーボウル BLUE BOWL</h3>
 <p class="shop-desc">青野山のふもとで草もちや地元食材を扱う商店カフェです。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
+<p class="shop-src">写真：津和野町観光協会掲載画像</p>
 <a class="shop-link" href="https://ww4.sanin-chuo.co.jp/livingyell/gourmet/archive-gourmet-538" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
 <p class="empty-note" id="empty-note" hidden>この条件のお店はまだありません</p>
 </div>
@@ -420,6 +487,10 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 <div class="chip-row" id="sheet-tag-row"></div>
 <p class="filter-label">ジャンルで探す</p>
 <div class="chip-row" id="sheet-genre-row"></div>
+<p class="filter-label">営業日で探す</p>
+<div class="chip-row" id="sheet-day-row"></div>
+<p class="filter-label">エリアで探す</p>
+<div class="chip-row" id="sheet-area-row"></div>
 </div>
 <nav class="fixed-bar" aria-label="固定バー">
 <button type="button" id="fb-top">↑ トップへ</button>
@@ -428,25 +499,41 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 </nav>
 <script>
 (function(){
-  var state={tag:'',genre:''};
+  var state={tag:'',genre:'',day:'',area:'',showUnknown:true};
   var cards=Array.prototype.slice.call(document.querySelectorAll('.shop-card'));
   var countEl=document.getElementById('result-count');
   var emptyEl=document.getElementById('empty-note');
   var fb=document.getElementById('fb-filter');
   function apply(){
     var n=0;
+    var dow=state.day==='today'?new Date().getDay():(state.day===''?null:parseInt(state.day,10));
     cards.forEach(function(c){
       var okTag=!state.tag||(' '+c.dataset.tags+' ').indexOf(' '+state.tag+' ')>=0;
       var okGenre=!state.genre||c.dataset.genre===state.genre;
-      var show=okTag&&okGenre;
+      var okArea=!state.area||c.dataset.area===state.area;
+      var okDay=true;
+      if(dow!==null){
+        if(c.dataset.dayStatus==='known'){
+          okDay=(','+c.dataset.closed+',').indexOf(','+dow+',')<0;
+        }else{
+          okDay=state.showUnknown;
+        }
+      }
+      var show=okTag&&okGenre&&okArea&&okDay;
       c.hidden=!show;
       if(show)n++;
     });
     countEl.textContent=n;
     emptyEl.hidden=n!==0;
-    fb.classList.toggle('on',!!(state.tag||state.genre));
+    fb.classList.toggle('on',!!(state.tag||state.genre||state.day||state.area));
     document.querySelectorAll('[data-tag]').forEach(function(b){b.classList.toggle('active',b.dataset.tag===state.tag);});
     document.querySelectorAll('[data-genre]').forEach(function(b){b.classList.toggle('active',b.dataset.genre===state.genre);});
+    document.querySelectorAll('[data-day]').forEach(function(b){b.classList.toggle('active',b.dataset.day===state.day);});
+    document.querySelectorAll('[data-area-filter]').forEach(function(b){b.classList.toggle('active',b.dataset.areaFilter===state.area);});
+    document.querySelectorAll('[data-unknown-toggle]').forEach(function(b){
+      b.classList.toggle('active',state.showUnknown);
+      b.setAttribute('aria-pressed',state.showUnknown?'true':'false');
+    });
   }
   function bind(rowId,attr,key,closeAfter){
     document.getElementById(rowId).addEventListener('click',function(ev){
@@ -460,10 +547,38 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
   // シート内チップは上部と同じものを複製して連動
   document.getElementById('sheet-tag-row').innerHTML=document.getElementById('tag-row').innerHTML;
   document.getElementById('sheet-genre-row').innerHTML=document.getElementById('genre-row').innerHTML;
+  document.getElementById('sheet-day-row').innerHTML=document.getElementById('day-row').innerHTML;
+  document.getElementById('sheet-area-row').innerHTML=document.getElementById('area-row').innerHTML;
   bind('tag-row','data-tag','tag',false);
   bind('genre-row','data-genre','genre',false);
   bind('sheet-tag-row','data-tag','tag',true);
   bind('sheet-genre-row','data-genre','genre',true);
+  function bindDay(rowId,closeAfter){
+    document.getElementById(rowId).addEventListener('click',function(ev){
+      var u=ev.target.closest('[data-unknown-toggle]');
+      if(u){state.showUnknown=!state.showUnknown;apply();return;}
+      var b=ev.target.closest('[data-day]');
+      if(!b)return;
+      state.day=b.dataset.day;
+      apply();
+      if(closeAfter)closeSheet();
+    });
+  }
+  function bindArea(rowId,closeAfter){
+    document.getElementById(rowId).addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-area-filter]');
+      if(!b)return;
+      state.area=b.dataset.areaFilter;
+      apply();
+      if(closeAfter)closeSheet();
+    });
+  }
+  bindDay('day-row',false);
+  bindDay('sheet-day-row',true);
+  bindArea('area-row',false);
+  bindArea('sheet-area-row',true);
+  var todayLabel='今日営業（'+'日月火水木金土'[new Date().getDay()]+'曜）';
+  document.querySelectorAll('[data-day="today"]').forEach(function(b){b.textContent=todayLabel;});
   var sheet=document.getElementById('filter-sheet');
   function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');fb.setAttribute('aria-expanded','false');}
   fb.addEventListener('click',function(){
@@ -556,21 +671,24 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
       method:'POST',headers:apiHeaders(),body:JSON.stringify({p_shop_key:key})
     }).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(v){
-        if(typeof v==='number'){counts[key]=v;renderCount(card);}
+        if(typeof v==='number'){counts[key]=v;renderCount(card);if(currentSort==='popular')sortCards();}
       })
       .catch(function(){/* 保存できなくても押した状態は端末に残す */})
       .then(function(){card._sending=false;card._likeBtn.disabled=false;});
   }
-  var currentSort='default';
+  var currentSort='popular';
   function sortCards(){
     var sorted=cards.slice();
-    if(currentSort==='popular'){
+    if(currentSort==='name'){
+      sorted.sort(function(a,b){
+        return a.querySelector('.shop-name').textContent.trim()
+          .localeCompare(b.querySelector('.shop-name').textContent.trim(),'ja');
+      });
+    }else{
       sorted.sort(function(a,b){
         var d=(counts[b.dataset.shopKey]||0)-(counts[a.dataset.shopKey]||0);
         return d!==0?d:(a.dataset.order-b.dataset.order);
       });
-    }else{
-      sorted.sort(function(a,b){return a.dataset.order-b.dataset.order;});
     }
     sorted.forEach(function(c){grid.insertBefore(c,emptyEl);});
   }
@@ -581,6 +699,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
     document.querySelectorAll('[data-sort]').forEach(function(x){x.classList.toggle('active',x===b);});
     sortCards();
   });
+  sortCards();
   loadCounts();
 })();
 </script>
