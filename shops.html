@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>益田のお店｜個室あり・子供連れ向けで探せる飲食店・カフェ｜益田市（津和野町・浜田市・萩市）イベントカレンダー</title>
-<meta name="description" content="益田市内の飲食店・カフェ143件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
+<meta name="description" content="益田市内の飲食店・カフェ150件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
 <link rel="canonical" href="https://masuda-event.com/shops.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masuda-event.com/shops.html">
 <meta property="og:title" content="益田のお店｜個室あり・子供連れ向けで探せる飲食店・カフェ">
-<meta property="og:description" content="益田市内の飲食店・カフェ143件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
+<meta property="og:description" content="益田市内の飲食店・カフェ150件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
 <meta property="og:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/masuda-shops-og-20261219.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="益田のお店｜個室あり・子供連れ向けで探せる飲食店・カフェ">
-<meta name="twitter:description" content="益田市内の飲食店・カフェ143件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
+<meta name="twitter:description" content="益田市内の飲食店・カフェ150件を写真付きで紹介。個室あり、子供連れ向け、座敷、駐車場、ランチなどの条件で絞り込めます。">
 <meta name="twitter:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/masuda-shops-og-20261219.jpg">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3995348213708590" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,12 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .filter-box{margin:4px 0 6px}
 .filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin:18px 0 8px}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.filter-fold{margin:0}
+.filter-fold>summary{cursor:pointer;list-style:none}
+.filter-fold>summary::-webkit-details-marker{display:none}
+.filter-fold>summary .fold-mark{flex:none;font-size:11px;color:var(--sub);transition:transform .15s}
+.filter-fold[open]>summary .fold-mark{transform:rotate(180deg)}
+
 .chip{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
 .chip span{font-size:11px;color:var(--faint);margin-left:5px}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -130,20 +136,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="hero">
 <svg class="hero-icon" width="54" height="38" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg>
 <h1>益田のお店</h1>
-<p>益田の飲食店・カフェ 143件</p>
+<p>益田の飲食店・カフェ 150件</p>
 <div class="hero-links"><a href="guide.html">観光ガイド</a><a href="onsen.html">温泉まとめ</a><a href="iimono.html">石見のいいもの</a><a href="shops-tsuwano.html">津和野のお店</a></div>
 <svg class="hero-wave" height="12" viewBox="0 0 760 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q 95 2 190 12 T 380 12 T 570 12 T 760 12" fill="none" stroke="#c4b5fd" stroke-width="2.5"/></svg>
 </section>
 <section class="filter-box" aria-label="絞り込み">
 <p class="filter-label">条件で探す</p>
-<div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>143件</span></button><button class="chip" data-tag="個室あり">個室あり<span>19件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>26件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>12件</span></button><button class="chip" data-tag="ベビーベッド／子供椅子">ベビーベッド／子供椅子<span>7件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>23件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>65件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>65件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>48件</span></button><button class="chip" data-tag="出前あり">出前あり<span>4件</span></button><button class="chip" data-tag="お弁当注文可">お弁当注文可<span>21件</span></button><button class="chip" data-tag="モーニングあり">モーニングあり<span>5件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>4件</span></button></div>
-<p class="filter-label">ジャンルで探す</p>
-<div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて<span>143件</span></button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>21件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>29件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>20件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>16件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>15件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>15件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>27件</span></button></div>
-<p class="filter-label">営業日で探す</p>
+<div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>150件</span></button><button class="chip" data-tag="個室あり">個室あり<span>19件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>26件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>12件</span></button><button class="chip" data-tag="ベビーベッド／子供椅子">ベビーベッド／子供椅子<span>7件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>23件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>68件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>65件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>49件</span></button><button class="chip" data-tag="出前あり">出前あり<span>4件</span></button><button class="chip" data-tag="お弁当注文可">お弁当注文可<span>21件</span></button><button class="chip" data-tag="モーニングあり">モーニングあり<span>16件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>4件</span></button></div>
+<details class="filter-fold" data-fold="genre-row"><summary class="filter-label">ジャンルで探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
+<div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて<span>150件</span></button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>21件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>29件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>27件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>16件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>15件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>15件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>27件</span></button></div>
+</details>
+<details class="filter-fold" data-fold="day-row"><summary class="filter-label">営業日で探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
 <div class="chip-row" id="day-row"><button class="chip chip-d active" data-day="">すべて</button><button class="chip chip-d" data-day="today" id="today-chip">今日営業</button><button class="chip chip-d" data-day="1">月曜営業</button><button class="chip chip-d" data-day="2">火曜営業</button><button class="chip chip-d" data-day="3">水曜営業</button><button class="chip chip-d" data-day="4">木曜営業</button><button class="chip chip-d" data-day="5">金曜営業</button><button class="chip chip-d" data-day="6">土曜営業</button><button class="chip chip-d" data-day="0">日曜営業</button><button class="chip chip-u active" data-unknown-toggle="1" aria-pressed="true">定休日未確認も表示</button></div>
-<p class="day-note">曜日で判定できるのは公式・公的情報で定休日を確認できた64件（全143件中）です。不定休・未確認のお店は「定休日未確認も表示」で出し入れできます。祝日・臨時休業で変わることがあります。</p>
-<p class="filter-label">エリアで探す</p>
-<div class="chip-row" id="area-row"><button class="chip chip-a active" data-area-filter="">すべて<span>143件</span></button><button class="chip chip-a" data-area-filter="市街地">市街地<span>84件</span></button><button class="chip chip-a" data-area-filter="美都">美都<span>3件</span></button><button class="chip chip-a" data-area-filter="匹見">匹見<span>5件</span></button><button class="chip chip-a" data-area-filter="その他益田市内">その他益田市内<span>51件</span></button></div>
+<p class="day-note">曜日で判定できるのは公式・公的情報で定休日を確認できた69件（全150件中）です。不定休・未確認のお店は「定休日未確認も表示」で出し入れできます。祝日・臨時休業で変わることがあります。</p>
+</details>
+<details class="filter-fold" data-fold="area-row"><summary class="filter-label">エリアで探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
+<div class="chip-row" id="area-row"><button class="chip chip-a active" data-area-filter="">すべて<span>150件</span></button><button class="chip chip-a" data-area-filter="市街地">市街地<span>88件</span></button><button class="chip chip-a" data-area-filter="美都">美都<span>3件</span></button><button class="chip chip-a" data-area-filter="匹見">匹見<span>5件</span></button><button class="chip chip-a" data-area-filter="その他益田市内">その他益田市内<span>54件</span></button></div>
+</details>
 <p class="filter-label">並び替え</p>
 <div class="chip-row" id="sort-row"><button class="chip chip-s active" data-sort="popular">いいね順</button><button class="chip chip-s" data-sort="name">五十音順</button></div>
 <p class="sort-note">いいねが多い順に並んでいます。気に入ったお店のハートを押してね。1つのお店につき1回だけ押せます。</p>
@@ -254,12 +263,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://cafe-kakinoki.com/index.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-area="市街地" data-day-status="unknown" data-closed="" data-tags="駐車場あり ランチあり" data-genre="カフェ・喫茶">
+<article class="shop-card" data-area="市街地" data-day-status="unknown" data-closed="" data-tags="駐車場あり ランチあり モーニングあり" data-genre="カフェ・喫茶">
 <a class="shop-photo" href="http://www.kurikuricoffee.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1347_1.jpg" alt="栗栗珈琲" loading="lazy"><span class="shop-area">市街地</span></a>
 <div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">栗栗珈琲</h3>
-<p class="shop-desc">益田市あけぼの西町にある、スペシャルティコーヒーを扱う喫茶店です。コーヒー豆のオンラインストアも案内されています。</p>
+<p class="shop-desc">益田市あけぼの西町にある、スペシャルティコーヒーを扱う喫茶店です。コーヒー豆のオンラインストアも案内されています。フォロワーさんからモーニングのおすすめと届いています。</p>
 <p class="shop-hours">定休日：不定期（要TEL確認）<br>営業時間：8:30～18:00（ランチタイム 11:00～15:00）</p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span></p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">ランチあり</span><span class="tag">モーニングあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="http://www.kurikuricoffee.jp/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
 <article class="shop-card" data-area="その他益田市内" data-day-status="known" data-closed="2" data-tags="駐車場あり ランチあり" data-genre="洋食">
@@ -438,12 +447,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <p class="shop-tags"><span class="tag">駐車場あり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://www.dohtonbori.com/store-list.html?shop=%E9%96%A2%E5%BA%97" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-area="市街地" data-day-status="known" data-closed="" data-tags="駐車場あり テイクアウト 子供連れ向け ランチあり" data-genre="中華・食堂">
+<article class="shop-card" data-area="市街地" data-day-status="known" data-closed="" data-tags="駐車場あり テイクアウト 子供連れ向け ランチあり モーニングあり" data-genre="中華・食堂">
 <a class="shop-photo" href="https://maps.sukiya.jp/jp/detail/1912.html" target="_blank" rel="noopener"><img src="https://maps.sukiya.jp/jp/brand_img/img_sukiya.png" alt="すき家 191号益田店" loading="lazy"><span class="shop-area">市街地</span></a>
 <div class="shop-body"><p class="shop-genre">中華</p><h3 class="shop-name">すき家 191号益田店</h3>
-<p class="shop-desc">あけぼの西町の牛丼チェーン。朝4時から翌3時まで営業し、持ち帰りやドライブスルーも使えます。</p>
+<p class="shop-desc">あけぼの西町の牛丼チェーン。朝4時から翌3時まで営業し、持ち帰りやドライブスルーも使えます。フォロワーさんからモーニングのおすすめと届いています。</p>
 <p class="shop-hours">定休日：の記載なし（公式店舗ページに曜日指定なしの営業時間のみ）<br>営業時間：4:00～翌3:00 ※AM3:00～AM4:00の間、休業いたします。</p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span></p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span><span class="tag">モーニングあり</span></p>
 <p class="shop-src">写真：公式サイト・観光協会掲載画像</p>
 <a class="shop-link" href="https://maps.sukiya.jp/jp/detail/1912.html" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
 <article class="shop-card" data-area="市街地" data-day-status="known" data-closed="2" data-tags="個室あり 子供連れ向け 駐車場あり ランチあり" data-genre="カフェ・喫茶">
@@ -1071,12 +1080,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">モーニングあり</span></p>
 
 <a class="shop-link" href="https://map.mcdonalds.co.jp/map/32505" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-area="その他益田市内" data-day-status="unknown" data-closed="" data-tags="駐車場あり テイクアウト" data-genre="洋食">
+<article class="shop-card" data-area="その他益田市内" data-day-status="unknown" data-closed="" data-tags="駐車場あり テイクアウト モーニングあり" data-genre="洋食">
 <a class="shop-photo" href="https://www.mos.jp/shop/detail/?shop_cd=05387" target="_blank" rel="noopener" aria-label="モスバーガー ゆめタウン益田店公式・紹介ページ"><img src="https://assets.st-note.com/img/1758729132-mRkNyxdHTZKCY7E5FhLps3tX.jpg?width=1200" alt="モスバーガー ゆめタウン益田店" loading="lazy"><span class="shop-area">その他益田市内</span></a>
 <div class="shop-body"><p class="shop-genre">ハンバーガー</p><h3 class="shop-name">モスバーガー ゆめタウン益田店</h3>
-<p class="shop-desc">ゆめタウン益田内のモスバーガー。買い物ついでに寄れます。</p>
+<p class="shop-desc">ゆめタウン益田内のモスバーガー。買い物ついでに寄れます。フォロワーさんからモーニングのおすすめと届いています。</p>
 <p class="shop-hours"><span class="unknown">定休日未確認</span></p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span></p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">テイクアウト</span><span class="tag">モーニングあり</span></p>
 
 <p class="shop-src">写真：モスバーガー公式掲載画像（共通商品写真）</p>
 <a class="shop-link" href="https://www.mos.jp/shop/detail/?shop_cd=05387" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
@@ -1089,12 +1098,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 <p class="shop-src">写真：日本KFC公式掲載画像（共通商品写真）</p>
 <a class="shop-link" href="https://search.kfc.co.jp/map/1364" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
-<article class="shop-card" data-area="その他益田市内" data-day-status="known" data-closed="" data-tags="駐車場あり 子供連れ向け ランチあり テイクアウト" data-genre="洋食">
+<article class="shop-card" data-area="その他益田市内" data-day-status="known" data-closed="" data-tags="駐車場あり 子供連れ向け ランチあり テイクアウト モーニングあり" data-genre="洋食">
 <a class="shop-photo" href="https://store-info.skylark.co.jp/gusto/map/012761/" target="_blank" rel="noopener" aria-label="ガスト 益田店公式・紹介ページ"><img src="https://delivery.skylark.co.jp/backend_assets/x3/images/90123494/original_90123494.jpg" alt="ガスト 益田店" loading="lazy"><span class="shop-area">その他益田市内</span></a>
 <div class="shop-body"><p class="shop-genre">ファミレス</p><h3 class="shop-name">ガスト 益田店</h3>
-<p class="shop-desc">高津のファミリーレストラン。朝から夜遅くまで営業し、テイクアウトや宅配の案内もあります。</p>
+<p class="shop-desc">高津のファミリーレストラン。朝から夜遅くまで営業し、テイクアウトや宅配の案内もあります。フォロワーさんからモーニングのおすすめと届いています。</p>
 <p class="shop-hours">定休日：平日・土曜日・日曜・祝日とも営業<br>営業時間：08:00～23:30</p>
-<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span><span class="tag">テイクアウト</span></p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">子供連れ向け</span><span class="tag">ランチあり</span><span class="tag">テイクアウト</span><span class="tag">モーニングあり</span></p>
 
 <p class="shop-src">写真：すかいらーく公式掲載画像（共通商品写真）</p>
 <a class="shop-link" href="https://store-info.skylark.co.jp/gusto/map/012761/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
@@ -1317,6 +1326,56 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <p class="shop-hours"><span class="unknown">定休日未確認</span></p>
 <p class="shop-tags"></p>
 <a class="shop-link" href="https://www.navitime.co.jp/category/0305032/32204/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-area="市街地" data-day-status="known" data-closed="" data-tags="駐車場あり モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="http://www.hotel-morris.co.jp/masuda/" target="_blank" rel="noopener" aria-label="益田グリーンホテルモーリス公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">ホテル朝食</p><h3 class="shop-name">益田グリーンホテルモーリス</h3>
+<p class="shop-desc">益田駅前のホテルの朝食ビュッフェ。宿泊者以外も朝食だけの利用ができると紹介されています。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：年中無休<br>朝食時間：6:30～10:00</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">モーニングあり</span></p>
+<a class="shop-link" href="http://www.hotel-morris.co.jp/masuda/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-area="市街地" data-day-status="known" data-closed="0" data-tags="モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="https://r.gnavi.co.jp/g9mwudra0000/" target="_blank" rel="noopener" aria-label="珈樹公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">珈樹</h3>
+<p class="shop-desc">益田駅近く、あけぼの東町の喫茶店。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：日曜日<br>営業時間：9:00～16:30</p>
+<p class="shop-tags"><span class="tag">モーニングあり</span></p>
+<a class="shop-link" href="https://r.gnavi.co.jp/g9mwudra0000/" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-area="その他益田市内" data-day-status="known" data-closed="3,4" data-tags="モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%A1%E3%83%AA%E9%A4%A8+%E7%9B%8A%E7%94%B0%E5%B8%82%E9%AB%98%E6%B4%A5%E7%94%BA" target="_blank" rel="noopener" aria-label="アメリ館公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">アメリ館</h3>
+<p class="shop-desc">高津町の喫茶店。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：水・木曜日（要確認）<br>営業時間：8:30～17:00</p>
+<p class="shop-tags"><span class="tag">モーニングあり</span></p>
+<a class="shop-link" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%A1%E3%83%AA%E9%A4%A8+%E7%9B%8A%E7%94%B0%E5%B8%82%E9%AB%98%E6%B4%A5%E7%94%BA" target="_blank" rel="noopener">地図で見る →</a></div></article>
+<article class="shop-card" data-area="市街地" data-day-status="known" data-closed="2" data-tags="モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%B3+%E7%9B%8A%E7%94%B0%E5%B8%82%E5%B8%B8%E7%9B%A4%E7%94%BA" target="_blank" rel="noopener" aria-label="ロン公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">ロン</h3>
+<p class="shop-desc">常盤町の喫茶店。朝7時半から開いています。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：火曜日（要確認）<br>営業時間：7:30～17:00</p>
+<p class="shop-tags"><span class="tag">モーニングあり</span></p>
+<a class="shop-link" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%B3+%E7%9B%8A%E7%94%B0%E5%B8%82%E5%B8%B8%E7%9B%A4%E7%94%BA" target="_blank" rel="noopener">地図で見る →</a></div></article>
+<article class="shop-card" data-area="その他益田市内" data-day-status="known" data-closed="1,2,3" data-tags="駐車場あり モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="https://www.instagram.com/le.lien_le.lien" target="_blank" rel="noopener" aria-label="Le.lien リアン公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">Le.lien リアン</h3>
+<p class="shop-desc">安富町、高津川沿いのカフェ。ケーキセットが紹介されています。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：月・火・水曜日<br>営業時間：10:00～18:00（木～日）</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">モーニングあり</span></p>
+<a class="shop-link" href="https://www.instagram.com/le.lien_le.lien" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-area="市街地" data-day-status="unknown" data-closed="" data-tags="駐車場あり モーニングあり" data-genre="カフェ・喫茶">
+<a class="shop-photo" href="https://www.masuda-tiikidukuri.com/mine" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/38e2b2_cf0b9e44afff4f38ac519de697008b32~mv2.jpg/v1/fill/w_356,h_268,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/R_mine1.jpg" alt="珈琲の店みね" loading="lazy"><span class="shop-area">市街地</span></a>
+<div class="shop-body"><p class="shop-genre">喫茶</p><h3 class="shop-name">珈琲の店みね</h3>
+<p class="shop-desc">昭和町の喫茶店。焼きダブルたまごサンドセットが紹介されています。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours">定休日：毎週土曜日・第2、4、5日曜日<br>営業時間：8:00～17:00</p>
+<p class="shop-tags"><span class="tag">駐車場あり</span><span class="tag">モーニングあり</span></p>
+<p class="shop-src">写真：公式・自治体・新聞社等の掲載画像</p>
+<a class="shop-link" href="https://www.masuda-tiikidukuri.com/mine" target="_blank" rel="noopener">公式・紹介ページを見る →</a></div></article>
+<article class="shop-card" data-area="その他益田市内" data-day-status="unknown" data-closed="" data-tags="モーニングあり テイクアウト" data-genre="カフェ・喫茶">
+<a class="shop-photo shop-photo-none" href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%88%E3%83%BC%E3%83%AB%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+EneJet%E5%B3%B6%E6%A0%B9%E7%9B%8A%E7%94%B0" target="_blank" rel="noopener" aria-label="ドトールキッチン EneJet島根益田公式・紹介ページ"><svg width="92" height="64" viewBox="0 0 92 64" fill="none" aria-hidden="true"><circle cx="28" cy="14" r="3" fill="#e8b45a"/><circle cx="42" cy="8" r="2.5" fill="#e8b45a"/><circle cx="54" cy="15" r="2" fill="#e8b45a"/><path d="M58 4 L76 26" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M68 2 L84 22" stroke="#b4783c" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30 H82 A36 24 0 0 1 10 30 Z" stroke="#5f4b9e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 58 H58" stroke="#5f4b9e" stroke-width="3.5" stroke-linecap="round"/></svg><span class="shop-area">その他益田市内</span></a>
+<div class="shop-body"><p class="shop-genre">カフェ</p><h3 class="shop-name">ドトールキッチン EneJet島根益田</h3>
+<p class="shop-desc">高津のドトールキッチン。フォロワーさんからモーニングのおすすめと届いています。</p>
+<p class="shop-hours"><span class="unknown">定休日未確認</span></p>
+<p class="shop-tags"><span class="tag">モーニングあり</span><span class="tag">テイクアウト</span></p>
+<a class="shop-link" href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%88%E3%83%BC%E3%83%AB%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+EneJet%E5%B3%B6%E6%A0%B9%E7%9B%8A%E7%94%B0" target="_blank" rel="noopener">地図で見る →</a></div></article>
 <p class="empty-note" id="empty-note" hidden>この条件のお店はまだありません。<br>条件を変えてみてください。</p>
 </div>
 <p class="footer-note">写真は各店の公式サイト・自治体・観光協会等の掲載画像を使用しています。タグは2026年12月19日時点で公式・公的紹介ページ等で確認できた内容です。お弁当注文可は仕出し・オードブル・弁当予約が確認できた店です。営業時間・定休日・メニューは変わることがあるため、おでかけ前に公式・紹介ページでご確認ください。</p>

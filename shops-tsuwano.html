@@ -44,6 +44,12 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .filter-box{margin:4px 0 6px}
 .filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin:18px 0 8px}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.filter-fold{margin:0}
+.filter-fold>summary{cursor:pointer;list-style:none}
+.filter-fold>summary::-webkit-details-marker{display:none}
+.filter-fold>summary .fold-mark{flex:none;font-size:11px;color:var(--sub);transition:transform .15s}
+.filter-fold[open]>summary .fold-mark{transform:rotate(180deg)}
+
 .chip{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
 .chip span{font-size:11px;color:var(--faint);margin-left:5px}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -137,13 +143,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="filter-box" aria-label="絞り込み">
 <p class="filter-label">条件で探す</p>
 <div class="chip-row" id="tag-row"><button class="chip active" data-tag="">すべて<span>43件</span></button><button class="chip" data-tag="個室あり">個室あり<span>1件</span></button><button class="chip" data-tag="子供連れ向け">子供連れ向け<span>1件</span></button><button class="chip" data-tag="赤ちゃん連れ向け">赤ちゃん連れ向け<span>2件</span></button><button class="chip" data-tag="座敷あり">座敷あり<span>1件</span></button><button class="chip" data-tag="駐車場あり">駐車場あり<span>23件</span></button><button class="chip" data-tag="ランチあり">ランチあり<span>14件</span></button><button class="chip" data-tag="テイクアウト">テイクアウト<span>5件</span></button><button class="chip" data-tag="お弁当注文可">お弁当注文可<span>1件</span></button><button class="chip" data-tag="モーニングあり">モーニングあり<span>2件</span></button><button class="chip" data-tag="バリアフリー">バリアフリー<span>5件</span></button><button class="chip" data-tag="ペット可">ペット可<span>2件</span></button></div>
-<p class="filter-label">ジャンルで探す</p>
+<details class="filter-fold" data-fold="genre-row"><summary class="filter-label">ジャンルで探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
 <div class="chip-row" id="genre-row"><button class="chip chip-g active" data-genre="">すべて</button><button class="chip chip-g" data-genre="和食・海鮮">和食・海鮮<span>8件</span></button><button class="chip chip-g" data-genre="居酒屋・焼肉">居酒屋・焼肉<span>5件</span></button><button class="chip chip-g" data-genre="カフェ・喫茶">カフェ・喫茶<span>12件</span></button><button class="chip chip-g" data-genre="洋食">洋食<span>4件</span></button><button class="chip chip-g" data-genre="パン・スイーツ">パン・スイーツ<span>7件</span></button><button class="chip chip-g" data-genre="麺類">麺類<span>4件</span></button><button class="chip chip-g" data-genre="中華・食堂">中華・食堂<span>3件</span></button></div>
-<p class="filter-label">営業日で探す</p>
+</details>
+<details class="filter-fold" data-fold="day-row"><summary class="filter-label">営業日で探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
 <div class="chip-row" id="day-row"><button class="chip chip-d active" data-day="">すべて</button><button class="chip chip-d" data-day="today" id="today-chip">今日営業</button><button class="chip chip-d" data-day="1">月曜営業</button><button class="chip chip-d" data-day="2">火曜営業</button><button class="chip chip-d" data-day="3">水曜営業</button><button class="chip chip-d" data-day="4">木曜営業</button><button class="chip chip-d" data-day="5">金曜営業</button><button class="chip chip-d" data-day="6">土曜営業</button><button class="chip chip-d" data-day="0">日曜営業</button><button class="chip chip-u active" data-unknown-toggle="1" aria-pressed="true">定休日未確認も表示</button></div>
 <p class="day-note">曜日で判定できるのは公式・公的情報で定休日を確認できた25件（全43件中）です。不定休・未確認のお店は「定休日未確認も表示」で出し入れできます。祝日・臨時休業で変わることがあります。</p>
-<p class="filter-label">エリアで探す</p>
+</details>
+<details class="filter-fold" data-fold="area-row"><summary class="filter-label">エリアで探す<span class="fold-mark" aria-hidden="true">▾</span></summary>
 <div class="chip-row" id="area-row"><button class="chip chip-a active" data-area-filter="">すべて<span>43件</span></button><button class="chip chip-a" data-area-filter="城下町">城下町<span>14件</span></button><button class="chip chip-a" data-area-filter="駅前">駅前<span>7件</span></button><button class="chip chip-a" data-area-filter="日原">日原<span>5件</span></button><button class="chip chip-a" data-area-filter="後田">後田<span>4件</span></button><button class="chip chip-a" data-area-filter="その他">その他<span>13件</span></button></div>
+</details>
 <p class="filter-label">並び替え</p>
 <div class="chip-row" id="sort-row"><button class="chip chip-s active" data-sort="popular">いいね順</button><button class="chip chip-s" data-sort="name">五十音順</button></div>
 <p class="sort-note">いいねが多い順に並んでいます。気に入ったお店のハートを押してね。1つのお店につき1回だけ押せます。</p>
