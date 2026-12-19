@@ -303,6 +303,33 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .map-btn{display:inline-flex;align-items:center;gap:6px;background:#135f91;color:#fff;text-decoration:none;
   font-size:13px;font-weight:600;border-radius:999px;padding:8px 16px}
 .card{cursor:pointer}
+
+/* チラシ拡大・補足折りたたみ */
+.detail-ph.zoomable{cursor:zoom-in}
+.zoom-hint{position:absolute;right:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(8,45,82,.72);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  border-radius:999px;padding:6px 11px;pointer-events:none}
+.zoom-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,18,32,.94);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.zoom-overlay[hidden]{display:none}
+.zoom-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.zoom-img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;color:transparent;font-size:0;
+  -webkit-user-drag:none;touch-action:none;will-change:transform}
+.zoom-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:2;
+  width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;
+  font-size:24px;line-height:1;font-family:inherit;cursor:pointer}
+.zoom-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zoom-caption{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;
+  text-align:center;color:rgba(255,255,255,.85);font-size:12px;font-weight:600;letter-spacing:.03em;
+  pointer-events:none;padding:0 16px}
+.detail-fold>summary{font-size:19px;font-weight:800;color:#082d52;letter-spacing:.02em;
+  cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:6px 0;-webkit-tap-highlight-color:transparent}
+.detail-fold>summary::-webkit-details-marker{display:none}
+.detail-fold .fold-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#eaf6fc;
+  border:1px solid #d7e6ef;color:#135f91;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;transition:transform .2s ease}
+.detail-fold[open ] .fold-mark{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -388,6 +415,15 @@ p,.note,.empty,.card h3{text-wrap:pretty}
     <strong>この端末に保存しました</strong>
     <p>保存リストから見返せます。</p>
   </div>
+</div>
+
+<!-- ===== チラシ拡大表示 ===== -->
+<div id="zoomOverlay" class="zoom-overlay" hidden role="dialog" aria-modal="true" aria-label="チラシ画像の拡大表示">
+  <div id="zoomStage" class="zoom-stage">
+    <img id="zoomImg" class="zoom-img" alt="">
+  </div>
+  <button id="zoomClose" class="zoom-close" aria-label="拡大表示を閉じる">×</button>
+  <p class="zoom-caption">ピンチ／ダブルタップで拡大縮小・ドラッグで移動</p>
 </div>
 
 <script>
@@ -526,7 +562,8 @@ function ico(name,size){
   pin:'<path d="M12 21s-6.5-5.3-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8A1.5 1.5 0 0 1 5.5 6.5H11"/>',
   music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
-  spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>'
+  spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
+  zoom:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/>'
  };
  return '<svg width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[name]||p.spark)+'</svg>';
 }
@@ -686,9 +723,10 @@ function showDetail(i){
   +'<button id="pillToday">今日の山陰のイベント ＞</button>'
   +(city&&city!=='その他'?'<button id="pillCity">'+esc(city)+'のイベント ＞</button>':'')
   +'</div></div>'
-  +'<div class="detail-ph"'+(e.img?' style="--bg:url(&quot;'+esc(e.img)+'&quot;)"':'')+'>'
+  +'<div class="detail-ph'+(e.img?' zoomable':'')+'"'+(e.img?' id="detailFlyer" role="button" tabindex="0" aria-label="チラシ画像をタップして拡大" style="--bg:url(&quot;'+esc(e.img)+'&quot;)"':'')+'>'
   +(e.img?'<img src="'+esc(e.img)+'" alt="'+esc(e.t)+'のチラシ画像">':'<span class="noimg">写真なし</span>')
-  +(e.free?'<span class="free">無料</span>':'')+'</div>';
+  +(e.free?'<span class="free">無料</span>':'')
+  +(e.img?'<span class="zoom-hint">'+ico('zoom',13)+'タップして拡大</span>':'')+'</div>';
  if(price||official){
   html+='<div class="detail-card">';
   if(price)html+='<div class="detail-price-label">'+ico('ticket',21)+'料金</div>'
@@ -705,9 +743,10 @@ function showDetail(i){
     +'<div class="rel-scroll">'+sameCat.map(relCardHtml).join('')+'</div>';
   html+='</section>';
  }
- html+='<section class="detail-sec"><h2>補足</h2><div class="detail-card" style="margin-top:12px">'
+ html+='<details class="detail-sec detail-fold"><summary>補足<span class="fold-mark" aria-hidden="true">⌄</span></summary>'
+  +'<div class="detail-card" style="margin-top:12px">'
   +'<p class="detail-desc" style="margin-top:0">'+esc(e.c)+'</p>'
-  +'<p class="detail-note">※ 地図のピンは会場名・住所をもとに表示しています。正確な場所は公式情報をご確認ください。</p></div></section>';
+  +'<p class="detail-note">※ 地図のピンは会場名・住所をもとに表示しています。正確な場所は公式情報をご確認ください。</p></div></details>';
  if(kws.length){
   html+='<section class="detail-sec"><h2>関連キーワード</h2><div class="keywords">'
    +kws.map(function(k){return '<span>#'+esc(k)+'</span>'}).join('')+'</div></section>';
@@ -774,6 +813,11 @@ function showDetail(i){
   c.onclick=function(){showDetail(+c.dataset.i)};
   c.onkeydown=function(ev){if(ev.key==='Enter')showDetail(+c.dataset.i)};
  });
+ var flyer=document.getElementById('detailFlyer');
+ if(flyer){
+  flyer.onclick=function(){openZoom(e.img,e.t+'のチラシ画像')};
+  flyer.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openZoom(e.img,e.t+'のチラシ画像')}};
+ }
  document.getElementById('topScreen').hidden=true;
  document.getElementById('listScreen').hidden=true;
  document.getElementById('detailScreen').hidden=false;
@@ -783,6 +827,88 @@ document.getElementById('detailBack').onclick=function(){
  document.getElementById('detailScreen').hidden=true;
  showList();
 };
+
+
+/* ===== チラシ拡大表示 ===== */
+var zoomScale=1, zoomX=0, zoomY=0;
+function zoomApply(){
+ var img=document.getElementById('zoomImg');
+ var maxX=Math.max(0,(img.offsetWidth*zoomScale-window.innerWidth)/2);
+ var maxY=Math.max(0,(img.offsetHeight*zoomScale-window.innerHeight)/2);
+ zoomX=Math.max(-maxX,Math.min(maxX,zoomX));
+ zoomY=Math.max(-maxY,Math.min(maxY,zoomY));
+ img.style.transform='translate('+zoomX+'px,'+zoomY+'px) scale('+zoomScale+')';
+}
+function openZoom(src,alt){
+ var ov=document.getElementById('zoomOverlay'), img=document.getElementById('zoomImg');
+ img.src=src; img.alt=alt||'';
+ zoomScale=1; zoomX=0; zoomY=0;
+ ov.hidden=false;
+ document.body.style.overflow='hidden';
+ img.onload=zoomApply;
+ zoomApply();
+ document.getElementById('zoomClose').focus();
+}
+function closeZoom(){
+ document.getElementById('zoomOverlay').hidden=true;
+ document.body.style.overflow='';
+}
+(function(){
+ var ov=document.getElementById('zoomOverlay'), stage=document.getElementById('zoomStage');
+ document.getElementById('zoomClose').onclick=function(ev){ev.stopPropagation();closeZoom()};
+ var pointers=new Map(), lastTap=0, downAt=null, moved=0, pinchDist=0, pinchScale=1;
+ stage.addEventListener('pointerdown',function(ev){
+  stage.setPointerCapture(ev.pointerId);
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if(pointers.size===1){downAt={x:ev.clientX,y:ev.clientY,t:Date.now()};moved=0}
+  if(pointers.size===2){
+   var pts=[...pointers.values()];
+   pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+   pinchScale=zoomScale;
+  }
+ });
+ stage.addEventListener('pointermove',function(ev){
+  if(!pointers.has(ev.pointerId))return;
+  var prev=pointers.get(ev.pointerId);
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if(pointers.size===2){
+   var pts=[...pointers.values()];
+   var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+   if(pinchDist>0)zoomScale=Math.max(1,Math.min(5,pinchScale*d/pinchDist));
+   if(zoomScale===1){zoomX=0;zoomY=0}
+   moved+=10;
+   zoomApply();
+  }else if(pointers.size===1&&zoomScale>1){
+   zoomX+=ev.clientX-prev.x; zoomY+=ev.clientY-prev.y;
+   moved+=Math.abs(ev.clientX-prev.x)+Math.abs(ev.clientY-prev.y);
+   zoomApply();
+  }else if(pointers.size===1){
+   moved+=Math.abs(ev.clientX-prev.x)+Math.abs(ev.clientY-prev.y);
+  }
+ });
+ function endPointer(ev){
+  var wasTap=pointers.size===1&&moved<10&&downAt&&(Date.now()-downAt.t<400);
+  pointers.delete(ev.pointerId);
+  if(pointers.size<2)pinchDist=0;
+  if(!wasTap)return;
+  var now=Date.now();
+  if(ev.target===stage){
+   if(now-lastTap<350){lastTap=0;return}
+   lastTap=now;
+   setTimeout(function(){if(lastTap===now&&!ov.hidden)closeZoom()},360);
+   return;
+  }
+  if(now-lastTap<350){
+   lastTap=0;
+   if(zoomScale>1){zoomScale=1;zoomX=0;zoomY=0}
+   else zoomScale=2.5;
+   zoomApply();
+  }else lastTap=now;
+ }
+ stage.addEventListener('pointerup',endPointer);
+ stage.addEventListener('pointercancel',function(ev){pointers.delete(ev.pointerId);pinchDist=0});
+ ov.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeZoom()});
+})();
 
 drawCal();
 if(location.hash==='#detail'){var di=EV.findIndex(function(e){return e.img&&e.free});showDetail(di>=0?di:0)}
