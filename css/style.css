@@ -931,7 +931,7 @@ body.modal-open { overflow: hidden; }
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.45);
-  z-index: 200;
+  z-index: 450;
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
@@ -942,7 +942,7 @@ body.modal-open { overflow: hidden; }
   bottom: 0;
   width: min(280px, 85vw);
   background: var(--color-bg);
-  z-index: 300;
+  z-index: 460;
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
@@ -980,7 +980,7 @@ body.modal-open { overflow: hidden; }
 .drawer-close:hover { background: rgba(255,255,255,0.18); color: #fff; }
 .drawer-close:focus-visible { outline: 2px solid rgba(255,255,255,0.5); border-radius: 50%; }
 
-.drawer-list { display: flex; flex-direction: column; padding: 8px 0; }
+.drawer-list { display: flex; flex-direction: column; padding: 8px 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
 .drawer-section-label {
   font-size: 11px;
   font-weight: 700;
