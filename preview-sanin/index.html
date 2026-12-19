@@ -200,6 +200,33 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .detail-icons button{width:44px;height:44px;border-radius:50%;border:1.5px solid #c9dcea;background:#fff;
   color:#315267;display:flex;align-items:center;justify-content:center;padding:0}
 .detail-icons button.on{border-color:#082d52;color:#082d52;background:#eef6fb}
+.detail-icons button.saved{border-color:#135f91;color:#135f91;background:#eef6fb}
+.detail-icons button.saved svg{fill:#135f91}
+.cal-wrap{position:relative;display:flex}
+.cal-menu{position:absolute;top:52px;right:-52px;z-index:60;width:min(300px,calc(100vw - 48px));
+  background:#fff;border:1px solid #d7e6ef;border-radius:18px;padding:10px 8px;
+  box-shadow:0 14px 36px rgba(8,45,82,.18)}
+.cal-menu a,.cal-menu button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;
+  border:none;border-radius:12px;background:#fff;color:#082d52;text-decoration:none;text-align:left;
+  font-family:inherit;font-size:16px;font-weight:600;line-height:1.4}
+.cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:#f0f7fb;outline:none}
+.cal-menu .cal-menu-ico{flex:0 0 30px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#315267}
+.cal-menu .cal-menu-label{flex:1;min-width:0}
+.cal-menu .cal-menu-ext{flex:0 0 auto;color:#315267;display:flex}
+.gcal-ico{position:relative;width:28px;height:28px;border:2px solid #4285f4;border-top:7px solid #4285f4;
+  border-radius:4px;background:#fff;color:#4285f4;font-size:11px;font-weight:800;line-height:17px;text-align:center}
+.gcal-ico::after{content:'';position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;
+  background:linear-gradient(135deg,transparent 49%,#fbbc04 50%,#fbbc04 68%,#34a853 69%);border-radius:0 0 3px 0}
+.save-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;
+  width:min(448px,calc(100vw - 24px));background:#e2f2ee;border:1.5px solid #7fb8ad;border-radius:18px;
+  padding:18px 44px 18px 58px;color:#0f5f56;box-shadow:0 14px 36px rgba(8,45,82,.16)}
+.save-toast .toast-check{position:absolute;left:18px;bottom:20px;width:28px;height:28px;border-radius:50%;
+  background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.save-toast strong{display:block;font-size:16px;font-weight:700;line-height:1.55;color:#0f5f56}
+.save-toast p{font-size:15px;line-height:1.65;margin-top:2px;color:#0f5f56}
+.save-toast .toast-close{position:absolute;top:-13px;left:-13px;width:30px;height:30px;border-radius:50%;
+  border:1.5px solid #7fb8ad;background:#e2f2ee;color:#0f5f56;font-size:17px;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding:0}
 .detail-status{display:inline-block;margin-top:12px;background:#d9f2e2;color:#047857;font-size:12.5px;
   font-weight:700;border-radius:6px;padding:3px 10px;letter-spacing:.04em}
 .detail-status.soon{background:#fdf1e0;color:#b45309}
@@ -354,6 +381,12 @@ p,.note,.empty,.card h3{text-wrap:pretty}
   <div class="wrap detail-top">
     <button id="detailBack" class="back-btn">‹ 一覧に戻る</button>
     <div id="detailBody"></div>
+  </div>
+  <div id="saveToast" class="save-toast" role="status" aria-live="polite" hidden>
+    <button id="saveToastClose" class="toast-close" aria-label="閉じる">×</button>
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <strong>この端末に保存しました</strong>
+    <p>保存リストから見返せます。</p>
   </div>
 </div>
 
@@ -515,6 +548,59 @@ function officialLink(e){
  var m=e.c.match(/https?:\/\/[^\s）)]+/);
  return m?m[0]:'';
 }
+function eventKey(e){return e.d+'|'+e.t}
+function savedKeys(){
+ try{var v=JSON.parse(localStorage.getItem('sanin-preview-saved-events')||'[]');return Array.isArray(v)?v:[]}
+ catch(err){return[]}
+}
+function setSaved(e,on){
+ var keys=savedKeys(), key=eventKey(e), idx=keys.indexOf(key);
+ if(on&&idx<0)keys.push(key);
+ if(!on&&idx>=0)keys.splice(idx,1);
+ try{localStorage.setItem('sanin-preview-saved-events',JSON.stringify(keys))}catch(err){}
+}
+function isSaved(e){return savedKeys().indexOf(eventKey(e))>=0}
+function calendarRange(e){
+ var m=(e.time||'').match(/(\d{1,2}):(\d{2})(?:\s*[〜~\-]\s*(\d{1,2}):(\d{2}))?/);
+ function addDays(ds,n){var d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return fmt(d)}
+ function stamp(ds,h,mi){return ds.replace(/-/g,'')+'T'+String(h).padStart(2,'0')+String(mi).padStart(2,'0')+'00'}
+ if(!m)return{allDay:true,start:e.d.replace(/-/g,''),end:addDays(e.e,1).replace(/-/g,'')};
+ var ts=fmt(today);
+ var day=(e.d<=ts&&ts<=e.e)?ts:e.d;
+ var sh=+m[1],sm=+m[2],eh,em,endDay=day;
+ if(m[3]!==undefined){eh=+m[3];em=+m[4];if(eh*60+em<=sh*60+sm)endDay=addDays(day,1)}
+ else{eh=sh+1;em=sm;if(eh>=24){eh-=24;endDay=addDays(day,1)}}
+ return{allDay:false,start:stamp(day,sh,sm),end:stamp(endDay,eh,em)};
+}
+function googleCalendarUrl(e,vp){
+ var r=calendarRange(e);
+ var q='action=TEMPLATE&text='+encodeURIComponent(e.t)
+  +'&dates='+r.start+'/'+r.end
+  +'&details='+encodeURIComponent(e.c)
+  +'&location='+encodeURIComponent(vp.addr||vp.venue);
+ if(!r.allDay)q+='&ctz=Asia%2FTokyo';
+ return 'https://calendar.google.com/calendar/render?'+q;
+}
+function icsEscape(s){
+ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+}
+function downloadIcs(e,i,vp){
+ var r=calendarRange(e);
+ var now=new Date();
+ var dtstamp=now.getUTCFullYear()+String(now.getUTCMonth()+1).padStart(2,'0')+String(now.getUTCDate()).padStart(2,'0')
+  +'T'+String(now.getUTCHours()).padStart(2,'0')+String(now.getUTCMinutes()).padStart(2,'0')+String(now.getUTCSeconds()).padStart(2,'0')+'Z';
+ var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sanin-himajanai//preview//JA','BEGIN:VEVENT',
+  'UID:preview-'+i+'-'+e.d+'@masuda-event.com','DTSTAMP:'+dtstamp];
+ if(r.allDay){lines.push('DTSTART;VALUE=DATE:'+r.start,'DTEND;VALUE=DATE:'+r.end)}
+ else{lines.push('DTSTART;TZID=Asia/Tokyo:'+r.start,'DTEND;TZID=Asia/Tokyo:'+r.end)}
+ lines.push('SUMMARY:'+icsEscape(e.t),'LOCATION:'+icsEscape(vp.addr||vp.venue),
+  'DESCRIPTION:'+icsEscape(e.c),'END:VEVENT','END:VCALENDAR');
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+ a.download='event.ics';
+ document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+}
 function relWhen(e){
  var ts=fmt(today), tm=new Date(today); tm.setDate(tm.getDate()+1);
  var tms=fmt(tm), time=e.time||'';
@@ -576,9 +662,17 @@ function showDetail(i){
   +(cats.length?cats.map(function(c){return '<span class="cat">'+ico(catIcon(c),16)+esc(c)+'</span>'}).join('')
                :'<span class="cat">'+ico('cal',16)+'イベント</span>')
   +'</div><div class="detail-icons">'
-  +'<button id="dCal" aria-label="カレンダーに追加">'+ico('calplus',21)+'</button>'
+  +'<span class="cal-wrap"><button id="dCal" aria-label="カレンダーに追加" aria-haspopup="menu" aria-expanded="false">'+ico('calplus',21)+'</button>'
+  +'<span id="calMenu" class="cal-menu" role="menu" hidden>'
+  +'<a id="calGoogle" role="menuitem" href="'+esc(googleCalendarUrl(e,vp))+'" target="_blank" rel="noopener">'
+  +'<span class="cal-menu-ico"><span class="gcal-ico" aria-hidden="true">31</span></span>'
+  +'<span class="cal-menu-label">Google カレンダー</span><span class="cal-menu-ext">'+ico('ext',19)+'</span></a>'
+  +'<button id="calIcs" role="menuitem" type="button">'
+  +'<span class="cal-menu-ico">'+ico('calplus',25)+'</span>'
+  +'<span class="cal-menu-label">端末カレンダー (.ics)</span></button>'
+  +'</span></span>'
   +'<button id="dBell" aria-label="開催前の通知" aria-pressed="false">'+ico('bell',21)+'</button>'
-  +'<button id="dSave" aria-label="保存" aria-pressed="false">'+ico('bookmark',20)+'</button>'
+  +'<button id="dSave" class="'+(isSaved(e)?'saved':'')+'" aria-label="保存" aria-pressed="'+(isSaved(e)?'true':'false')+'">'+ico('bookmark',20)+'</button>'
   +'</div></div>'
   +status
   +'<h2 class="detail-title">'+esc(e.t)+'</h2>'
@@ -642,21 +736,40 @@ function showDetail(i){
  if(rad)rad.onclick=function(){var p=dayRef.split('-');goList(new Date(+p[0],+p[1]-1,+p[2]),'all')};
  var rac=document.getElementById('relAllCat');
  if(rac)rac.onclick=function(){goList(today,e.chip)};
- ['dBell','dSave','dhReg'].forEach(function(id){
+ ['dBell','dhReg'].forEach(function(id){
   var b=document.getElementById(id);
   b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on?'true':'false')};
  });
- document.getElementById('dCal').onclick=function(){
-  function ics(ds){return ds.replace(/-/g,'')}
-  var end=new Date(e.e+'T00:00:00'); end.setDate(end.getDate()+1);
-  var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sanin-himajanai//preview//JA','BEGIN:VEVENT',
-   'UID:preview-'+i+'@masuda-event.com','DTSTART;VALUE=DATE:'+ics(e.d),
-   'DTEND;VALUE=DATE:'+ics(fmt(end)),'SUMMARY:'+e.t,'LOCATION:'+vp.venue,
-   'DESCRIPTION:'+e.c.replace(/\n/g,' '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));
-  a.download='event.ics'; a.click(); URL.revokeObjectURL(a.href);
+ var toast=document.getElementById('saveToast'), toastTimer=null;
+ function hideToast(){toast.hidden=true;if(toastTimer){clearTimeout(toastTimer);toastTimer=null}}
+ function showToast(){
+  toast.hidden=false;
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,6000);
+ }
+ document.getElementById('saveToastClose').onclick=hideToast;
+ hideToast();
+ var saveBtn=document.getElementById('dSave');
+ saveBtn.onclick=function(){
+  var on=!saveBtn.classList.contains('saved');
+  setSaved(e,on);
+  saveBtn.classList.toggle('saved',on);
+  saveBtn.setAttribute('aria-pressed',on?'true':'false');
+  if(on)showToast();else hideToast();
  };
+ var calBtn=document.getElementById('dCal'), calMenu=document.getElementById('calMenu');
+ function setCalMenu(open){
+  calMenu.hidden=!open;
+  calBtn.setAttribute('aria-expanded',open?'true':'false');
+  calBtn.classList.toggle('on',open);
+ }
+ setCalMenu(false);
+ calBtn.onclick=function(ev){ev.stopPropagation();setCalMenu(calMenu.hidden)};
+ calMenu.onclick=function(ev){ev.stopPropagation()};
+ document.getElementById('calGoogle').onclick=function(){setCalMenu(false)};
+ document.getElementById('calIcs').onclick=function(){setCalMenu(false);downloadIcs(e,i,vp)};
+ document.onclick=function(){setCalMenu(false)};
+ document.onkeydown=function(ev){if(ev.key==='Escape')setCalMenu(false)};
  document.querySelectorAll('#detailBody .rel-card').forEach(function(c){
   c.onclick=function(){showDetail(+c.dataset.i)};
   c.onkeydown=function(ev){if(ev.key==='Enter')showDetail(+c.dataset.i)};
