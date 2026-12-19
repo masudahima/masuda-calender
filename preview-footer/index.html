@@ -97,7 +97,7 @@
 /* ===== 一覧プレビュー（2列グリッド・フライヤーが一瞬で見渡せる形） ===== */
 .pl-list{position:fixed;inset:0;z-index:450;background:#fff8ec;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#493126}
 .pl-list[hidden]{display:none}
-.pl-inner{max-width:560px;margin:0 auto;padding:12px 12px 150px}
+.pl-inner{max-width:560px;margin:0 auto;padding:12px 10px 150px}
 .pl-back{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #493126;border-radius:999px;padding:7px 16px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:14px;font-weight:900;color:#493126;box-shadow:3px 3px 0 #bfe3f5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pl-back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #bfe3f5}
 .pl-actions{display:flex;gap:8px;margin-top:10px}
@@ -128,23 +128,23 @@
 .pl-filter-note[hidden]{display:none}
 .pl-tabs{margin-top:10px}
 .pl-tabs-row{display:flex;align-items:stretch;gap:8px}
-.pl-tab{background:#fff;border:1.5px solid #f0b9a4;border-bottom:none;border-radius:16px 16px 0 0;color:#9a563f;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 4px 6px}
+.pl-tab{background:#ffe9e0;border:1.5px solid #f0b9a4;border-bottom:none;border-radius:16px 16px 0 0;color:#b0503c;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 4px 6px}
 .pl-tab b{display:block;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:900;line-height:1.3}
 .pl-tab span{display:block;font-weight:800;opacity:.85}
-.pl-tab-today{flex:4;padding:18px 4px 14px}
+.pl-tab-today{flex:4;padding:18px 4px 14px;background:#ffd9cf;border-color:#eda58f;color:#c74336}
 .pl-tab-today b{font-size:32px;letter-spacing:.1em}
 .pl-tab-today span{font-size:16px}
 .pl-tab-small{flex:1;padding:8px 2px 6px}
 .pl-tab-small b{font-size:12.5px;white-space:nowrap}
 .pl-tab-small span{font-size:10px;white-space:nowrap}
-.pl-tab.on{background:#e85d4f;border-color:#e85d4f;color:#fff}
+.pl-tab.on{background:#e85d4f;border-color:#e85d4f;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
 .pl-tabs-wave{height:9px;line-height:0}
 .pl-tabs-wave svg{display:block;width:100%;height:9px}
-.pl-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:2px 0 8px;align-items:stretch}
+.pl-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding:2px 0 8px;align-items:stretch}
 .pl-card{position:relative;width:100%;background:#fff;border:1.5px solid #f3d2bd;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(232,93,79,.10);display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;padding:0;font-family:inherit;animation:pl-fade .35s ease both}
 @keyframes pl-fade{from{opacity:0}to{opacity:1}}
 .pl-card:active{filter:brightness(.97)}
-.pl-ph{position:relative;flex:0 0 auto;aspect-ratio:3/4;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pl-ph{position:relative;flex:0 0 auto;aspect-ratio:5/7;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pl-ph-bg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.15) brightness(1.06);opacity:.85}
 .pl-ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .pl-ph-none{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:800;color:#9db8c9;letter-spacing:.2em}
@@ -153,9 +153,9 @@
 .pl-free-badge>span{position:relative}
 @keyframes pl-kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pl-free-badge::before{animation:none}.pl-card{animation:none}}
-.pl-card-body{padding:8px 9px 10px;display:flex;flex-direction:column;flex:1}
-.pl-chip{align-self:flex-start;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;letter-spacing:.03em}
-.pl-card-title{margin:5px 0 0;font-size:14px;font-weight:800;line-height:1.42;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.pl-card-body{padding:7px 8px 9px;display:flex;flex-direction:column;flex:1}
+.pl-chip{position:absolute;left:6px;bottom:6px;z-index:2;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;letter-spacing:.03em;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pl-card-title{margin:0;font-size:14px;font-weight:800;line-height:1.42;color:#493126;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
 .pl-card-meta{margin:auto 0 0;padding-top:5px;font-size:12px;font-weight:700;color:#8a6a58;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .pl-free-pill{background:#e3f2d8;color:#4a7a2b;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px}
 .pl-reserve-pill{background:#ffe3de;color:#c74336;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px}
@@ -1097,7 +1097,7 @@ var active = state.mode === t.mode || dateMode === t.mode;
 el.classList.toggle('on', active);
 el.setAttribute('aria-selected', String(active));
 });
-document.getElementById('pl-wave-path').setAttribute('fill', document.querySelector('.pl-tab.on') ? '#e85d4f' : '#f0b9a4');
+document.getElementById('pl-wave-path').setAttribute('fill', document.querySelector('.pl-tab.on') ? '#e85d4f' : '#f3b8a6');
 }
 function renderCityChips() {
 var base = baseEvs();
@@ -1128,9 +1128,9 @@ return '<button type="button" class="pl-card" data-pl-idx="' + i + '" style="ani
 '<span class="pl-ph">' +
 (img? '<span class="pl-ph-bg" style="background-image:url(&quot;' + escHtml(img) + '&quot;)"></span><img src="' + escHtml(img) + '" alt="" loading="lazy">': '<span class="pl-ph-none">写真なし</span>') +
 (free? '<span class="pl-free-badge"><span>無料</span></span>': '') +
+'<span class="pl-chip" style="background:' + t.color + '">' + escHtml(t.label) + '</span>' +
 '</span>' +
 '<span class="pl-card-body">' +
-'<span class="pl-chip" style="background:' + t.color + '">' + escHtml(t.label) + '</span>' +
 '<span class="pl-card-title">' + escHtml(ev.title) + '</span>' +
 '<span class="pl-card-meta">' + escHtml(timeOf(ev)) +
 (free? '<span class="pl-free-pill">無料</span>': '') +
