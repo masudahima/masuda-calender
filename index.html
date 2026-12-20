@@ -210,6 +210,13 @@
 .saved-top-heading svg{width:21px;height:21px;color:#7c3aed;fill:#7c3aed}
 .saved-top-count{font-size:13px;font-weight:900;color:#fff;background:#7c3aed;border-radius:999px;padding:2px 10px}
 </style>
+<style>
+/* ===== 今日の日付だけ分かりやすく（他は本番のまま） ===== */
+.calendar-section .calendar-cell.today{position:relative;background:#ffdfe9}
+.calendar-section .calendar-cell.today .day-number{background:#46307f;color:#fff;border:2.5px solid #46307f;border-radius:48% 52% 55% 45%/55% 48% 52% 45%;transform:rotate(-4deg);box-shadow:3px 3px 0 #7fd1a8;font-weight:900}
+.calendar-section .calendar-cell.today::after{content:"今日";position:absolute;top:2px;right:1px;font-family:'Zen Maru Gothic',sans-serif;font-size:8px;font-weight:900;color:#46307f;border:1.5px dashed #46307f;border-radius:3px;padding:0 2px;transform:rotate(6deg);background:#fff;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.calendar-section .calendar-cell.today .day-number,.calendar-section .calendar-cell.today::after{transform:none}}
+</style>
 </head>
 <body>
 
