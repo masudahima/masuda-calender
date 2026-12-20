@@ -212,31 +212,31 @@
 .saved-top-count{font-size:13px;font-weight:900;color:#fff;background:#7c3aed;border-radius:999px;padding:2px 10px}
 </style>
 <style>
-/* ===== カレンダーだけデザイン案C（中間）: 他の部分は本番のまま ===== */
+/* ===== カレンダーだけデザイン案C・強め（Bぐらいはっきり）: 他の部分は本番のまま ===== */
 
-/* C: 中間（紙の罫線＋ミント影と丸みを控えめに） */
-.calendar-section .calendar-nav h2{background:#fff;border:1.5px solid #e3d9f7;border-radius:999px;box-shadow:3px 3px 0 #e3f7ee;padding:5px 22px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:20px;color:#33302c}
-.calendar-section .calendar-nav h2::before{content:"◆";display:inline-block;font-size:9px;color:#5f4b9e;opacity:.7;vertical-align:4px;margin-right:7px;background:none;width:auto;height:auto;position:static;transform:none}
+/* C強め: 紙の罫線・今日スタンプ・歪んだ丸は残し、枠・影・色はB（紺枠＋ミント影）並みに */
+.calendar-section .calendar-nav h2{background:#fffaf0;border:2px solid #1e4257;border-radius:999px;box-shadow:4px 4px 0 #9fdcba;padding:6px 24px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:20px;color:#1e4257}
+.calendar-section .calendar-nav h2::before{content:"◆";display:inline-block;font-size:9px;color:#46307f;opacity:1;vertical-align:4px;margin-right:7px;background:none;width:auto;height:auto;position:static;transform:none}
 .calendar-section .calendar-nav h2::after{display:none}
-.calendar-section .calendar-nav .nav-btn{width:40px;height:40px;border:1.5px solid #d9cfee;border-radius:999px;box-shadow:2px 3px 0 #e3f7ee;color:#5f4b9e;background:#fff}
-.calendar-section .calendar-hint{color:#a39c92;font-size:11.5px}
-.calendar-section .calendar-wrapper{border:1.5px solid #d9cfee;border-radius:18px;box-shadow:5px 6px 0 #e3f7ee,0 10px 24px rgba(95,75,158,.08);background:#fff;overflow:hidden}
-.calendar-section .calendar-weekdays{background:linear-gradient(90deg,#f3efff,#eafaf2);border-bottom:1px solid #e4ded4}
-.calendar-section .calendar-weekdays span{font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:700;color:#6f6a63;padding:7px 0 6px}
-.calendar-section .calendar-weekdays .sun{color:#c2516f}.calendar-section .calendar-weekdays .sat{color:#5f4b9e}
-.calendar-section .calendar-grid{gap:1px;background:#efe9df}
-.calendar-section .calendar-cell{position:relative;background:#fff;border-color:#efe9df}
-.calendar-section .calendar-cell.sun,.calendar-section .calendar-cell.sat{background:#fffdf8}
-.calendar-section .calendar-cell.empty{background:repeating-linear-gradient(45deg,#faf8f4 0 6px,#f4f0e8 6px 7px)}
-.calendar-section .day-number{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#33302c}
-.calendar-section .calendar-cell.sun .day-number,.calendar-section .calendar-cell.holiday .day-number{color:#c2516f}
-.calendar-section .calendar-cell.sat .day-number{color:#5f4b9e}
-.calendar-section .calendar-cell.today{background:#fdeef2}
-.calendar-section .calendar-cell.today .day-number{background:#5f4b9e;color:#fff;border:2px solid #5f4b9e;border-radius:48% 52% 55% 45%/55% 48% 52% 45%;transform:rotate(-4deg);box-shadow:2px 2px 0 #a8e6cf}
-.calendar-section .calendar-cell.today::after{content:"今日";position:absolute;top:2px;right:1px;font-family:'Zen Maru Gothic',sans-serif;font-size:8px;font-weight:700;color:#5f4b9e;border:1px dashed #b7a9dd;border-radius:3px;padding:0 2px;transform:rotate(6deg);background:rgba(255,253,248,.9)}
-.calendar-section .day-count-pill{white-space:nowrap;background:#e3f7ee;border:1px solid #bfe9d6;color:#2e7d5f;border-radius:999px;padding:1px 5px;font-size:11px;font-weight:800;transform:rotate(-1.2deg)}
+.calendar-section .calendar-nav .nav-btn{width:42px;height:42px;border:2px solid #1e4257;border-radius:999px;box-shadow:3px 3px 0 #9fdcba;color:#1e4257;background:#fff}
+.calendar-section .calendar-hint{color:#6f6a63;font-size:11.5px;font-weight:700}
+.calendar-section .calendar-wrapper{border:2.5px solid #1e4257;border-radius:20px;box-shadow:8px 8px 0 #9fdcba;background:#fff;overflow:hidden}
+.calendar-section .calendar-weekdays{background:linear-gradient(90deg,#cdbcf5,#a9e5c5);border-bottom:2px solid #1e4257}
+.calendar-section .calendar-weekdays span{font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:900;color:#1e4257;padding:8px 0 7px}
+.calendar-section .calendar-weekdays .sun{color:#b8325f}.calendar-section .calendar-weekdays .sat{color:#46307f}
+.calendar-section .calendar-grid{gap:1px;background:#d8cfc0}
+.calendar-section .calendar-cell{position:relative;background:#fff;border-color:#d8cfc0}
+.calendar-section .calendar-cell.sun,.calendar-section .calendar-cell.sat{background:#fff6e8}
+.calendar-section .calendar-cell.empty{background:repeating-linear-gradient(45deg,#f7f2e7 0 6px,#e9dfca 6px 7px)}
+.calendar-section .day-number{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:#22201d}
+.calendar-section .calendar-cell.sun .day-number,.calendar-section .calendar-cell.holiday .day-number{color:#b8325f}
+.calendar-section .calendar-cell.sat .day-number{color:#46307f}
+.calendar-section .calendar-cell.today{background:#ffdfe9}
+.calendar-section .calendar-cell.today .day-number{background:#46307f;color:#fff;border:2.5px solid #46307f;border-radius:48% 52% 55% 45%/55% 48% 52% 45%;transform:rotate(-4deg);box-shadow:3px 3px 0 #7fd1a8}
+.calendar-section .calendar-cell.today::after{content:"今日";position:absolute;top:2px;right:1px;font-family:'Zen Maru Gothic',sans-serif;font-size:8px;font-weight:900;color:#46307f;border:1.5px dashed #46307f;border-radius:3px;padding:0 2px;transform:rotate(6deg);background:#fff}
+.calendar-section .day-count-pill{white-space:nowrap;background:#a9e5c5;border:1.5px solid #2e7d5f;color:#14532d;border-radius:999px;padding:1px 6px;font-size:11px;font-weight:900;box-shadow:1px 2px 0 rgba(46,125,95,.35);transform:rotate(-1.2deg)}
 .calendar-section .calendar-cell:nth-child(even) .day-count-pill{transform:rotate(1deg)}
-.calendar-section .day-holiday-pill{background:#fdeef2;border:1px solid #f3c9d6;color:#c2516f;border-radius:999px;padding:1px 7px}
+.calendar-section .day-holiday-pill{background:#ffd3e0;border:1.5px solid #e58aa5;color:#a82c52;border-radius:999px;padding:1px 7px;font-weight:800}
 @media (prefers-reduced-motion:reduce){.calendar-section .calendar-cell.today .day-number,.calendar-section .day-count-pill{transform:none}}
 </style>
 </head>
