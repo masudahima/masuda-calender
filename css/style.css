@@ -1895,7 +1895,7 @@ button:active, .map-day-row:active { transform: scale(0.95); }
   padding: 24px 16px 34px;
   background: linear-gradient(180deg, #cc99fe 0%, #debeff 48%, #f0e8ff 80%, #ffffff 100%);
 }
-.hero-logo-wrap { position: relative; width: 78%; max-width: 520px; margin: 0 auto; }
+.hero-logo-wrap { position: relative; width: 100%; max-width: 680px; margin: 0 auto; }
 .hero-logo-wrap::after {
   content: '';
   position: absolute;
