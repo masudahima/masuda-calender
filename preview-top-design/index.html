@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="2GM80F5q17TgnJM3KFOeJWxo3SGxKlp2-C6Bc9MTbds" />
   <link rel="canonical" href="https://masuda-event.com/">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3995348213708590" crossorigin="anonymous"></script>
@@ -212,193 +212,32 @@
 .saved-top-count{font-size:13px;font-weight:900;color:#fff;background:#7c3aed;border-radius:999px;padding:2px 10px}
 </style>
 <style>
-/* ===== トップデザイン案: 紙の町内メモ帳（お店ページと統一） ===== */
-:root{--ink:#33302c;--sub:#6f6a63;--faint:#a39c92;--accent:#5f4b9e;--accent-soft:#f1eef8;--paper:#fdfcfa;--line:#e4ded4;--rose:#c2516f}
-body{background:var(--paper);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* ヘッダー: 影なし・細い罫線 */
-.site-header{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:none}
-.site-title{font-weight:700;color:var(--ink)}
-.site-title-sub{color:var(--sub)}
-.site-header .btn-ghost{border-color:var(--line);color:var(--sub)}
-/* ヒーロー: 紫グラデとキラキラとポヨヨンを消し、紙にロゴを置く */
-.hero-band{background:var(--paper);padding:18px 16px 6px;border-bottom:1px solid var(--line)}
-.hero-sparkle{display:none}
-.hero-logo-wrap{width:64%;max-width:400px}
-.hero-logo-wrap::after{display:none}
-.hero-logo{animation:none;transform:rotate(-.6deg)}
-.hero-band::after{content:"地域メモ";position:absolute;right:18px;top:16px;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent);border:1.5px solid var(--accent);outline:1px solid var(--accent);outline-offset:2px;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);opacity:.85}
-.hero-sub{margin-top:8px;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.06em}
-/* カレンダー: 紺太枠＋ミント影＋ピル＋キラキラを、細い罫線のメモ帳に */
-.calendar-section{font-family:'Noto Sans JP',sans-serif}
-.calendar-nav h2{background:none;border:none;border-radius:0;box-shadow:none;padding:4px 6px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:20px;color:var(--ink);box-shadow:inset 0 -7px 0 #e9e2f6}
-.calendar-nav h2::before,.calendar-nav h2::after{display:none}
-.calendar-nav .nav-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:6px;box-shadow:1px 1px 0 var(--line);color:var(--accent);background:#fff}
-.calendar-hint{color:var(--faint);font-size:11.5px}
-.calendar-wrapper{border:1px solid var(--line);border-radius:6px;box-shadow:none;background:#fff}
-.calendar-weekdays{background:var(--accent-soft);border-bottom:1px solid var(--line)}
-.calendar-weekdays span{color:var(--sub);font-weight:700}
-.calendar-cell{border-color:#efe9df}
-.calendar-cell:hover{background:var(--accent-soft)}
-.calendar-cell.empty{background:#faf8f4}
-.calendar-cell.today .day-number{background:var(--accent)}
-.day-count-pill{background:var(--accent-soft);color:var(--accent);border-radius:4px;font-weight:700}
-.day-holiday-pill{background:#f7e8ec;color:var(--rose);border-radius:4px}
-/* 見出し: 英字ラベルを消し、蛍光ペン線 */
-.latest-en,.news-en,.iimono-en,.guide-card-en{display:none}
-.latest-ja,.news-ja{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:20px;color:var(--ink);box-shadow:inset 0 -7px 0 #e9e2f6;padding:0 2px}
-.today-filter-btn{border:1px solid var(--line)!important;border-radius:6px!important;background:#fff!important;color:var(--accent)!important;box-shadow:1px 1px 0 var(--line)!important;font-weight:700}
-.cond-panel{border:1px solid var(--line);border-radius:6px;box-shadow:none}
-.cond-opt.selected{background:var(--accent-soft)}
-/* 横流れカード: 影と丸みを落とし、写真にマステ */
-.latest-card{border:1px solid var(--line);border-radius:6px;box-shadow:none;background:#fff}
-.latest-card:hover{box-shadow:none;transform:none}
-.latest-card-img{position:relative}
-.latest-card-area{border-radius:3px;background:var(--accent-soft)!important;color:var(--accent)!important;transform:rotate(-1deg)}
-.latest-card-title{color:var(--ink);font-weight:700}
-.latest-card-date{color:var(--sub)}
-.latest-lane-note{color:var(--faint)}
-/* ニュース */
-.news-section{border-top:1px solid var(--line)}
-.news-card{border:1px solid var(--line);border-radius:6px;box-shadow:none;background:#fff}
-.news-card:hover{box-shadow:none;transform:none}
-.news-card-title{color:var(--ink)}
-.news-card-date{background:var(--accent-soft);color:var(--accent);border-radius:3px}
-.news-pager-btn{border:1px solid var(--line);color:var(--accent);border-radius:6px}
-.news-pager-btn:active:not(:disabled){background:var(--accent);color:#fff}
-.news-pager-label{color:var(--sub)}
-/* いいもの: ドット柄と波形と波線を消す */
-.iimono-section{background:var(--paper);background-image:none;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
-.iimono-section::before,.iimono-section::after{display:none}
-.iimono-ja{color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:20px;box-shadow:inset 0 -7px 0 #e9e2f6}
-.iimono-ja::before{display:none}
-.iimono-more{background:#fff;color:var(--accent);border:1px solid var(--line);border-radius:6px;box-shadow:1px 1px 0 var(--line)}
-.iimono-card{background:#fff;background-image:none;border:1px solid var(--line);border-radius:6px;box-shadow:none}
-.iimono-thumb{border-bottom:1px solid var(--line)}
-.iimono-place{color:var(--sub)}
-.iimono-place::before{background:var(--accent)!important}
-.iimono-name{color:var(--ink);font-family:'Noto Sans JP',sans-serif;text-decoration:none;font-weight:700}
-.iimono-price{color:var(--ink)}
-.iimono-badge{background:var(--rose);border-radius:4px;box-shadow:none}
-.iimono-note{color:var(--faint)}
-/* ガイド・子育てカード */
-.guide-card,.kosodate-card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:none}
-.guide-card-title,.kosodate-title{color:var(--ink);font-weight:700}
-.guide-card-text,.kosodate-text{color:var(--sub)}
-.guide-card-more,.kosodate-more{color:var(--accent)}
-.kosodate-img{background:#faf8f4;border-radius:4px}
-/* フッター・固定バー */
-.pf-footer{background:var(--paper);border-top:1px solid var(--line);color:var(--ink)}
-.pf-col h2{color:var(--sub);font-weight:700}
-.pf-col h2::before{background:var(--accent)!important;width:6px;height:6px;border-radius:1px;transform:rotate(45deg)}
-.pf-link{color:var(--ink);font-weight:500}
-.pf-link:active,.pf-link:hover,.pf-link-hot{color:var(--accent)}
-.pf-divider{border-top:1px dashed var(--line)}
-.pf-site-name{color:var(--ink);font-weight:700}
-.pf-site-desc,.pf-contact-desc{color:var(--sub)}
-.pf-contact{color:var(--ink)}
-.pf-contact-title{color:var(--ink);font-weight:700}
-.pf-contact-arrow{background:var(--accent);border-radius:6px;box-shadow:none}
-.pf-copy{color:var(--faint)}
-.bottom-tab-bar{background:var(--paper);border-top:1px solid var(--line);box-shadow:none}
-.bottom-tab-item{color:var(--faint)}
-.bottom-tab-item.active{color:var(--accent);border-top-color:var(--accent)}
-.latest-scroll .latest-card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:none;color:var(--ink)}
-.latest-scroll .latest-card.is-front{border-color:var(--line);box-shadow:none}
-.latest-card-seal{background:var(--accent)!important;box-shadow:none!important}
-.sub-tab-btn{border:1px solid var(--line)!important;border-radius:6px!important;background:#fff!important;color:var(--sub)!important;box-shadow:none!important}
-.sub-tab-btn.active{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
-.hero-band::after{white-space:nowrap;letter-spacing:.08em;font-size:10px}
-/* ===== あと一押し: 手で書いたメモの気配 ===== */
-/* ヒーロー: ノートの罫線をうっすら */
-.hero-band{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(228,222,212,.55) 27px 28px)}
-.hero-sub::before,.hero-sub::after{content:"◆";font-size:7px;color:var(--accent);opacity:.45;vertical-align:2px;margin:0 10px}
-/* カレンダー: 紙を重ねた厚みと二重罫の曜日 */
-.calendar-wrapper{border-radius:3px;box-shadow:3px 3px 0 #efe9df}
-.calendar-weekdays{background:#fffdf8;border-bottom:3px double var(--line)}
-.calendar-weekdays span{font-family:'Zen Maru Gothic',sans-serif;font-size:12px;padding:7px 0 6px}
-.calendar-weekdays .sun{color:var(--rose)}
-.calendar-weekdays .sat{color:var(--accent)}
-.calendar-grid{gap:1px;background:#efe9df}
-.calendar-cell{position:relative;background:#fff}
-.calendar-cell.sun,.calendar-cell.sat{background:#fffdf8}
-.calendar-cell.empty{background:repeating-linear-gradient(45deg,#faf8f4 0 6px,#f4f0e8 6px 7px)}
-.day-number{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:var(--ink)}
-.calendar-cell.sun .day-number,.calendar-cell.holiday .day-number{color:var(--rose)}
-.calendar-cell.sat .day-number{color:var(--accent)}
-/* 今日: 塗りつぶしでなく、手で丸を付けた印＋小さな「今日」スタンプ */
-.calendar-cell.today{background:var(--accent-soft)}
-.calendar-cell.today .day-number{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:48% 52% 55% 45%/55% 48% 52% 45%;transform:rotate(-5deg)}
-.calendar-cell.today.sun .day-number,.calendar-cell.today.sat .day-number,.calendar-cell.today.holiday .day-number{color:var(--accent)}
-.calendar-cell.today::after{content:"今日";position:absolute;top:4px;right:2px;font-family:'Zen Maru Gothic',sans-serif;font-size:8px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px dashed #b7a9dd;border-radius:3px;padding:0 2px;transform:rotate(6deg);background:rgba(255,253,248,.9)}
-/* 件数: ピルでなく、点線枠の小さなメモ札を少し傾けて */
-.day-count-pill{background:#fffdf8;border:1px dashed #cfc6e8;color:var(--accent);border-radius:3px;padding:0 5px;transform:rotate(-1.5deg)}
-.calendar-cell:nth-child(even) .day-count-pill{transform:rotate(1.2deg)}
-.day-holiday-pill{background:#fffdf8;border:1px dashed #e3b7c4;color:var(--rose);border-radius:3px}
-/* 見出し: 菱形＋点線の罫でメモ帳の区切りに */
-.latest-heading-row,.news-heading{border-bottom:1px dotted var(--line);padding-bottom:8px}
-.latest-ja::before,.news-ja::before,.iimono-ja::before{content:"◆";font-size:9px;color:var(--accent);opacity:.7;vertical-align:3px;margin-right:8px}
-.calendar-nav h2::before{content:"◆";display:inline-block;font-size:9px;color:var(--accent);opacity:.7;vertical-align:4px;margin-right:7px}
-.calendar-nav h2::after{display:none}
-/* 横流れカード: 写真を余白付きで貼り、マスキングテープで留める（お店ページと統一） */
-.latest-scroll .latest-card{padding-top:12px}
-.latest-card-img{margin:0 12px;border:1px solid var(--line);border-radius:3px;overflow:visible;position:relative;background:#faf8f4}
-.latest-card-img img{border-radius:3px}
-.latest-card-img::before{content:"";position:absolute;z-index:2;top:0;left:50%;width:46px;height:13px;background:rgba(233,221,194,.78);border-left:1px dashed rgba(160,145,110,.45);border-right:1px dashed rgba(160,145,110,.45);transform:translate(-50%,-45%) rotate(-2deg)}
-.latest-scroll .latest-card:nth-child(odd){transform:scale(var(--latest-scale,.96)) rotate(-.4deg)}
-.latest-scroll .latest-card:nth-child(even){transform:scale(var(--latest-scale,.96)) rotate(.4deg)}
-.latest-scroll .latest-card.is-front{transform:scale(var(--latest-scale,1)) rotate(0deg)}
-.latest-scroll .latest-card.is-front .latest-card-title{box-shadow:inset 0 -7px 0 #e9e2f6}
-.latest-card-seal{background:transparent!important}
-.latest-pill{background:var(--accent-soft);color:var(--accent);border-radius:3px}
-.latest-info-value{color:var(--ink)}
-.latest-lane-note{font-size:11.5px}
-/* ニュースの青いもこもこは色を落として紫寄りに */
-.news-heading-badge{width:54px;height:54px;opacity:.92}
-.news-heading-badge::before{filter:saturate(.5) hue-rotate(30deg);animation-duration:24s}
-/* いいもの・ガイドの写真にもマステ */
-.iimono-card,.guide-card{position:relative}
-.iimono-card::before,.guide-card::before{content:"";position:absolute;z-index:2;top:0;left:50%;width:42px;height:12px;background:rgba(233,221,194,.78);border-left:1px dashed rgba(160,145,110,.45);border-right:1px dashed rgba(160,145,110,.45);transform:translate(-50%,-45%) rotate(-2deg)}
-.iimono-card:nth-child(even)::before{transform:translate(-50%,-45%) rotate(2deg)}
-/* セクションの余白リズムを揃える */
-.latest-section,.news-section,.guide-section,.iimono-section{margin-top:30px}
-@media (prefers-reduced-motion:reduce){.hero-logo{transform:none}.latest-scroll .latest-card{transform:none}.calendar-cell.today .day-number{transform:none}.day-count-pill{transform:none}}
-/* ===== 組み合わせ案: 紙メモ帳＋前の可愛さ（ミント影・丸み・パステル） ===== */
-:root{--mint:#a8e6cf;--mint-soft:#e3f7ee;--lav:#e9e2f6;--pink-soft:#fdeef2;--peach:#ffe9d6}
-/* ヒーロー: 薄紫〜ミントの淡いグラデを控えめに＋罫線は残す */
-.hero-band{background:linear-gradient(160deg,#f3efff 0%,#fdfcfa 55%,#eafaf2 100%);border-bottom:none;border-radius:0 0 28px 28px}
-.hero-logo{filter:drop-shadow(0 4px 0 rgba(168,230,207,.55))}
-/* カレンダー: ミントのずらし影を薄く戻し、角に丸み */
-.calendar-wrapper{border:1.5px solid #d9cfee;border-radius:18px;box-shadow:5px 6px 0 var(--mint-soft),0 10px 24px rgba(95,75,158,.08);overflow:hidden}
-.calendar-weekdays{background:linear-gradient(90deg,#f3efff,#eafaf2)}
-.calendar-cell.today{background:var(--pink-soft)}
-.calendar-cell.today .day-number{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:2px 2px 0 var(--mint)}
-.calendar-nav .nav-btn{border-radius:999px;border-color:#d9cfee;box-shadow:2px 3px 0 var(--mint-soft);background:#fff}
-.calendar-nav h2{background:#fff;border:1.5px solid #e3d9f7;border-radius:999px;box-shadow:3px 3px 0 var(--mint-soft);padding:5px 18px}
-/* 件数ピル: 丸みとパステルに戻す（傾きは残す） */
-.day-count-pill{background:var(--mint-soft);border:1px solid #bfe9d6;color:#2e7d5f;border-radius:999px;padding:1px 7px;font-weight:800}
-.day-holiday-pill{background:var(--pink-soft);border:1px solid #f3c9d6;border-radius:999px;padding:1px 7px}
-/* ボタン: ぷっくり丸ピル＋柔らかい影 */
-.today-filter-btn,.sub-tab-btn,.iimono-more,.news-pager-btn{border-radius:999px!important;border-color:#e3d9f7!important;box-shadow:2px 3px 0 var(--mint-soft)!important}
-.sub-tab-btn.active{box-shadow:2px 3px 0 var(--mint)!important}
-.cond-panel{border-radius:18px;border-color:#e3d9f7;box-shadow:4px 5px 0 var(--mint-soft)}
-.cond-opt{border-radius:999px}
-.cond-opt.selected{background:var(--lav)}
-/* カード: 角丸と柔らかい影、マステは残す */
-.latest-scroll .latest-card,.news-card,.iimono-card,.guide-card,.kosodate-card{border-radius:16px;border-color:#e8e0f5;box-shadow:0 6px 16px rgba(95,75,158,.07),3px 4px 0 rgba(227,247,238,.9)}
-.latest-card-img{border-radius:12px}
-.latest-card-img img{border-radius:12px}
-.latest-card-area,.news-card-date,.latest-pill{border-radius:999px}
-.latest-card-area{background:var(--mint-soft)!important;color:#2e7d5f!important}
-.news-card-date{background:var(--lav)}
-.iimono-badge{border-radius:999px;box-shadow:2px 2px 0 var(--mint-soft)}
-/* 見出しマーカーを少し太く可愛く */
-.latest-ja,.news-ja,.iimono-ja{box-shadow:inset 0 -9px 0 var(--lav)}
-/* 固定バー・フッター矢印に丸み */
-.bottom-tab-bar{box-shadow:0 -4px 16px rgba(95,75,158,.06)}
-.pf-contact-arrow{border-radius:999px;box-shadow:2px 3px 0 var(--mint)}
-.saved-main,.saved-del{border-radius:16px}
-.saved-top-count{background:var(--accent);box-shadow:2px 2px 0 var(--mint)}
+/* ===== カレンダーだけデザイン案C（中間）: 他の部分は本番のまま ===== */
+
+/* C: 中間（紙の罫線＋ミント影と丸みを控えめに） */
+.calendar-section .calendar-nav h2{background:#fff;border:1.5px solid #e3d9f7;border-radius:999px;box-shadow:3px 3px 0 #e3f7ee;padding:5px 22px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:20px;color:#33302c}
+.calendar-section .calendar-nav h2::before{content:"◆";display:inline-block;font-size:9px;color:#5f4b9e;opacity:.7;vertical-align:4px;margin-right:7px;background:none;width:auto;height:auto;position:static;transform:none}
+.calendar-section .calendar-nav h2::after{display:none}
+.calendar-section .calendar-nav .nav-btn{width:40px;height:40px;border:1.5px solid #d9cfee;border-radius:999px;box-shadow:2px 3px 0 #e3f7ee;color:#5f4b9e;background:#fff}
+.calendar-section .calendar-hint{color:#a39c92;font-size:11.5px}
+.calendar-section .calendar-wrapper{border:1.5px solid #d9cfee;border-radius:18px;box-shadow:5px 6px 0 #e3f7ee,0 10px 24px rgba(95,75,158,.08);background:#fff;overflow:hidden}
+.calendar-section .calendar-weekdays{background:linear-gradient(90deg,#f3efff,#eafaf2);border-bottom:1px solid #e4ded4}
+.calendar-section .calendar-weekdays span{font-family:'Zen Maru Gothic',sans-serif;font-size:12px;font-weight:700;color:#6f6a63;padding:7px 0 6px}
+.calendar-section .calendar-weekdays .sun{color:#c2516f}.calendar-section .calendar-weekdays .sat{color:#5f4b9e}
+.calendar-section .calendar-grid{gap:1px;background:#efe9df}
+.calendar-section .calendar-cell{position:relative;background:#fff;border-color:#efe9df}
+.calendar-section .calendar-cell.sun,.calendar-section .calendar-cell.sat{background:#fffdf8}
+.calendar-section .calendar-cell.empty{background:repeating-linear-gradient(45deg,#faf8f4 0 6px,#f4f0e8 6px 7px)}
+.calendar-section .day-number{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#33302c}
+.calendar-section .calendar-cell.sun .day-number,.calendar-section .calendar-cell.holiday .day-number{color:#c2516f}
+.calendar-section .calendar-cell.sat .day-number{color:#5f4b9e}
+.calendar-section .calendar-cell.today{background:#fdeef2}
+.calendar-section .calendar-cell.today .day-number{background:#5f4b9e;color:#fff;border:2px solid #5f4b9e;border-radius:48% 52% 55% 45%/55% 48% 52% 45%;transform:rotate(-4deg);box-shadow:2px 2px 0 #a8e6cf}
+.calendar-section .calendar-cell.today::after{content:"今日";position:absolute;top:2px;right:1px;font-family:'Zen Maru Gothic',sans-serif;font-size:8px;font-weight:700;color:#5f4b9e;border:1px dashed #b7a9dd;border-radius:3px;padding:0 2px;transform:rotate(6deg);background:rgba(255,253,248,.9)}
+.calendar-section .day-count-pill{white-space:nowrap;background:#e3f7ee;border:1px solid #bfe9d6;color:#2e7d5f;border-radius:999px;padding:1px 5px;font-size:11px;font-weight:800;transform:rotate(-1.2deg)}
+.calendar-section .calendar-cell:nth-child(even) .day-count-pill{transform:rotate(1deg)}
+.calendar-section .day-holiday-pill{background:#fdeef2;border:1px solid #f3c9d6;color:#c2516f;border-radius:999px;padding:1px 7px}
+@media (prefers-reduced-motion:reduce){.calendar-section .calendar-cell.today .day-number,.calendar-section .day-count-pill{transform:none}}
 </style>
 </head>
 <body>
