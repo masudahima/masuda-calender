@@ -1498,9 +1498,30 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   var emptyEl=document.getElementById('empty-note');
   var counts={};
   var liked={};
+  var likedHashes={};
+  function hashKey(k){var h=2166136261;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
   try{JSON.parse(localStorage.getItem(LS_KEY)||'[]').forEach(function(k){liked[k]=true;});}catch(e){}
-  try{document.cookie.split(';').forEach(function(c){var i=c.indexOf('=');if(i>0&&c.slice(0,i).trim()===LS_KEY){JSON.parse(decodeURIComponent(c.slice(i+1))).forEach(function(k){liked[k]=true;});}});}catch(e){}
-  function saveLiked(){var v=JSON.stringify(Object.keys(liked));try{localStorage.setItem(LS_KEY,v);}catch(e){}try{document.cookie=LS_KEY+'='+encodeURIComponent(v)+';max-age=31536000;path=/;SameSite=Lax';}catch(e){}}
+  try{document.cookie.split(';').forEach(function(c){var i=c.indexOf('=');if(i>0&&c.slice(0,i).trim()===LS_KEY){var v=decodeURIComponent(c.slice(i+1));if(v.charAt(0)==='['){JSON.parse(v).forEach(function(k){liked[k]=true;});}else{v.split('.').forEach(function(h){if(h)likedHashes[h]=true;});}}});}catch(e){}
+  function idbOpen(cb){try{var rq=indexedDB.open('shop-likes-db',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('kv');};rq.onsuccess=function(){cb(rq.result);};rq.onerror=function(){};}catch(e){}}
+  function saveLiked(){
+    var keys=Object.keys(liked);
+    try{localStorage.setItem(LS_KEY,JSON.stringify(keys));}catch(e){}
+    try{document.cookie=LS_KEY+'='+keys.map(hashKey).join('.')+';max-age=31536000;path=/;SameSite=Lax';}catch(e){}
+    idbOpen(function(db){try{db.transaction('kv','readwrite').objectStore('kv').put(keys,LS_KEY);}catch(e){}});
+  }
+  function loadIdb(){
+    idbOpen(function(db){
+      try{
+        var rq=db.transaction('kv','readonly').objectStore('kv').get(LS_KEY);
+        rq.onsuccess=function(){
+          var keys=rq.result||[];var changed=false;
+          keys.forEach(function(k){if(!liked[k]){liked[k]=true;changed=true;}});
+          if(changed){cards.forEach(function(card){if(liked[card.dataset.shopKey])markLiked(card);});saveLiked();}
+        };
+      }catch(e){}
+    });
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+  }
   function keyOf(card){
     var name=card.querySelector('.shop-name').textContent.trim();
     return PREFIX+name;
@@ -1530,7 +1551,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     row.appendChild(btn);
     card.querySelector('.shop-body').appendChild(row);
     card._likeBtn=btn;
-    if(liked[key])markLiked(card);
+    if(liked[key]||likedHashes[hashKey(key)]){liked[key]=true;markLiked(card);}
     btn.addEventListener('click',function(){onLike(card);});
   });
   function markLiked(card){
@@ -1602,6 +1623,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   });
   sortCards();
   loadCounts();
+  loadIdb();
 })();
 </script>
 </body>
