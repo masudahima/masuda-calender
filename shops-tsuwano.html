@@ -845,7 +845,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
       method:'POST',headers:apiHeaders(),body:JSON.stringify({p_shop_key:key})
     }).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(v){
-        if(typeof v==='number'){counts[key]=v;renderCount(card);if(currentSort==='popular')sortCards();}
+        if(typeof v==='number'){counts[key]=v;renderCount(card);}
       })
       .catch(function(){/* 保存できなくても押した状態は端末に残す */})
       .then(function(){card._sending=false;card._likeBtn.disabled=false;});
