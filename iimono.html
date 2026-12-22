@@ -51,6 +51,8 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
 .thumb-none::after{content:"石見";font-family:'Shippori Mincho B1',serif;font-size:16px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--primary);background:#fff;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #c4b5fd}
 .card-body{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-areas:'place place' 'name name' 'note note' 'price buy';column-gap:12px;padding:12px 14px 14px}
 .card-body .buy{grid-area:buy;margin-top:auto;align-self:end}
+.buy-group{grid-area:buy;display:flex;flex-direction:column;gap:8px;margin-top:auto;align-self:end}
+.buy-group .buy{margin-top:0}
 .card-top{display:contents}
 .place{grid-area:place;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--fg-2);line-height:1.5;margin-bottom:3px}
 .place::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:6px;vertical-align:0}
@@ -215,7 +217,10 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-sp
     <div class="card-top"><span class="place">浜田市金城町（ケイ・エフ・ジー）</span><span class="price">3,880円</span></div>
     <h3 class="name">金城の華 純天然のアルカリイオン水 2L×16本</h3>
     <p class="note">金城町の地下水を非加熱でボトリング、弱アルカリ性pH8.2・硝酸態窒素ゼロの天然水</p>
-    <a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5997466&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsonique%2Fn-kanaginohana-2l-2%2F" target="_blank" rel="nofollow sponsored noopener">楽天市場で見る</a>
+    <div class="buy-group">
+    <a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5997466&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsonique%2Fn-kanaginohana-2l-2%2F" target="_blank" rel="nofollow sponsored noopener">2L×16本を楽天市場で見る</a>
+    <a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5997466&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbousaisos%2Fwater-001%2F%3FvariantId%3Dkanagi-500-1" target="_blank" rel="nofollow sponsored noopener">500ml×24本（3,200円）を楽天市場で見る</a>
+    </div>
   </div>
 </article>
 <article class="card" data-region="hamada">
