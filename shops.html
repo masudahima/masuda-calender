@@ -2070,10 +2070,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
         var d=(counts[b.dataset.shopKey]||0)-(counts[a.dataset.shopKey]||0);
         return d!==0?d:(a.dataset.randomOrder-b.dataset.randomOrder);
       });
-      var rest=ranked.slice(20).sort(function(a,b){
+      var rest=ranked.slice(30).sort(function(a,b){
         return a.dataset.randomOrder-b.dataset.randomOrder;
       });
-      sorted=ranked.slice(0,20).concat(rest);
+      sorted=ranked.slice(0,30).concat(rest);
     }
     sorted.forEach(function(c){grid.insertBefore(c,emptyEl);});
   }
