@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>益田のバー・スナック｜益田市イベントカレンダー</title>
+<meta name="description" content="益田市内のバー・スナック・ラウンジ45件をまとめました。住所・電話・営業時間（確認できたもの）を掲載しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="益田のバー・スナック">
+<meta property="og:description" content="益田市内のバー・スナック・ラウンジ45件まとめ。">
+<meta property="og:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/masuda-shops-og-20261219.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/masuda-shops-og-20261219.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33302c;--sub:#6f6a63;--faint:#a39c92;--accent:#5f4b9e;--accent-soft:#f1eef8;--paper:#fdfcfa;--line:#e4ded4;--rose:#c2516f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.7;padding-bottom:104px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
+.shops-header{background:rgba(253,252,250,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.shops-header-inner{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.shops-back{font-size:18px;font-weight:500;color:var(--sub);text-decoration:none;line-height:1;padding:8px 6px}
+.shops-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:16.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.shops-header-spacer{width:32px}
+.breadcrumb{font-size:12px;color:var(--faint);margin:14px 0 4px}
+.breadcrumb a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line)}
+.hero{padding:10px 0 16px;border-bottom:1px solid var(--line)}
+.hero-icon{display:block;margin:0 0 4px -2px}
+.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:25px;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+.hero p{margin-top:2px;color:var(--sub);line-height:1.5;font-size:13px}
+.hero-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.hero-wave{display:none}
+.hero-links a{font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #cfc6e8;padding-bottom:1px}
+.filter-box{margin:4px 0 6px}
+.filter-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin:18px 0 8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.filter-fold{margin:0}
+.filter-fold>summary{cursor:pointer;list-style:none}
+.filter-fold>summary::-webkit-details-marker{display:none}
+.filter-fold>summary .fold-mark{flex:none;font-size:11px;color:var(--sub);transition:transform .15s}
+.filter-fold[open]>summary .fold-mark{transform:rotate(180deg)}
+
+.chip{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+.chip span{font-size:11px;color:var(--faint);margin-left:5px}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active span{color:#d9d2f0}
+.result-line{font-size:13px;color:var(--sub);margin:20px 0 2px}
+.result-line b{color:var(--ink);font-size:16px;font-weight:700}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:10px}
+.shop-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.shop-card[hidden]{display:none}
+.shop-photo{display:block;position:relative;aspect-ratio:4/3;background:#f3f0ea}
+.shop-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.shop-photo-none{display:flex;align-items:center;justify-content:center;background:#f7f4ee}
+.shop-area{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--sub);font-size:11px;font-weight:500;border-radius:3px;padding:2px 7px}
+.shop-body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.shop-genre{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--faint)}
+.shop-name{font-family:'Zen Maru Gothic',sans-serif;font-size:15.5px;font-weight:700;line-height:1.45;margin:1px 0 4px}
+.shop-desc{font-size:12.5px;line-height:1.7;color:var(--sub);flex:1}
+.shop-tags{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:9px}
+.tag{font-size:11px;font-weight:500;color:var(--accent)}
+.tag::before{content:"#";color:#b7abd8;margin-right:1px}
+.shop-src{font-size:10px;color:var(--faint);margin-top:8px;line-height:1.5}
+.shop-link{margin-top:6px;font-size:12px;line-height:1.5;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #cfc6e8;align-self:flex-start;padding-bottom:1px}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--sub);padding:36px 10px}
+.footer-note{font-size:11.5px;color:var(--faint);margin-top:26px;line-height:1.8}
+.footer-back{display:inline-block;margin-top:18px;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid #cfc6e8;padding-bottom:1px}
+.fixed-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 4px 16px rgba(51,48,44,.10);max-width:calc(100vw - 24px)}
+.fixed-bar button,.fixed-bar a{font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:13.5px;color:var(--sub);background:none;border:none;border-radius:7px;padding:9px 15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fixed-bar .fb-filter{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fixed-bar .fb-filter.on{background:var(--accent);color:#fff}
+.filter-sheet{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + env(safe-area-inset-bottom));z-index:61;width:min(430px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 8px;box-shadow:0 10px 30px rgba(51,48,44,.14);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.filter-sheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sheet-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:var(--ink)}
+.sheet-close{background:none;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;font-size:15px;color:var(--sub);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){.shop-grid{gap:12px 9px}.shop-desc{font-size:12px}.fixed-bar button,.fixed-bar a{padding:9px 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.filter-sheet{transition:none}}
+.like-row{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #efe9df}
+.like-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:12.5px;color:var(--rose);background:#fff;border:1px solid #e8c9d2;border-radius:6px;padding:5px 11px;cursor:pointer;line-height:1}
+.like-btn svg{width:15px;height:15px;flex:none}
+.like-btn .heart-path{fill:none;stroke:var(--rose);stroke-width:2}
+.like-btn.liked{background:var(--rose);border-color:var(--rose);color:#fff;cursor:default}
+.like-btn.liked .heart-path{fill:#fff;stroke:#fff}
+.like-btn:disabled{opacity:.65}
+.sort-note{font-size:11px;color:var(--faint);margin:6px 0 4px;line-height:1.6}
+.shop-hours{font-size:11.5px;color:var(--sub);margin-top:7px;line-height:1.6}
+.shop-hours .unknown{color:var(--faint)}
+.day-note{font-size:11px;color:var(--faint);margin:6px 0 4px;line-height:1.6}
+
+/* あとひとおし: 町内メモ帳の人の気配 */
+.hero{position:relative}
+.hero-icon{transform:rotate(-2deg)}
+.hero h1{display:inline-block;position:relative}
+.hero h1::after{content:"お店\Aメモ";white-space:pre;position:absolute;left:calc(100% + 18px);top:-8px;width:50px;height:50px;display:grid;place-items:center;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.06em;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #cfc6e8;transform:rotate(8deg);opacity:.78}
+.hero-links a{border-bottom-style:dashed}
+.filter-label{display:flex;align-items:center;gap:9px}
+.filter-label::before{content:"";width:7px;height:7px;flex:none;background:var(--accent);transform:rotate(45deg);opacity:.75}
+.filter-label::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.chip{border-radius:4px;box-shadow:1px 1px 0 #efe9df}
+.chip.active{transform:rotate(-.6deg);box-shadow:1px 2px 0 #d9d2f0}
+.result-line{border-top:1px dashed var(--line);padding-top:14px}
+.shop-card{border-radius:3px;background:#fffefa}
+.shop-photo{margin:7px 7px 0;border-radius:2px}
+.shop-card:nth-child(odd) .shop-photo{transform:rotate(-.35deg)}
+.shop-card:nth-child(even) .shop-photo{transform:rotate(.35deg)}
+.shop-photo::before{content:"";position:absolute;z-index:2;top:0;left:50%;width:46px;height:13px;background:rgba(233,221,194,.78);border-left:1px dashed rgba(160,145,110,.45);border-right:1px dashed rgba(160,145,110,.45);transform:translate(-50%,-45%) rotate(-2deg)}
+.shop-area{border:1px solid var(--line);transform:rotate(-2deg)}
+.shop-name{width:fit-content;max-width:100%;padding:0 2px;box-shadow:inset 0 -7px 0 var(--accent-soft)}
+.like-btn{border-style:dashed;background:#fffdf8;transform:rotate(-1deg)}
+.like-btn.liked{transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--rose)}
+.fixed-bar{border-radius:6px;box-shadow:0 3px 10px rgba(51,48,44,.08)}
+.footer-note{border-top:1px dashed var(--line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.hero-icon,.chip.active,.shop-card .shop-photo,.like-btn,.like-btn.liked{transform:none}}
+
+.section-title{font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:700;margin:30px 0 4px;display:flex;align-items:baseline;gap:9px}
+.section-title span{font-size:12px;color:var(--faint);font-weight:500}
+.section-title::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.bars-note{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="shops-header"><div class="shops-header-inner">
+<a class="shops-back" href="shops.html" aria-label="お店一覧に戻る">←</a>
+<p class="shops-header-title">益田のバー・スナック</p><span class="shops-header-spacer"></span>
+</div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="index.html">ホーム</a> ／ <a href="shops.html">益田のお店</a> ／ バー・スナック</p>
+<section class="hero">
+<h1>益田のバー・スナック</h1>
+<p>夜のお店 45件（バー12件・スナック31件・ラウンジ等2件）</p>
+<p class="bars-note">住所・電話は島根県の食品営業許可施設一覧（2026年6月1日時点）などをもとにしています。営業時間・定休日は確認できたお店だけ載せ、確認できていないものは「未確認」としています。行く前に電話や公式Instagramで確認してください。</p>
+<div class="hero-links"><a href="shops.html">益田のお店一覧へ</a><a href="guide.html">観光ガイド</a><a href="onsen.html">温泉まとめ</a></div>
+</section>
+<h2 class="section-title">バー<span>12件</span></h2>
+<div class="shop-grid">
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">Bar Laugh Tale</h3>
+<p class="shop-desc">住所：益田市駅前町21-4 花街ビル210</p>
+<p class="shop-hours">営業時間：21:00〜翌5:00（地図情報、公式未確認）<br>定休日：未確認<br>電話：080-6244-5667（地図情報）</p>
+<a class="shop-link" href="tel:080-6244-5667">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">Shot Bar TRUST</h3>
+<p class="shop-desc">住所：益田市駅前町20-17 シャトービル105</p>
+<p class="shop-hours">営業時間：21:00〜翌2:00<br>定休日：火・日<br>電話：0856-32-3477</p>
+<a class="shop-link" href="tel:0856-32-3477">電話する →</a><a class="shop-link shop-ig" href="https://www.instagram.com/shot_bar_trust/" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">BAR ALBA</h3>
+<p class="shop-desc">住所：益田市駅前町22-21 MIビル1F</p>
+<p class="shop-hours">営業時間：21:00〜翌3:00（情報により異なる場合あり）<br>定休日：日<br>電話：未確認</p>
+<a class="shop-link shop-ig" href="https://www.instagram.com/baralba_official/" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">Cocktail Bar 瀧</h3>
+<p class="shop-desc">住所：益田市駅前町21-3 ペガサス東海102号</p>
+<p class="shop-hours">営業時間：20:00〜翌1:00、日曜20:00〜24:00（地図情報）<br>定休日：未確認<br>電話：0856-32-1632（地図情報）</p>
+<a class="shop-link" href="tel:0856-32-1632">電話する →</a><a class="shop-link shop-ig" href="https://www.instagram.com/cocktail_bar_taki" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">BAR MELLOW（シーシャバー）</h3>
+<p class="shop-desc">住所：益田市駅前町21-4 花街ビル2F 208</p>
+<p class="shop-hours">営業時間：21:00〜翌3:00（公式投稿）<br>定休日：未確認<br>電話：未確認</p>
+<a class="shop-link shop-ig" href="https://www.instagram.com/barmellow0515/" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">BAR AURUM</h3>
+<p class="shop-desc">住所：益田市駅前町21-8 ペガサス東海ビル105号</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：未確認</p>
+</div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">MAX益田駅前店（ダーツバー）</h3>
+<p class="shop-desc">住所：益田市駅前町21-4 花街ビル104</p>
+<p class="shop-hours">営業時間：20:00〜翌3:00<br>定休日：未確認<br>電話：0856-23-2555</p>
+<a class="shop-link" href="tel:0856-23-2555">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">赤城町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">バー キヅキ</h3>
+<p class="shop-desc">住所：益田市赤城町3-12</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0349</p>
+<a class="shop-link" href="tel:0856-22-0349">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">STAND BAR miiii&#x27;s</h3>
+<p class="shop-desc">住所：益田市駅前町20-14</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：未確認</p>
+</div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">JAZZ&amp;SOUND BAR MARUFUKU</h3>
+<p class="shop-desc">住所：益田市駅前町30-27</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：未確認</p>
+</div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">赤城町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">L.A.</h3>
+<p class="shop-desc">住所：益田市赤城町3-10</p>
+<p class="shop-hours">営業時間：未確認（公式Instagramに営業カレンダーあり）<br>定休日：日曜（2026年12月カレンダー）<br>電話：0856-24-1120</p>
+<a class="shop-link" href="tel:0856-24-1120">電話する →</a><a class="shop-link shop-ig" href="https://www.instagram.com/l.a.0323/" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">バー</p><h3 class="shop-name">ソワール</h3>
+<p class="shop-desc">住所：益田市駅前町20-17 シャトービル107号</p>
+<p class="shop-hours">営業時間：20:00〜24:00、月〜土（地図情報）<br>定休日：日（地図情報）<br>電話：0856-22-2434</p>
+<a class="shop-link" href="tel:0856-22-2434">電話する →</a><a class="shop-link shop-ig" href="https://instagram.com/soir.snack_cafe" target="_blank" rel="noopener">Instagramを見る →</a></div></article>
+</div>
+<h2 class="section-title">スナック<span>31件</span></h2>
+<div class="shop-grid">
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック YELL（エール）</h3>
+<p class="shop-desc">住所：益田市駅前町19-10</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0017</p>
+<a class="shop-link" href="tel:0856-22-0017">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">和風スナック 与作</h3>
+<p class="shop-desc">住所：益田市駅前町19-5</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-1156</p>
+<p class="shop-src">営業許可の更新状況は未確認です</p><a class="shop-link" href="tel:0856-23-1156">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック なお</h3>
+<p class="shop-desc">住所：益田市駅前町20-17 シャトービル102</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-1626</p>
+<a class="shop-link" href="tel:0856-23-1626">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 愛娘</h3>
+<p class="shop-desc">住所：益田市駅前町20-17 シャトービル101号</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-25-7806</p>
+<a class="shop-link" href="tel:0856-25-7806">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック ムーン</h3>
+<p class="shop-desc">住所：益田市駅前町20-17 シャトービル106号</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-3466</p>
+<a class="shop-link" href="tel:0856-22-3466">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック結</h3>
+<p class="shop-desc">住所：益田市駅前町21-14</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-25-7898</p>
+<a class="shop-link" href="tel:0856-25-7898">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック ドレミ</h3>
+<p class="shop-desc">住所：益田市駅前町21-14</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-3028</p>
+<a class="shop-link" href="tel:0856-22-3028">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 妙</h3>
+<p class="shop-desc">住所：益田市駅前町21-15</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0822</p>
+<a class="shop-link" href="tel:0856-22-0822">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 城</h3>
+<p class="shop-desc">住所：益田市駅前町21-4</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-1385</p>
+<a class="shop-link" href="tel:0856-22-1385">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック COLOR</h3>
+<p class="shop-desc">住所：益田市駅前町21-4 花街ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-3334</p>
+<a class="shop-link" href="tel:0856-23-3334">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック いちご</h3>
+<p class="shop-desc">住所：益田市駅前町21-8</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-32-3232</p>
+<a class="shop-link" href="tel:0856-32-3232">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 岐阜</h3>
+<p class="shop-desc">住所：益田市駅前町21-8</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-6839</p>
+<a class="shop-link" href="tel:0856-22-6839">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック セピア</h3>
+<p class="shop-desc">住所：益田市駅前町21-8 ペガサス東海ビル106号</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-2530</p>
+<a class="shop-link" href="tel:0856-22-2530">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック シーバス</h3>
+<p class="shop-desc">住所：益田市駅前町21-8 ペガサス東海ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-0245</p>
+<a class="shop-link" href="tel:0856-23-0245">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック つむぎ</h3>
+<p class="shop-desc">住所：益田市駅前町22-1 キャッスルビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-2747</p>
+<a class="shop-link" href="tel:0856-23-2747">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック オパール</h3>
+<p class="shop-desc">住所：益田市駅前町22-16 YKビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0411</p>
+<a class="shop-link" href="tel:0856-22-0411">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック団</h3>
+<p class="shop-desc">住所：益田市駅前町22-18 102号室</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-7664</p>
+<a class="shop-link" href="tel:0856-22-7664">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック メイツ</h3>
+<p class="shop-desc">住所：益田市駅前町23-9</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-24-0398</p>
+<a class="shop-link" href="tel:0856-24-0398">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック おしどり</h3>
+<p class="shop-desc">住所：益田市駅前町24-3 マスダ21ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-6181</p>
+<a class="shop-link" href="tel:0856-23-6181">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 向日葵</h3>
+<p class="shop-desc">住所：益田市駅前町24-6 ソシアルビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-0397</p>
+<a class="shop-link" href="tel:0856-23-0397">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック 桃源郷</h3>
+<p class="shop-desc">住所：益田市駅前町24-6 ソシアルビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-7499</p>
+<a class="shop-link" href="tel:0856-23-7499">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック うさぎ</h3>
+<p class="shop-desc">住所：益田市駅前町24-9</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-7376</p>
+<a class="shop-link" href="tel:0856-23-7376">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック でべそ</h3>
+<p class="shop-desc">住所：益田市駅前町25-25</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：未確認</p>
+</div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック桃花</h3>
+<p class="shop-desc">住所：益田市駅前町26-10 振興ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-3358</p>
+<a class="shop-link" href="tel:0856-23-3358">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック桐</h3>
+<p class="shop-desc">住所：益田市駅前町26-10 振興ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-1025</p>
+<a class="shop-link" href="tel:0856-23-1025">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック エ・デン</h3>
+<p class="shop-desc">住所：益田市駅前町26-10 振興ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-3537</p>
+<a class="shop-link" href="tel:0856-22-3537">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック喫茶 さざん花</h3>
+<p class="shop-desc">住所：益田市駅前町28-9</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-4882</p>
+<p class="shop-src">営業許可の更新状況は未確認です</p><a class="shop-link" href="tel:0856-22-4882">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">赤城町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック みつばち</h3>
+<p class="shop-desc">住所：益田市赤城町4-24</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0148</p>
+<a class="shop-link" href="tel:0856-22-0148">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">本町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック クィーン</h3>
+<p class="shop-desc">住所：益田市本町5-29</p>
+<p class="shop-hours">営業時間：19:00〜ラスト（公式Instagramの紹介文）<br>定休日：月曜（公式Instagramの紹介文）<br>電話：0856-23-3556</p>
+<a class="shop-link" href="tel:0856-23-3556">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">スナック ゆう</h3>
+<p class="shop-desc">住所：益田市駅前町26-10 振興ビル1F</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-3616</p>
+<p class="shop-src">営業許可の更新状況は未確認です</p><a class="shop-link" href="tel:0856-23-3616">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">スナック</p><h3 class="shop-name">アンアン</h3>
+<p class="shop-desc">住所：益田市駅前町24-3</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-23-3446</p>
+<p class="shop-src">スナックと紹介あり（要再確認）</p><a class="shop-link" href="tel:0856-23-3446">電話する →</a></div></article>
+</div>
+<h2 class="section-title">ラウンジ・キャバレー<span>2件</span></h2>
+<div class="shop-grid">
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">ラウンジ等</p><h3 class="shop-name">ラウンジ 館</h3>
+<p class="shop-desc">住所：益田市駅前町23-15</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-5445</p>
+<p class="shop-src">営業許可の更新状況は未確認です</p><a class="shop-link" href="tel:0856-22-5445">電話する →</a></div></article>
+<article class="shop-card">
+<div class="shop-photo shop-photo-none"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M14 12 H58 L36 38 Z" stroke="#5f4b9e" stroke-width="3" stroke-linejoin="round"/><path d="M36 38 V58 M24 62 H48" stroke="#5f4b9e" stroke-width="3" stroke-linecap="round"/><path d="M44 6 L54 20" stroke="#b4783c" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="14" r="5" stroke="#e8b45a" stroke-width="3"/></svg><span class="shop-area">駅前町</span></div>
+<div class="shop-body"><p class="shop-genre">ラウンジ等</p><h3 class="shop-name">キャバレー 赤玉</h3>
+<p class="shop-desc">住所：益田市駅前町23-6</p>
+<p class="shop-hours">営業時間：未確認<br>定休日：未確認<br>電話：0856-22-0335</p>
+<p class="shop-src">営業許可の更新状況は未確認です</p><a class="shop-link" href="tel:0856-22-0335">電話する →</a></div></article>
+</div>
+<p class="footer-note">掲載内容は2026年12月22日時点の確認によるものです。営業時間・定休日・営業状況は変わることがあります。間違いや閉店情報があれば教えてください。</p>
+<a class="footer-back" href="shops.html">← 益田のお店一覧へ戻る</a>
+</main>
+</body>
+</html>
