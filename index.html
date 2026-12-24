@@ -335,6 +335,11 @@
               <img class="hero-banner" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-gourmet-banner-20261221-w900.webp" width="900" height="506" loading="lazy" decoding="async" alt="石見地方グルメガイド　子連れOK・ランチ・テイクアウトなど条件で探せる">
             </a>
           </div>
+          <div class="hero-slide hero-slide-banner">
+            <a class="hero-banner-link" href="matome.html" aria-label="ぜんぶまとめて特集・ガイド">
+              <img class="hero-banner" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-matome-banner-20261224.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="ぜんぶまとめて特集・ガイド　温泉・観光・子育て・雨の日まで">
+            </a>
+          </div>
         </div>
       </div>
       <div class="hero-dots" role="tablist" aria-label="ヒーロー切り替え">
@@ -1328,7 +1333,7 @@ openList('month', null, cond);
     track.style.transform='translateX(-'+(index*100)+'%)';
     dots.forEach(function(d,j){d.setAttribute('aria-current',j===index?'true':'false');});
   }
-  function start(){ if(reduced||timer)return; timer=setInterval(function(){go(index+1);},4500); }
+  function start(){ if(reduced||timer)return; timer=setInterval(function(){go(index+1);},3500); }
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
   function restart(){ stop(); start(); }
   dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);restart();});});
