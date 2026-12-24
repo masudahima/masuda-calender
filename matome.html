@@ -45,4 +45,6 @@ h2{font-size:18px;margin:26px 0 10px;color:#0f766e}
 <a class="card" href="articles.html"><b>読み物一覧</b><span>ほかの記事も見る</span></a>
 </div>
 <p class="back"><a href="#" onclick="history.back();return false">← 前のページに戻る</a>　<a href="index.html">トップへ</a></p>
-</main></body></html>
+</main><button id="toTop" aria-label="上に戻る" style="display:none;position:fixed;right:16px;bottom:88px;z-index:99;width:52px;height:52px;border-radius:50%;border:none;background:#7c3aed;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer">↑</button>
+<script>var t=document.getElementById('toTop');addEventListener('scroll',function(){t.style.display=scrollY>600?'block':'none'});t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};</script>
+</body></html>
