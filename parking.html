@@ -199,7 +199,6 @@ html,body{overflow-x:clip}.cards{display:grid;grid-template-columns:minmax(0,1fr
 <h2>よくある質問</h2>
 <p><b>益田駅前で安く停めるなら？</b><br>1時間以内なら市営駐車場（益田駅前ビル・錦町）が無料。長く停めるならタイムズ益田駅前の24時間最大400円、赤城有料駐車場・石見駐車場の1日200円（地元の方の情報）が安いです。</p>
 <p><b>グラントワのイベント日はどこに停める？</b><br>まずはグラントワ駐車場（無料・約240台）。満車の場合は益田駅前の市営駐車場が候補です。市民学習センターや市役所などが臨時駐車場として案内される日もありますが、使えるかどうかはイベントごとに異なるため、当日の公式案内を確認してください。</p>
-<p><b>空港に車を置いて旅行できる？</b><br>萩・石見空港の駐車場は無料・298台・24時間利用できます。夜間入出庫できない場合があるため、公式で確認してください。</p>
 <h2>関連ページ</h2>
 <p class="links">
 <a href="index.html">益田市のイベントカレンダー</a>／
@@ -208,6 +207,12 @@ html,body{overflow-x:clip}.cards{display:grid;grid-template-columns:minmax(0,1fr
 <a href="onsen.html">温泉まとめ</a>
 </p>
 <p class="note">このページは島根県益田市に住む個人が、益田市・島根県・各施設の公式情報をもとにまとめています。情報は変更される場合があります。</p>
+<nav style="display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 8px">
+<a href="#" onclick="history.back();return false" style="flex:1;text-align:center;padding:14px;border:1px solid var(--color-border);border-radius:999px;color:var(--color-text);text-decoration:none;font-weight:700;background:var(--color-surface)">← 前のページに戻る</a>
+<a href="index.html" style="flex:1;text-align:center;padding:14px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;background:var(--color-primary)">トップへ</a>
+</nav>
+<button id="toTop" aria-label="上に戻る" style="display:none;position:fixed;right:16px;bottom:88px;width:52px;height:52px;border:none;border-radius:50%;background:#7b5ea7;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:999;cursor:pointer">↑</button>
+<script>var b=document.getElementById('toTop');addEventListener('scroll',function(){b.style.display=scrollY>600?'block':'none'});b.onclick=function(){scrollTo({top:0,behavior:'smooth'})};</script>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
