@@ -58,7 +58,10 @@
       <a class="btn btn-main" href="https://www.instagram.com/masuda_hima/" target="_blank" rel="noopener noreferrer">Instagram @masuda_hima</a>
       <a class="btn btn-back" href="../">トップへ戻る</a>
     </article>
-    <div class="foot">益田市（津和野町・浜田市・萩市）イベントカレンダー<br>個人運営の地域情報サイトです</div>
+    <div style="display:flex;gap:10px;margin:24px 0 8px"><a href="#" onclick="history.back();return false" style="flex:1;text-align:center;padding:12px;border-radius:999px;background:#fff;border:1px solid #ddd;color:#333;text-decoration:none;font-weight:700">← 前のページに戻る</a><a href="../" style="flex:1;text-align:center;padding:12px;border-radius:999px;background:#7b5ea7;color:#fff;text-decoration:none;font-weight:700">トップへ</a></div>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:88px;width:48px;height:48px;border-radius:50%;border:none;background:#7b5ea7;color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:50">↑</button>
+<script>addEventListener('scroll',()=>{document.getElementById('toTop').style.display=scrollY>600?'block':'none'})</script>
+<div class="foot">益田市（津和野町・浜田市・萩市）イベントカレンダー<br>個人運営の地域情報サイトです</div>
   </div>
 </body>
 </html>

@@ -19,6 +19,8 @@
   .chip { display: inline-block; color: #fff; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
   h1 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 22px; color: #232a5e; margin: 12px 0 14px; line-height: 1.5; }
   .lead { font-size: 15px; line-height: 1.95; font-weight: 500; margin-bottom: 8px; }
+  .article-img { margin: 6px 0 18px; border-radius: 16px; background: #f3ead8; padding: 10px; }
+  .article-img img { display: block; width: 100%; height: auto; border-radius: 10px; }
   h2 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 17px; color: #232a5e; margin: 24px 0 10px; padding-left: 10px; border-left: 5px solid #52b788; line-height: 1.5; }
   .body p { font-size: 15px; line-height: 1.95; margin-bottom: 10px; }
   .info { background: #f0faf4; border-radius: 14px; padding: 14px 16px; margin: 20px 0 14px; }
@@ -26,6 +28,7 @@
   .info b { color: #1b4332; }
   .note { font-size: 12.5px; color: #8a8f7a; line-height: 1.8; margin-bottom: 16px; }
   .btn { display: block; text-align: center; text-decoration: none; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 999px; margin-bottom: 10px; }
+  .nw { white-space: nowrap; }
   .btn-main { background: #2d6a4f; color: #fff; }
   .btn-back { background: #232a5e; color: #fff; }
   .foot { text-align: center; font-size: 12px; color: #8a8f7a; margin-top: 18px; line-height: 1.8; }
@@ -33,7 +36,7 @@
 </head>
 <body>
   <div class="band">
-    <div class="site">益田市（津和野町・浜田市・萩市）イベントカレンダー</div>
+    <div class="site">益田市<span class="nw">（津和野町・浜田市・萩市）</span>イベントカレンダー</div>
     <div class="sub">島根県西部、萩石見の地域情報</div>
   </div>
   <div class="wrap">
@@ -61,7 +64,10 @@
       <a class="btn btn-main" href="https://www.instagram.com/p/CsYwsoHvkfp/" target="_blank" rel="noopener noreferrer">Instagramの投稿を見る</a>
       <a class="btn btn-back" href="../">トップへ戻る</a>
     </article>
-    <div class="foot">益田市（津和野町・浜田市・萩市）イベントカレンダー<br>個人運営の地域情報サイトです</div>
+    <div style="display:flex;gap:10px;margin:24px 0 8px"><a href="#" onclick="history.back();return false" style="flex:1;text-align:center;padding:12px;border-radius:999px;background:#fff;border:1px solid #ddd;color:#333;text-decoration:none;font-weight:700">← 前のページに戻る</a><a href="../" style="flex:1;text-align:center;padding:12px;border-radius:999px;background:#7b5ea7;color:#fff;text-decoration:none;font-weight:700">トップへ</a></div>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:88px;width:48px;height:48px;border-radius:50%;border:none;background:#7b5ea7;color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:50">↑</button>
+<script>addEventListener('scroll',()=>{document.getElementById('toTop').style.display=scrollY>600?'block':'none'})</script>
+<div class="foot">益田市（津和野町・浜田市・萩市）イベントカレンダー<br>個人運営の地域情報サイトです</div>
   </div>
 </body>
 </html>
