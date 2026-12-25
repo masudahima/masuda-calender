@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 .wrap{max-width:860px;margin:0 auto;padding:32px 16px 80px}
 .wrap h1{font-size:23px;font-weight:700;line-height:1.5;color:var(--color-text)}
@@ -45,6 +46,9 @@
 .links a{color:var(--color-primary)}
 .wrap a:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:6px}
 .mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--color-border);margin-bottom:8px}
+#parking-map{height:420px;width:100%;z-index:0}
+.leaflet-popup-content{font-family:inherit;font-size:14px;line-height:1.6}
+.leaflet-popup-content b{font-size:15px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -62,9 +66,9 @@
 <nav class="jump">
 <a href="#station">益田駅前</a><a href="#grantowa">グラントワ・中心部</a><a href="#sea">海側・公園</a><a href="#airport">空港・温泉・道の駅</a><a href="#map">マップ</a>
 </nav>
-<h2 id="map">益田駅・グラントワ周辺マップ</h2>
-<div class="mapbox"><iframe title="益田駅・グラントワ周辺マップ" src="https://maps.google.com/maps?q=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%E7%AB%99%E5%89%8D%E7%94%BA&z=15&output=embed" width="100%" height="340" style="border:0" loading="lazy"></iframe></div>
-<p class="note">各駐車場の正確な場所は、各カードの「Googleマップで開く」から確認できます。</p>
+<h2 id="map">駐車場マップ</h2>
+<div class="mapbox"><div id="parking-map" role="application" aria-label="益田市の駐車場マップ"></div></div>
+<p class="note">ピンをタップすると駐車場名と料金が出ます。益田駅前広場駐車場は座標が確認できなかったためピンがありません。場所は下のカードの「Googleマップで開く」から確認できます。</p>
 <h2 id="station">益田駅前エリア</h2>
 <div class="cards">
 <article class="card">
@@ -243,5 +247,19 @@
 </p>
 <p class="note">このページは島根県益田市に住む個人が、益田市・島根県・各施設の公式情報をもとにまとめています。情報は変更される場合があります。</p>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+var spots=[{"name": "益田駅前ビル駐車場", "lat": 34.677189, "lon": 131.839355, "price": "1時間100円（1時間以内無料・1日最大1,500円）", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E9%A7%85%E5%89%8D%E3%83%93%E3%83%AB%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "益田駅前錦町駐車場", "lat": 34.67704, "lon": 131.840191, "price": "1時間100円（1時間以内無料・1日最大1,500円）", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E9%A7%85%E5%89%8D%E9%8C%A6%E7%94%BA%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "タイムズ益田駅前", "lat": 34.677414, "lon": 131.840344, "price": "24時間最大400円", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%9B%8A%E7%94%B0%E9%A7%85%E5%89%8D"}, {"name": "益田駅駐車場", "lat": 34.677377, "lon": 131.84065, "price": "1日300円（JR特急利用者対象・事前予約制）", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E9%A7%85%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "赤城有料駐車場", "lat": 34.676528, "lon": 131.838083, "price": "1日200円（地元の方の情報）", "url": "https://www.google.com/maps/search/?api=1&query=34.676528,131.838083"}, {"name": "グラントワ駐車場", "lat": 34.672742, "lon": 131.848101, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%88%E3%83%AF%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "益田市立市民学習センター駐車場", "lat": 34.674641, "lon": 131.840963, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E5%B8%82%E7%AB%8B%E5%B8%82%E6%B0%91%E5%AD%A6%E7%BF%92%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "益田市立雪舟の郷記念館駐車場", "lat": 34.68509, "lon": 131.847479, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E5%B8%82%E7%AB%8B%E9%9B%AA%E8%88%9F%E3%81%AE%E9%83%B7%E8%A8%98%E5%BF%B5%E9%A4%A8%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "益田運動公園駐車場", "lat": 34.682416, "lon": 131.849986, "price": "料金未確認", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%9B%8A%E7%94%B0%E9%81%8B%E5%8B%95%E5%85%AC%E5%9C%92%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "島根県立万葉公園駐車場", "lat": 34.681683, "lon": 131.810097, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%AB%8B%E4%B8%87%E8%91%89%E5%85%AC%E5%9C%92%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "萩・石見空港 駐車場", "lat": 34.67852, "lon": 131.796989, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E8%90%A9%E3%83%BB%E7%9F%B3%E8%A6%8B%E7%A9%BA%E6%B8%AF%20%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "匹見峡温泉やすらぎの湯 駐車場", "lat": 34.56722, "lon": 132.02222, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E5%8C%B9%E8%A6%8B%E5%B3%A1%E6%B8%A9%E6%B3%89%E3%82%84%E3%81%99%E3%82%89%E3%81%8E%E3%81%AE%E6%B9%AF%20%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "美都温泉 湯元館 駐車場", "lat": 34.688052, "lon": 132.024449, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E7%BE%8E%E9%83%BD%E6%B8%A9%E6%B3%89%20%E6%B9%AF%E5%85%83%E9%A4%A8%20%E9%A7%90%E8%BB%8A%E5%A0%B4"}, {"name": "道の駅サンエイト美都 駐車場", "lat": 34.687941, "lon": 132.022109, "price": "無料", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%9B%8A%E7%94%B0%E5%B8%82%20%E9%81%93%E3%81%AE%E9%A7%85%E3%82%B5%E3%83%B3%E3%82%A8%E3%82%A4%E3%83%88%E7%BE%8E%E9%83%BD%20%E9%A7%90%E8%BB%8A%E5%A0%B4"}];
+var map=L.map('parking-map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var bounds=[];
+spots.forEach(function(s){
+  L.marker([s.lat,s.lon]).addTo(map).bindPopup('<b>'+s.name+'</b><br>'+s.price+'<br><a href="'+s.url+'" target="_blank" rel="noopener">Googleマップで開く</a>');
+  bounds.push([s.lat,s.lon]);
+});
+map.fitBounds(bounds,{padding:[24,24]});
+})();
+</script>
 </body>
 </html>
