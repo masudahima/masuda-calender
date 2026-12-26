@@ -971,6 +971,10 @@ function setNewsPage(areaKey, page) {
   if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ニュース一覧の先頭に固定する記事（idの先頭8文字）。期間が終わったらここから外す。
+// 太皷谷稲成神社の初詣交通規制（2026-12-31〜2027-01-03）
+const PINNED_NEWS_IDS = ['9a679c41'];
+
 function renderNews() {
   const newsEvs = allEvents.filter(ev => ev.is_news && !ev.title.startsWith('お知らせ：'));
 
@@ -980,7 +984,12 @@ function renderNews() {
   const cutoffStr = formatDate(cutoff);
   const recent = [...newsEvs]
     .filter(ev => ev.date >= cutoffStr)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => {
+      const pinA = PINNED_NEWS_IDS.includes(a.id.slice(0, 8)) ? 0 : 1;
+      const pinB = PINNED_NEWS_IDS.includes(b.id.slice(0, 8)) ? 0 : 1;
+      if (pinA !== pinB) return pinA - pinB;
+      return b.date.localeCompare(a.date);
+    });
 
   const masuda   = recent.filter(ev => ev.area !== '津和野' && ev.area !== '浜田市');
   const hamada   = recent.filter(ev => ev.area === '浜田市');
