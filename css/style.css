@@ -2283,3 +2283,15 @@ button:active, .map-day-row:active { transform: scale(0.95); }
   word-break: auto-phrase;
   text-wrap: pretty;
 }
+
+/* 詳細モーダル刷新（2026-12-28、みさちゃん承認） */
+.detail-gallery{margin:0;padding:0;gap:8px}
+.detail-img-wrap{width:100%;height:auto;max-height:340px;border-radius:14px;background:#241b3f}
+.detail-img-wrap img{object-fit:contain;max-height:340px}
+.detail-img-hint{top:auto;bottom:10px;left:auto;right:10px;border-radius:999px;padding:4px 10px}
+.detail-title{font-size:23px;line-height:1.45}
+.detail-meta{background:#f7f1ff;border-radius:16px;padding:13px 15px;gap:8px}
+.detail-meta-label{color:#6a3fb5;min-width:52px}
+.detail-link{display:block;text-align:center;background:#e91e63;color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:999px;text-decoration:none;margin:6px 0 2px;box-shadow:0 6px 16px rgba(233,30,99,.35)}
+.detail-link:hover{color:#fff}
+.detail-share-btn{border-radius:999px;border-color:#d9cdf2;color:#6a3fb5}

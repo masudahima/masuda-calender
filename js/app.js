@@ -1266,7 +1266,6 @@ async function openDetailModal(id) {
   const titleRow = document.createElement('div');
   titleRow.className = 'detail-title-row';
   titleRow.appendChild(titleEl);
-  titleRow.appendChild(buildDetailActions(ev));
   body.appendChild(titleRow);
 
   // メタ
@@ -1312,14 +1311,16 @@ async function openDetailModal(id) {
     body.appendChild(commentEl);
   }
 
-  // 関連リンク
+  body.appendChild(buildDetailActions(ev));
+
+  // 関連リンク（予約・申込ボタン）
   if (ev.link) {
     const linkEl = document.createElement('a');
     linkEl.className = 'detail-link';
     linkEl.href = ev.link;
     linkEl.target = '_blank';
     linkEl.rel = 'noopener noreferrer';
-    linkEl.textContent = '詳しくはこちら →';
+    linkEl.textContent = /peatix|reserve|yoyaku|申込|予約/.test(ev.link + (ev.comment||'')) ? '予約・申込はこちら' : '詳しくはこちら →';
     body.appendChild(linkEl);
   }
 
@@ -1618,7 +1619,7 @@ function buildDetailActions(ev) {
   calBtn.className = 'detail-icon-btn';
   calBtn.setAttribute('aria-label', 'カレンダーに追加');
   calBtn.setAttribute('aria-expanded', 'false');
-  calBtn.innerHTML = ICON_CAL;
+  calBtn.innerHTML = ICON_CAL + '<span>カレンダー</span>';
 
   const menu = document.createElement('div');
   menu.className = 'detail-cal-menu';
@@ -1651,7 +1652,7 @@ function buildDetailActions(ev) {
   bmBtn.type = 'button';
   bmBtn.className = 'detail-icon-btn';
   bmBtn.setAttribute('aria-label', 'ブックマーク');
-  bmBtn.innerHTML = ICON_BOOKMARK;
+  bmBtn.innerHTML = ICON_BOOKMARK + '<span>保存</span>';
 
   function refreshSaved() {
     const on = isSavedEvent(ev.id);
