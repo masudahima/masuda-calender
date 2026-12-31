@@ -973,7 +973,7 @@ function setNewsPage(areaKey, page) {
 
 // ニュース一覧の先頭に固定する記事（idの先頭8文字）。期間が終わったらここから外す。
 // 太皷谷稲成神社の初詣交通規制（2026-12-31〜2027-01-03）
-const PINNED_NEWS_IDS = ['12d1dc71', '9a679c41']; // 年末年始まとめ（〜2027-01-03）、初詣交通規制
+const PINNED_NEWS_IDS = ['51542449', '12d1dc71', '9a679c41']; // 年末年始まとめ（〜2027-01-03）、初詣交通規制
 
 function renderNews() {
   const newsEvs = allEvents.filter(ev => ev.is_news && !ev.title.startsWith('お知らせ：'));
