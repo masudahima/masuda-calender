@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=53">
+  <link rel="stylesheet" href="css/style.css?v=54">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 .iimono-section{margin:34px -16px 8px;padding:24px 16px 18px;background-color:#fdfcff;background-image:radial-gradient(circle at 1px 1px,rgba(124,58,237,.08) 1.6px,transparent 0),linear-gradient(45deg,rgba(56,189,248,.05) 25%,transparent 25%,transparent 75%,rgba(56,189,248,.05) 75%);background-size:26px 26px,44px 44px;position:relative}
@@ -64,14 +64,15 @@
 
 /* ===== ヒーローカルーセル（グルメガイドバナー） ===== */
 .hero-carousel{position:relative;max-width:680px;margin:0 auto}
-.hero-viewport{overflow:hidden}
+.hero-viewport{overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain}
 .hero-track{display:flex;transition:transform .6s ease;will-change:transform}
 .hero-slide{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hero-slide .hero-logo-wrap{width:100%}
 .hero-banner-link{display:block;width:100%;border-radius:14px;overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease;box-shadow:0 4px 14px rgba(30,66,87,.18)}
 .hero-banner-link:active{transform:scale(.965);filter:brightness(.88)}
 .hero-banner-link::after{content:'タップで見る ›';position:absolute;right:10px;top:10px;background:rgba(124,58,237,.92);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.hero-banner{display:block;width:100%;height:auto}
+.hero-banner{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.hero-logo{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .hero-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .hero-dot{width:9px;height:9px;border-radius:50%;border:none;padding:0;background:rgba(30,66,87,.25);cursor:pointer}
 .hero-dot[aria-current="true"]{background:#7c3aed;transform:scale(1.25)}
@@ -328,18 +329,18 @@
         <div class="hero-track" id="hero-track">
           <div class="hero-slide">
             <div class="hero-logo-wrap">
-              <img class="hero-logo" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/logo-sticker-w800.webp" width="800" height="263" fetchpriority="high" decoding="async" alt="益田市近辺イベントカレンダー　島根県西部、萩石見の地域情報">
+              <img class="hero-logo" draggable="false" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/logo-sticker-w800.webp" width="800" height="263" fetchpriority="high" decoding="async" alt="益田市近辺イベントカレンダー　島根県西部、萩石見の地域情報">
             </div>
             <p class="hero-sub">島根県西部、萩石見の地域情報</p>
           </div>
           <div class="hero-slide hero-slide-banner">
             <a class="hero-banner-link" href="gourmet.html" aria-label="石見地方グルメガイド　お店を探す">
-              <img class="hero-banner" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-gourmet-banner-20261221-w900.webp" width="900" height="506" loading="lazy" decoding="async" alt="石見地方グルメガイド　子連れOK・ランチ・テイクアウトなど条件で探せる">
+              <img class="hero-banner" draggable="false" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-gourmet-banner-20261221-w900.webp" width="900" height="506" loading="lazy" decoding="async" alt="石見地方グルメガイド　子連れOK・ランチ・テイクアウトなど条件で探せる">
             </a>
           </div>
           <div class="hero-slide hero-slide-banner">
             <a class="hero-banner-link" href="matome.html" aria-label="ぜんぶまとめて特集・ガイド">
-              <img class="hero-banner" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-matome-banner-20261224.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="ぜんぶまとめて特集・ガイド　温泉・観光・子育て・雨の日まで">
+              <img class="hero-banner" draggable="false" src="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/iwami-matome-banner-20261224.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="ぜんぶまとめて特集・ガイド　温泉・観光・子育て・雨の日まで">
             </a>
           </div>
         </div>
@@ -1342,15 +1343,38 @@ openList('month', null, cond);
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
   function restart(){ stop(); start(); }
   dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);restart();});});
-  var startX=null;
-  viewport.addEventListener('pointerdown',function(e){startX=e.clientX;stop();});
-  viewport.addEventListener('pointerup',function(e){
-    if(startX===null)return;
-    var dx=e.clientX-startX; startX=null;
-    if(Math.abs(dx)>40)go(index+(dx<0?1:-1));
-    restart();
+  var startX=null,startY=null,dragging=false,swiped=false;
+  function setX(px){track.style.transform='translateX(calc(-'+(index*100)+'% + '+px+'px))';}
+  viewport.addEventListener('pointerdown',function(e){
+    startX=e.clientX;startY=e.clientY;dragging=false;swiped=false;stop();
   });
-  viewport.addEventListener('pointercancel',function(){startX=null;restart();});
+  viewport.addEventListener('pointermove',function(e){
+    if(startX===null)return;
+    var dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!dragging){
+      if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy))return;
+      dragging=true;track.style.transition='none';
+      try{viewport.setPointerCapture(e.pointerId);}catch(_){}
+    }
+    e.preventDefault();
+    setX(dx);
+  });
+  function endDrag(e,cancelled){
+    if(startX===null)return;
+    var dx=cancelled?0:e.clientX-startX;
+    var wasDragging=dragging;
+    startX=null;startY=null;dragging=false;
+    track.style.transition='';
+    if(wasDragging&&Math.abs(dx)>40){swiped=true;go(index+(dx<0?1:-1));}
+    else{if(wasDragging)swiped=true;go(index);}
+    restart();
+  }
+  viewport.addEventListener('pointerup',function(e){endDrag(e,false);});
+  viewport.addEventListener('pointercancel',function(e){endDrag(e,true);});
+  viewport.addEventListener('click',function(e){
+    if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}
+  },true);
+  viewport.addEventListener('dragstart',function(e){e.preventDefault();});
   carousel.addEventListener('mouseenter',stop);
   carousel.addEventListener('mouseleave',start);
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});

@@ -44,7 +44,7 @@
 
 /* ===== Reset ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; }
+html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; overscroll-behavior-x: none; }
 body {
   font-family: var(--font);
   color: var(--color-text);
@@ -52,6 +52,8 @@ body {
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 img { display: block; max-width: 100%; height: auto; }
 button { cursor: pointer; font-family: inherit; }
