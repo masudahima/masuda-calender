@@ -973,7 +973,7 @@ function setNewsPage(areaKey, page) {
 
 // ニュース一覧の先頭に固定する記事（idの先頭8文字）。期間が終わったらここから外す。
 // 太皷谷稲成神社の初詣交通規制（2026-12-31〜2027-01-03）
-const PINNED_NEWS_IDS = ['51542449', '12d1dc71', '9a679c41']; // 年末年始まとめ（〜2027-01-03）、初詣交通規制
+const PINNED_NEWS_IDS = ['4ea54755', '51542449', '12d1dc71', '9a679c41']; // 仁吉（解除時期未定）、新春神楽まとめ、年末年始まとめ（〜2027-01-03）、初詣交通規制
 
 function renderNews() {
   const newsEvs = allEvents.filter(ev => ev.is_news && !ev.title.startsWith('お知らせ：'));
@@ -985,9 +985,11 @@ function renderNews() {
   const recent = [...newsEvs]
     .filter(ev => ev.date >= cutoffStr)
     .sort((a, b) => {
-      const pinA = PINNED_NEWS_IDS.includes(a.id.slice(0, 8)) ? 0 : 1;
-      const pinB = PINNED_NEWS_IDS.includes(b.id.slice(0, 8)) ? 0 : 1;
-      if (pinA !== pinB) return pinA - pinB;
+      const pinA = PINNED_NEWS_IDS.indexOf(a.id.slice(0, 8));
+      const pinB = PINNED_NEWS_IDS.indexOf(b.id.slice(0, 8));
+      const rankA = pinA === -1 ? PINNED_NEWS_IDS.length : pinA;
+      const rankB = pinB === -1 ? PINNED_NEWS_IDS.length : pinB;
+      if (rankA !== rankB) return rankA - rankB;
       return b.date.localeCompare(a.date);
     });
 
