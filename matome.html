@@ -18,7 +18,7 @@ h1{font-size:26px;margin:22px 0 6px;color:#173f5f}
 .lead{line-height:1.8;margin:0 0 20px}
 h2{font-size:18px;margin:26px 0 10px;color:#0f766e}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{display:block;transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}.card:active{transform:scale(.965);filter:brightness(.94)}.card{text-decoration:none;color:#3d2b1f;background:#fff;border:2px solid #f2dfc4;border-radius:16px;padding:16px 14px;box-shadow:0 3px 0 #f2dfc4}
+.card{display:block;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease,background-color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.card:active,.card.pressed{transform:scale(.95) translateY(2px);filter:brightness(.9);box-shadow:0 1px 0 #e8cfa8;background-color:#fdf3e3}.card{text-decoration:none;color:#3d2b1f;background:#fff;border:2px solid #f2dfc4;border-radius:16px;padding:16px 14px;box-shadow:0 3px 0 #f2dfc4}
 .card b{display:block;font-size:17px;margin-bottom:5px;color:#173f5f}
 .card span{font-size:13px;line-height:1.6;color:#7a6552}
 .hot{border-color:#f5b8a6;background:#fff3ee}.hot b{color:#c2410c}
@@ -51,5 +51,13 @@ h2{font-size:18px;margin:26px 0 10px;color:#0f766e}
 </div>
 <p class="back"><a href="#" onclick="history.back();return false">← 前のページに戻る</a>　<a href="index.html">トップへ</a></p>
 </main><button id="toTop" aria-label="上に戻る" style="display:none;position:fixed;right:16px;bottom:88px;z-index:99;width:52px;height:52px;border-radius:50%;border:none;background:#7c3aed;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer">↑</button>
-<script>var t=document.getElementById('toTop');addEventListener('scroll',function(){t.style.display=scrollY>600?'block':'none'});t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};</script>
+<script>var t=document.getElementById('toTop');addEventListener('scroll',function(){t.style.display=scrollY>600?'block':'none'});t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('touchstart',function(){},{passive:true});
+document.querySelectorAll('.card').forEach(function(c){
+function on(){c.classList.add('pressed')}
+function off(){c.classList.remove('pressed')}
+c.addEventListener('pointerdown',on);
+c.addEventListener('touchstart',on,{passive:true});
+['pointerup','pointercancel','pointerleave','touchend','touchcancel','blur'].forEach(function(e){c.addEventListener(e,off,{passive:true})});
+});</script>
 </body></html>
